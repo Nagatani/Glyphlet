@@ -11,7 +11,10 @@ export interface SwitchableIconProps extends SetIconProps {
 }
 
 /** セットごとの標準の線幅。`retro` はドット絵なので線幅を持たない。 */
-export const SET_STROKE: Readonly<Record<SetName, number>> = { modern: 1.5, organic: 1.75, retro: 0, cyberpunk: 1.75 };
+export const SET_STROKE: Readonly<Record<SetName, number>> = { modern: 1.5, organic: 1.75, retro: 0, cyberpunk: 2 };
+
+/** セットごとの標準の大きさ。`retro` は 16 の倍数にすると、1 ドットが整数の画素になりにじまない。 */
+export const SET_SIZE: Readonly<Record<SetName, number>> = { modern: 24, organic: 24, retro: 32, cyberpunk: 24 };
 
 const style = (set: SetName, width: number) => {
   switch (set) {
@@ -21,7 +24,7 @@ const style = (set: SetName, width: number) => {
       // 筆の形そのものに太さがあるので、足りない分だけ縁を足す
       return { fill: 'currentColor', stroke: 'currentColor', strokeWidth: Math.max(0, width - 1.2), strokeLinejoin: 'round' } as const;
     case 'retro':
-      return { fill: 'currentColor' } as const;
+      return { fill: 'currentColor', shapeRendering: 'crispEdges' } as const;
     case 'cyberpunk':
       return { fill: 'none', stroke: 'currentColor', strokeWidth: width, strokeLinecap: 'butt', strokeLinejoin: 'miter' } as const;
   }
@@ -29,7 +32,7 @@ const style = (set: SetName, width: number) => {
 
 export function createSetIcon(displayName: string, set: SetName, body: ReactNode) {
   const Icon = forwardRef<SVGSVGElement, SetIconProps>(
-    ({ size = 24, strokeWidth = SET_STROKE[set], color = 'currentColor', title, ...props }, ref) => (
+    ({ size = SET_SIZE[set], strokeWidth = SET_STROKE[set], color = 'currentColor', title, ...props }, ref) => (
       <svg
         xmlns="http://www.w3.org/2000/svg"
         {...style(set, Number(strokeWidth))}

@@ -70,7 +70,7 @@ export function Example() {
 
 | props | 対象 | 既定値 | 内容 |
 | --- | --- | --- | --- |
-| `size` | アイコン | `24` | 幅と高さ |
+| `size` | アイコン | `24`（Retro は `32`） | 幅と高さ |
 | `strokeWidth` | アイコン | `2` | 線幅（24px グリッド基準。`1`〜`3` を推奨） |
 | `variant` | アイコン | `'outline'` | `'outline'` または `'duotone'` |
 | `accent` | イラスト | CSS 変数 `--accent` | 差し色 |
@@ -86,10 +86,10 @@ export function Example() {
 
 | セット | 描き方 | 標準の線幅 |
 | --- | --- | --- |
-| `modern` | ガラス板。細い線と、ずらした半透明の面 | `1.5` |
-| `organic` | 筆。太さがゆらぎ、線の端が細くなる | `1.75` |
-| `retro` | 15×15 のドット絵。陰影は網点 | なし（`strokeWidth` は無視） |
-| `cyberpunk` | 面取りした直線と、横にずれた残像 | `1.75` |
+| `modern` | 丸みのある細い線。補助の線は淡く添える | `1.5` |
+| `organic` | 筆。太さがゆらぎ、線の端が細くなる。`2.5` 前後まで太くすると、ゆらぎがなじむ | `1.75` |
+| `retro` | 16×16 のドット絵 | なし（`strokeWidth` は無視） |
+| `cyberpunk` | 直線だけの角張った形。角を 45 度に切り落とす | `2` |
 
 ```tsx
 // 1 つのセットだけを使う
@@ -99,6 +99,9 @@ import { TrashIcon } from './glyphlet/react/sets/retro';
 import { TrashIcon } from './glyphlet/react/switchable';
 <TrashIcon variant="cyberpunk" /> // outline / duotone / modern / organic / retro / cyberpunk
 ```
+
+> **Retro は 16 の倍数の大きさ（16・32・48px）で使ってください。** 1 ドットが整数の画素になり、にじまずに表示されます。
+> 高精細（2 倍）の画面なら 24px や 40px でもにじみません。標準の大きさは、このセットだけ 32px です。
 
 `switchable` は 6 通りの描き方をすべて含みます。切り替えない場合は `sets/` から読み込むと軽くなります。
 どちらも、使ったアイコンだけがバンドルに含まれます。
@@ -167,9 +170,10 @@ TypeScript のまま公開しているので、Vite などのバンドラーが�
 ## アイコンを追加する
 
 1. [DESIGN.md](DESIGN.md) のルールに沿って `src/assets/icons/<name>.svg` を作る
-2. `src/assets/catalog.ts` にカテゴリ・日本語名・タグを追加する
-3. `npm run generate` で `src/lib/` を更新する（4 つのセットも同時にできる）
-4. `npm test` でルール違反がないか確認する
+2. `src/assets/sets/` の `modern.ts` `retro.ts` `cyberpunk.ts` に、同じ名前の原画を足す（Organic は自動でできる）
+3. `src/assets/catalog.ts` にカテゴリ・日本語名・タグを追加する
+4. `npm run generate` で `src/lib/` を更新する
+5. `npm test` でルール違反がないか確認する
 
 | コマンド | 内容 |
 | --- | --- |

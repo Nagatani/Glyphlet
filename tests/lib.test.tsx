@@ -17,7 +17,10 @@ import {
   type IconName,
   type IllustrationName,
 } from '../src/lib/svg';
-import { iconSets, renderStyledIcon, type SetName } from '../src/lib/svg/sets';
+import { cyberpunkArt } from '../src/assets/sets/cyberpunk';
+import { modernArt } from '../src/assets/sets/modern';
+import { retroArt } from '../src/assets/sets/retro';
+import { iconSets, renderStyledIcon, SET_SIZE, type SetName } from '../src/lib/svg/sets';
 import { descendants, parseSvg as parse, structureOf } from './xml';
 
 const pascal = (name: string) => name.replace(/(?:^|-)(\w)/g, (_, c: string) => c.toUpperCase());
@@ -79,6 +82,42 @@ describe.each(Object.keys(iconSets) as SetName[])('%s セット', (set) => {
       expect(Math.min(minX, minY), name).toBeGreaterThanOrEqual(0.5);
       expect(Math.max(maxX, maxY), name).toBeLessThanOrEqual(23.5);
     }
+  });
+});
+
+describe('セットごとの描き方', () => {
+  const all = (set: SetName) => Object.entries(iconSets[set]);
+  const paths = (body: string) => [...body.matchAll(/ d="([^"]+)"/g)].map((match) => match[1]!);
+
+  it('retro は 16×16 のマス目からずれず、標準の大きさで 1 ドットが整数の画素になる', () => {
+    for (const [name, body] of all('retro')) {
+      for (const d of paths(body)) {
+        expect(d, name).toMatch(/^[Mhvz\d. -]+$/);
+        for (const [value] of d.matchAll(/-?\d*\.?\d+/g)) expect(Number(value) % 1.5, `${name} ${value}`).toBeCloseTo(0);
+      }
+    }
+    expect(SET_SIZE.retro % 16).toBe(0);
+    expect(renderStyledIcon('trash', { variant: 'retro' })).toContain('width="32" height="32"');
+  });
+
+  it('cyberpunk は直線だけでできている', () => {
+    for (const [name, body] of all('cyberpunk')) for (const d of paths(body)) expect(d, name).not.toMatch(/[acqst]/i);
+  });
+
+  it('organic 以外は、基本のアイコンの線を使い回さない', () => {
+    // 記号は、だれが描いても同じ線になるものだけを例外にする
+    const universal = ['minus', 'plus', 'x'];
+    for (const set of ['modern', 'retro', 'cyberpunk'] as const) {
+      for (const [name, body] of all(set)) {
+        if (universal.includes(name)) continue;
+        expect(paths(body), `${set} ${name}`).not.toContain(paths(outlineIcons[name as IconName]).join(''));
+      }
+    }
+  });
+
+  it('専用の原画は、アイコンの一覧と過不足なく対応する', () => {
+    const names = Object.keys(outlineIcons).sort();
+    for (const art of [modernArt, retroArt, cyberpunkArt]) expect(Object.keys(art).sort()).toEqual(names);
   });
 });
 

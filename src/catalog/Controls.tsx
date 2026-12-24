@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { MoonIcon, SunIcon } from '../lib/react';
-import { accentPresets, colorPresets, INK, STYLES, strokeOf, type Settings } from './settings';
+import { accentPresets, colorPresets, INK, STYLES, sizeOf, strokeOf, type Settings } from './settings';
 
 interface Props {
   settings: Settings;
@@ -106,14 +106,14 @@ export function Controls({ settings, onChange, onReset }: Props) {
         name="variant"
         value={settings.variant}
         options={STYLES}
-        onChange={(variant) => onChange({ variant, strokeWidth: strokeOf(variant) })}
+        onChange={(variant) => onChange({ variant, strokeWidth: strokeOf(variant), size: sizeOf(variant, settings.size) })}
       />
       <Range
         label="サイズ"
         value={settings.size}
         min={16}
         max={64}
-        step={1}
+        step={settings.variant === 'retro' ? 16 : 1}
         onChange={(size) => onChange({ size })}
       />
       {settings.variant !== 'retro' && (

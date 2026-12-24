@@ -18,6 +18,10 @@ export const isSet = (style: Style): style is SetName => style !== 'outline' && 
 /** その描き方の標準の線幅。 */
 export const strokeOf = (style: Style): number => (isSet(style) ? SET_STROKE[style] : 2);
 
+/** Retro は 1 ドットが整数の画素になる大きさに限る。ほかの描き方では、いまの大きさを保つ。 */
+export const sizeOf = (style: Style, size: number): number =>
+  style === 'retro' ? Math.max(1, Math.round(size / 16)) * 16 : size;
+
 export interface Settings {
   size: number;
   strokeWidth: number;
