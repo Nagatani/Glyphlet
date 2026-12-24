@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <g fill="var(--accent, #F2643D)" stroke="none" opacity="0.12">
+    <path d="M46 92c14-40 66-62 114-62s98 18 114 56 2 78-22 100-54 16-92 16-68 6-94-16-34-56-20-94z" />
+  </g>
+  <g fill="var(--accent, #F2643D)" stroke="none" opacity="0.28">
+    <circle cx="84" cy="122" r="17" />
+    <circle cx="236" cy="122" r="17" />
+    <path d="M48 204v-10a36 36 0 0 1 58-28.5l-2 38.5z" />
+    <path d="M272 204v-10a36 36 0 0 0-58-28.5l2 38.5z" />
+  </g>
+  <g fill="var(--accent, #F2643D)">
+    <path d="M118 204v-14a42 42 0 0 1 84 0v14z" />
+  </g>
+  <g stroke="var(--on-accent, #FFFFFF)">
+    <path d="M160 194c-9-6-13-10-13-15a6.5 6.5 0 0 1 13-3 6.5 6.5 0 0 1 13 3c0 5-4 9-13 15z" />
+  </g>
+  <circle cx="160" cy="112" r="22" />
+  <path d="M153 110h.01" />
+  <path d="M167 110h.01" />
+  <path d="M153 119a9 9 0 0 0 14 0" />
+  <circle cx="84" cy="122" r="17" />
+  <path d="M79 121h.01" />
+  <path d="M90 121h.01" />
+  <path d="M80 128a6 6 0 0 0 9 0" />
+  <path d="M48 204v-10a36 36 0 0 1 58-28.5" />
+  <circle cx="236" cy="122" r="17" />
+  <path d="M230 121h.01" />
+  <path d="M241 121h.01" />
+  <path d="M231 128a6 6 0 0 0 9 0" />
+  <path d="M272 204v-10a36 36 0 0 0-58-28.5" />
+  <path d="M28 204h76" />
+  <path d="M216 204h64" />
+  <path d="M292 204h.01" />
+  <path d="M58 50h36a10 10 0 0 1 10 10v14a10 10 0 0 1-10 10H82l-9 9v-9H58a10 10 0 0 1-10-10V60a10 10 0 0 1 10-10z" />
+  <path d="M64 67h.01" />
+  <path d="M76 67h.01" />
+  <path d="M88 67h.01" />
+  <path d="M226 50h36a10 10 0 0 1 10 10v14a10 10 0 0 1-10 10h-15v9l-9-9h-12a10 10 0 0 1-10-10V60a10 10 0 0 1 10-10z" />
+  <path d="M235 67l6 6 12-12" />
+  <g stroke="var(--accent, #F2643D)">
+    <path d="M118 56c26-16 58-16 84 0" stroke-dasharray="9 9" />
+    <path d="M160 63v10M155 68h10" />
+  </g>
+  <path d="M34 128h.01" />
+  <path d="M288 124h.01" />
+</svg>
