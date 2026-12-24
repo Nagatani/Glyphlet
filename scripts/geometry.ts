@@ -13,7 +13,14 @@ export interface Shape {
 }
 
 const STEPS = 32;
-const ARG_COUNT: Record<string, number> = { M: 2, L: 2, H: 1, V: 1, C: 6, S: 4, A: 7, Z: 0 };
+
+/** 曲線を何本の線分に分けるか。角ばった形を作るときに粗くする。 */
+export interface Detail {
+  arc(radius: number, sweep: number): number;
+  curve: number;
+}
+const FINE: Detail = { arc: () => STEPS, curve: STEPS };
+const ARG_COUNT: Record<string, number> = { M: 2, L: 2, H: 1, V: 1, C: 6, S: 4, Q: 4, A: 7, Z: 0 };
 const NUMBER = /^[\s,]*([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)/i;
 const FLAG = /^[\s,]*([01])/;
 
@@ -54,7 +61,7 @@ export function parsePath(d: string): Command[] {
   return commands;
 }
 
-function sampleArc(from: Point, args: number[], to: Point): Point[] {
+function sampleArc(from: Point, args: number[], to: Point, detail: Detail): Point[] {
   let rx = Math.abs(args[0]!);
   let ry = Math.abs(args[1]!);
   if (rx === 0 || ry === 0) return [to];
@@ -81,14 +88,15 @@ function sampleArc(from: Point, args: number[], to: Point): Point[] {
   let sweep = Math.atan2((-y1 - cy1) / ry, (-x1 - cx1) / rx) - start;
   if (args[4] === 1 && sweep < 0) sweep += 2 * Math.PI;
   if (args[4] === 0 && sweep > 0) sweep -= 2 * Math.PI;
-  return Array.from({ length: STEPS }, (_, i) => {
-    const t = start + (sweep * (i + 1)) / STEPS;
+  const steps = detail.arc(Math.max(rx, ry), Math.abs(sweep));
+  return Array.from({ length: steps }, (_, i) => {
+    const t = start + (sweep * (i + 1)) / steps;
     const [px, py] = [rx * Math.cos(t), ry * Math.sin(t)];
     return [cos * px - sin * py + cx, sin * px + cos * py + cy] as const;
   });
 }
 
-function flattenPath(d: string): Point[][] {
+function flattenPath(d: string, detail: Detail): Point[][] {
   const lines: Point[][] = [];
   let line: Point[] = [];
   let current: Point = [0, 0];
@@ -130,8 +138,8 @@ function flattenPath(d: string): Point[][] {
             : current;
       const c2 = point(args.length - 4);
       const from = current;
-      for (let i = 1; i <= STEPS; i++) {
-        const t = i / STEPS;
+      for (let i = 1; i <= detail.curve; i++) {
+        const t = i / detail.curve;
         const u = 1 - t;
         const at = (axis: 0 | 1) =>
           u ** 3 * from[axis] +
@@ -141,8 +149,15 @@ function flattenPath(d: string): Point[][] {
         line.push([at(0), at(1)]);
       }
       control = c2;
+    } else if (code === 'Q') {
+      const [from, bend] = [current, point(0)];
+      for (let i = 1; i <= detail.curve; i++) {
+        const t = i / detail.curve;
+        const at = (axis: 0 | 1) => (1 - t) ** 2 * from[axis] + 2 * (1 - t) * t * bend[axis] + t * t * next[axis];
+        line.push([at(0), at(1)]);
+      }
     } else if (code === 'A') {
-      line.push(...sampleArc(current, args, next));
+      line.push(...sampleArc(current, args, next, detail));
     } else {
       line.push(next);
     }
@@ -167,11 +182,11 @@ function numberAttr(shape: Shape, name: string, fallback?: number): number {
   return value;
 }
 
-export function flattenShape(shape: Shape): Point[][] {
+export function flattenShape(shape: Shape, detail = FINE): Point[][] {
   const n = (name: string, fallback?: number) => numberAttr(shape, name, fallback);
   switch (shape.tag) {
     case 'path':
-      return flattenPath(shape.attrs.d ?? '');
+      return flattenPath(shape.attrs.d ?? '', detail);
     case 'circle':
       return [ellipse(n('cx'), n('cy'), n('r'), n('r'))];
     case 'ellipse':
@@ -182,6 +197,7 @@ export function flattenShape(shape: Shape): Point[][] {
       return flattenPath(
         `M${x + r} ${y}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1 ${-r} ${r}` +
           `h${2 * r - w}a${r} ${r} 0 0 1 ${-r} ${-r}v${2 * r - h}a${r} ${r} 0 0 1 ${r} ${-r}z`,
+        detail,
       );
     }
     default:
@@ -191,7 +207,7 @@ export function flattenShape(shape: Shape): Point[][] {
 
 export function boundsOf(shapes: Shape[]): Bounds {
   const bounds = { minX: Infinity, minY: Infinity, maxX: -Infinity, maxY: -Infinity };
-  for (const [x, y] of shapes.flatMap(flattenShape).flat()) {
+  for (const [x, y] of shapes.flatMap((shape) => flattenShape(shape)).flat()) {
     bounds.minX = Math.min(bounds.minX, x);
     bounds.minY = Math.min(bounds.minY, y);
     bounds.maxX = Math.max(bounds.maxX, x);
@@ -202,7 +218,7 @@ export function boundsOf(shapes: Shape[]): Bounds {
 
 export function strokeLength(shapes: Shape[]): number {
   let total = 0;
-  for (const line of shapes.flatMap(flattenShape)) {
+  for (const line of shapes.flatMap((shape) => flattenShape(shape))) {
     for (let i = 1; i < line.length; i++) {
       total += Math.hypot(line[i]![0] - line[i - 1]![0], line[i]![1] - line[i - 1]![1]);
     }

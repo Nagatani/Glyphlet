@@ -1,5 +1,10 @@
 * text=auto eol=lf
 src/lib/svg/icons.ts linguist-generated
 src/lib/svg/illustrations.ts linguist-generated
+src/lib/svg/sets/*.ts linguist-generated
+src/lib/svg/sets/index.ts -linguist-generated
 src/lib/react/icons.tsx linguist-generated
+src/lib/react/switchable.tsx linguist-generated
+src/lib/react/sets/*.tsx linguist-generated
+src/lib/react/sets/create.tsx -linguist-generated
 src/lib/react/illustrations.tsx linguist-generated

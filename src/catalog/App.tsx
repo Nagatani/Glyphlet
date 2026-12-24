@@ -7,15 +7,15 @@ import {
 } from '../assets/catalog';
 import { NoResultsIllustration, SearchIcon, XIcon } from '../lib/react';
 import {
-  renderIcon,
   renderIllustration,
   type IconName,
   type IllustrationName,
 } from '../lib/svg';
+import { renderStyledIcon } from '../lib/svg/sets';
 import { AssetDialog, type Selection } from './AssetDialog';
 import { Controls } from './Controls';
 import { createSearch } from './search';
-import { initialSettings, type Settings } from './settings';
+import { initialSettings, STYLES, type Settings } from './settings';
 import { Svg } from './Svg';
 
 type Filter = 'all' | CategoryId | 'illustration';
@@ -89,7 +89,7 @@ export function App() {
         <header className="brand">
           <h1>Glyphlet</h1>
           <p>
-            24px グリッドで描いた {iconCatalog.length} のアイコンと、{illustrationCatalog.length} のイラスト。
+            24px グリッドで描いた {iconCatalog.length} のアイコンを {STYLES.length} つのスタイルで。イラストも {illustrationCatalog.length} 点。
           </p>
         </header>
         <Controls
@@ -145,7 +145,7 @@ export function App() {
                     }
                   >
                     <Svg
-                      markup={renderIcon(icon.name as IconName, {
+                      markup={renderStyledIcon(icon.name as IconName, {
                         size: view.size,
                         strokeWidth: view.strokeWidth,
                         color: view.color || undefined,

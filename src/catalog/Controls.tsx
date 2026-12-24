@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { MoonIcon, SunIcon } from '../lib/react';
-import { accentPresets, colorPresets, INK, type Settings } from './settings';
+import { accentPresets, colorPresets, INK, STYLES, strokeOf, type Settings } from './settings';
 
 interface Props {
   settings: Settings;
@@ -43,7 +43,7 @@ function Segmented<T extends string>(props: {
   return (
     <fieldset className="field">
       <legend>{props.legend}</legend>
-      <div className="segmented">
+      <div className={props.options.length > 3 ? 'segmented is-wrapped' : 'segmented'}>
         {props.options.map((option) => (
           <label key={option.value}>
             <input
@@ -105,11 +105,8 @@ export function Controls({ settings, onChange, onReset }: Props) {
         legend="スタイル"
         name="variant"
         value={settings.variant}
-        options={[
-          { value: 'outline', label: 'Outline' },
-          { value: 'duotone', label: 'Duotone' },
-        ]}
-        onChange={(variant) => onChange({ variant })}
+        options={STYLES}
+        onChange={(variant) => onChange({ variant, strokeWidth: strokeOf(variant) })}
       />
       <Range
         label="サイズ"
@@ -119,14 +116,16 @@ export function Controls({ settings, onChange, onReset }: Props) {
         step={1}
         onChange={(size) => onChange({ size })}
       />
-      <Range
-        label="線幅"
-        value={settings.strokeWidth}
-        min={1}
-        max={3}
-        step={0.25}
-        onChange={(strokeWidth) => onChange({ strokeWidth })}
-      />
+      {settings.variant !== 'retro' && (
+        <Range
+          label="線幅"
+          value={settings.strokeWidth}
+          min={1}
+          max={3}
+          step={0.25}
+          onChange={(strokeWidth) => onChange({ strokeWidth })}
+        />
+      )}
       <ColorField
         legend="線の色"
         name="color"

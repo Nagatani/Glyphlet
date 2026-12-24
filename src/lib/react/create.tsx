@@ -30,7 +30,7 @@ const base = {
 } as const;
 
 /** `aria-label` で名前を付けた場合も、支援技術から隠さない。 */
-function a11yProps(title: string | undefined, props: SvgProps) {
+export function a11yProps(title: string | undefined, props: SvgProps) {
   const named = title || props['aria-label'] || props['aria-labelledby'];
   return named ? ({ role: 'img' } as const) : ({ 'aria-hidden': true } as const);
 }

@@ -1,6 +1,22 @@
 import type { IconVariant } from '../lib/svg';
+import { SET_STROKE, type SetName } from '../lib/svg/sets';
 
 export type Theme = 'light' | 'dark';
+export type Style = IconVariant | SetName;
+
+export const STYLES: { value: Style; label: string }[] = [
+  { value: 'outline', label: 'Outline' },
+  { value: 'duotone', label: 'Duotone' },
+  { value: 'modern', label: 'Modern' },
+  { value: 'organic', label: 'Organic' },
+  { value: 'retro', label: 'Retro' },
+  { value: 'cyberpunk', label: 'Cyberpunk' },
+];
+
+export const isSet = (style: Style): style is SetName => style !== 'outline' && style !== 'duotone';
+
+/** その描き方の標準の線幅。 */
+export const strokeOf = (style: Style): number => (isSet(style) ? SET_STROKE[style] : 2);
 
 export interface Settings {
   size: number;
@@ -8,7 +24,7 @@ export interface Settings {
   /** 空文字は「背景に合わせる」（`currentColor`） */
   color: string;
   accent: string;
-  variant: IconVariant;
+  variant: Style;
   theme: Theme;
 }
 

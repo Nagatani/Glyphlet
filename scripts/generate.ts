@@ -5,6 +5,7 @@
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { restyle, SET_NAMES } from './sets.ts';
 import { innerMarkup, listNames, readSource, splitLayers } from './source.ts';
 
 const LIB = join(import.meta.dirname, '../src/lib');
@@ -31,7 +32,47 @@ export function generate(): Record<string, string> {
     body: innerMarkup(readSource('illustrations', name)),
   }));
 
+  const sets = SET_NAMES.flatMap((set) => {
+    const bodies = icons.map(({ name, tone, line }) => ({ name, body: restyle(set, name, { tone, line }) }));
+    return [
+      [
+        `svg/sets/${set}.ts`,
+        `${HEADER}
+/** ${pascal(set)} セットの中身。 */
+export const ${set}Icons = {
+${bodies.map(({ name, body }) => `  '${name}':\n    '${body}',`).join('\n')}
+} as const;
+`,
+      ],
+      [
+        `react/sets/${set}.tsx`,
+        `${HEADER}import { createSetIcon } from './create';
+
+${bodies
+  .map(
+    ({ name, body }) =>
+      `export const ${pascal(name)}Icon = /*#__PURE__*/ createSetIcon(\n  '${pascal(name)}Icon',\n  '${set}',\n  <>${toJsx(body)}</>,\n);`,
+  )
+  .join('\n\n')}
+`,
+      ],
+    ];
+  });
+
   return {
+    ...Object.fromEntries(sets),
+    'react/switchable.tsx': `${HEADER}/** すべての描き方を 1 つの部品で切り替えられる版。データ量は約 6 倍になるので、切り替えないなら sets/ を直接使う。 */
+import * as base from './icons';
+${SET_NAMES.map((set) => `import * as ${set} from './sets/${set}';`).join('\n')}
+import { createSwitchableIcon } from './sets/create';
+
+${icons
+  .map(({ name }) => {
+    const id = `${pascal(name)}Icon`;
+    return `export const ${id} = /*#__PURE__*/ createSwitchableIcon('${id}', {\n  base: base.${id},\n${SET_NAMES.map((set) => `  ${set}: ${set}.${id},\n`).join('')}});`;
+  })
+  .join('\n\n')}
+`,
     'svg/icons.ts': `${HEADER}
 /** 各アイコンの中身。\`tone\` は Duotone の淡い塗り、\`line\` は線画。 */
 export const iconParts = {

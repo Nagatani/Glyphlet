@@ -4,7 +4,10 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { generate } from '../scripts/generate';
+import { boundsOf } from '../scripts/geometry';
+import { shapesIn } from '../scripts/source';
 import * as reactLib from '../src/lib/react';
+import * as switchable from '../src/lib/react/switchable';
 import {
   duotoneIcons,
   illustrations,
@@ -14,6 +17,7 @@ import {
   type IconName,
   type IllustrationName,
 } from '../src/lib/svg';
+import { iconSets, renderStyledIcon, type SetName } from '../src/lib/svg/sets';
 import { descendants, parseSvg as parse, structureOf } from './xml';
 
 const pascal = (name: string) => name.replace(/(?:^|-)(\w)/g, (_, c: string) => c.toUpperCase());
@@ -45,6 +49,45 @@ describe('React 版と SVG 文字列版の一致', () => {
     const fromReact = parse(renderToStaticMarkup(createElement(Illustration)));
     expect(structureOf(fromReact)).toEqual(structureOf(parse(illustrations[name])));
   });
+});
+
+describe.each(Object.keys(iconSets) as SetName[])('%s セット', (set) => {
+  const names = Object.keys(outlineIcons) as IconName[];
+
+  it('すべてのアイコンがそろい、互いに違う形をしている', () => {
+    expect(Object.keys(iconSets[set])).toEqual(names);
+    expect(new Set(Object.values(iconSets[set])).size).toBe(names.length);
+  });
+
+  it('React 版と SVG 文字列版が一致し、色は currentColor だけを使う', () => {
+    for (const name of names) {
+      const Icon = (switchable as Record<string, typeof switchable.CopyIcon>)[`${pascal(name)}Icon`]!;
+      const fromReact = parse(renderToStaticMarkup(createElement(Icon, { variant: set })));
+      const fromString = parse(renderStyledIcon(name, { variant: set }));
+      expect(structureOf(fromReact), name).toEqual(structureOf(fromString));
+      for (const attr of ['fill', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'viewBox']) {
+        expect(fromReact.getAttribute(attr), `${name} ${attr}`).toBe(fromString.getAttribute(attr) || null);
+      }
+      expect(fromReact.getAttribute('aria-hidden')).toBe('true');
+      expect(iconSets[set][name]).not.toMatch(/#[0-9a-f]{3}|NaN|undefined|\bid=/i);
+    }
+  });
+
+  it('枠からはみ出さない', () => {
+    for (const name of names) {
+      const { minX, minY, maxX, maxY } = boundsOf(shapesIn(iconSets[set][name]));
+      expect(Math.min(minX, minY), name).toBeGreaterThanOrEqual(0.5);
+      expect(Math.max(maxX, maxY), name).toBeLessThanOrEqual(23.5);
+    }
+  });
+});
+
+it('renderStyledIcon は、色・題名・従来の 2 つの描き方にも対応する', () => {
+  const svg = renderStyledIcon('trash', { variant: 'modern', color: '#123456', title: '<削除>' });
+  expect(svg).not.toContain('currentColor');
+  expect(parse(svg).getAttribute('role')).toBe('img');
+  expect(renderStyledIcon('trash')).toBe(outlineIcons.trash);
+  expect(renderStyledIcon('trash', { variant: 'duotone' })).toBe(duotoneIcons.trash);
 });
 
 describe('描画オプション', () => {

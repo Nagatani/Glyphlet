@@ -1,4 +1,5 @@
-import { renderIcon, type IconName } from '../lib/svg';
+import type { IconName } from '../lib/svg';
+import { renderStyledIcon } from '../lib/svg/sets';
 import type { Settings } from './settings';
 import { Svg } from './Svg';
 
@@ -6,7 +7,7 @@ import { Svg } from './Svg';
 export function UsagePreview({ name, label, settings }: { name: IconName; label: string; settings: Settings }) {
   const { strokeWidth, variant } = settings;
   const icon = (target: IconName, size: number, color?: string) => (
-    <Svg markup={renderIcon(target, { size, strokeWidth, variant, color })} />
+    <Svg markup={renderStyledIcon(target, { size, strokeWidth, variant, color })} />
   );
   const neighbors: [IconName, string][] = [
     [name === 'home' ? 'grid' : 'home', name === 'home' ? '一覧' : 'ホーム'],
