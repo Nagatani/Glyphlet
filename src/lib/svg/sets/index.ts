@@ -16,7 +16,10 @@ export const iconSets = {
 export type SetName = keyof typeof iconSets;
 
 /** セットごとの標準の線幅。`retro` はドット絵なので線幅を持たない。 */
-export const SET_STROKE: Readonly<Record<SetName, number>> = { modern: 1.5, organic: 1.75, retro: 0, cyberpunk: 1.75 };
+export const SET_STROKE: Readonly<Record<SetName, number>> = { modern: 1.5, organic: 1.75, retro: 0, cyberpunk: 2 };
+
+/** セットごとの標準の大きさ。`retro` は 16 の倍数にすると、1 ドットが整数の画素になりにじまない。 */
+export const SET_SIZE: Readonly<Record<SetName, number>> = { modern: 24, organic: 24, retro: 32, cyberpunk: 24 };
 
 export interface StyledIconOptions extends Omit<IconOptions, 'variant'> {
   /** 既定値 `outline` */
@@ -29,7 +32,7 @@ const attributes: Record<SetName, (color: string, width: number) => string> = {
   // 筆の形そのものに太さがあるので、足りない分だけ縁を足す
   organic: (color, width) =>
     `fill="${color}" stroke="${color}" stroke-width="${Math.round(Math.max(0, width - 1.2) * 100) / 100}" stroke-linejoin="round"`,
-  retro: (color) => `fill="${color}"`,
+  retro: (color) => `fill="${color}" shape-rendering="crispEdges"`,
   cyberpunk: (color, width) =>
     `fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="butt" stroke-linejoin="miter"`,
 };
@@ -38,7 +41,7 @@ const attributes: Record<SetName, (color: string, width: number) => string> = {
 export function renderStyledIcon(name: IconName, options: StyledIconOptions = {}): string {
   const { variant = 'outline', ...rest } = options;
   if (variant === 'outline' || variant === 'duotone') return renderIcon(name, { ...rest, variant });
-  const { size = 24, strokeWidth = SET_STROKE[variant], color = 'currentColor', title } = rest;
+  const { size = SET_SIZE[variant], strokeWidth = SET_STROKE[variant], color = 'currentColor', title } = rest;
   const ink = escapeXml(color);
   const body = iconSets[variant][name].replaceAll('currentColor', () => ink);
   return (

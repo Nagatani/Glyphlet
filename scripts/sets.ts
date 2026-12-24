@@ -1,8 +1,11 @@
 /**
- * マスター SVG の線画から、Plucklet の 4 つの音色をかたどったアイコンセットを作る。
- * 手で描き分けず形を計算で変えるので、どのセットも同じ 108 種がそろう。
+ * Plucklet の 4 つの音色をかたどったアイコンセットを作る。
+ * Modern・Retro・Cyberpunk は `src/assets/sets/` の専用の原画から、Organic はマスター SVG の線画を筆の形にして作る。
  */
-import { flattenShape, type Detail, type Point, type Shape } from './geometry.ts';
+import { flattenShape, type Point, type Shape } from './geometry.ts';
+import { cyberpunkArt } from '../src/assets/sets/cyberpunk.ts';
+import { modernArt } from '../src/assets/sets/modern.ts';
+import { retroArt } from '../src/assets/sets/retro.ts';
 import { shapesIn } from './source.ts';
 
 export const SET_NAMES = ['modern', 'organic', 'retro', 'cyberpunk'] as const;
@@ -18,22 +21,13 @@ const pair = (x: number, y: number) => `${round(x)} ${round(y)}`.replace(' -', '
 const distance = (a: Point, b: Point) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 const lengthOf = (points: Point[]) => points.reduce((sum, point, i) => (i ? sum + distance(points[i - 1]!, point) : 0), 0);
 
-function linesOf(shapes: Shape[], detail?: Detail): Line[] {
+function linesOf(shapes: Shape[]): Line[] {
   return shapes.flatMap((shape) =>
-    flattenShape(shape, detail).map((points) => ({
+    flattenShape(shape).map((points) => ({
       points,
       closed: points.length > 3 && distance(points[0]!, points.at(-1)!) < 0.2,
     })),
   );
-}
-
-// ---------- Modern：ガラス板。細い線と、右下へずらした半透明の面 ----------
-
-function modern(tone: string, line: string): string {
-  const panel = tone
-    .replace('data-layer="tone"', 'data-layer="tone" transform="translate(1.25 1.25)"')
-    .replace('opacity="0.2"', 'opacity=".25"');
-  return tone ? `${panel}<g transform="translate(-.75 -.75)">${line}</g>` : line;
 }
 
 // ---------- Organic：筆。太さがゆらぎ、線の端が細くなる ----------
@@ -136,42 +130,41 @@ function organic(name: string, tone: string, line: string): string {
   return `${tone.replace('opacity="0.2"', 'opacity="0.16"')}<path d="${strokes.join('')}"/>`;
 }
 
-// ---------- Retro：15×15 のドット絵 ----------
+// ---------- Retro：16×16 のドット絵 ----------
 
-const DOTS = 15;
-const DOT = 1.5;
-const toDot = (value: number) => ((value - 3) / 18) * (DOTS - 1);
+const DOTS = 16;
+const DOT = 24 / DOTS;
+const ART = DOTS - 2;
 type Bitmap = Set<number>;
 
-function plot(lines: Line[], bold: boolean): Bitmap {
-  const bitmap: Bitmap = new Set();
-  for (const { points } of lines) {
-    const total = lengthOf(points);
-    const path: Array<[number, number]> = [];
-    for (let at = 0; at <= total + 0.001; at += 0.1) {
-      const [x, y] = pointAt(points, Math.min(at, total)).map((v) => Math.round(toDot(v) + 1e-6)) as [number, number];
-      const last = path.at(-1);
-      if (last?.[0] === x && last[1] === y) continue;
-      if (bold && last && last[0] !== x && last[1] !== y) path.push([x, last[1]]);
-      path.push([x, y]);
-      // 斜めの線が L 字に太らないよう、角の余分な 1 点を抜く。記号だけのアイコンは、逆に残して細く見えるのを防ぐ
-      const [a, , c] = path.slice(-3);
-      if (!bold && path.length > 2 && Math.abs(a![0] - c![0]) === 1 && Math.abs(a![1] - c![1]) === 1) path.splice(-2, 1);
-    }
-    for (const [x, y] of path) if (x >= 0 && y >= 0 && x < DOTS && y < DOTS) bitmap.add(y * DOTS + x);
-  }
-  return bitmap;
-}
-
-function inside(lines: Line[], x: number, y: number): boolean {
-  let winding = false;
-  for (const { points } of lines) {
-    for (let i = 0, j = points.length - 1; i < points.length; j = i++) {
-      const [a, b] = [points[i]!, points[j]!];
-      if (a[1] > y !== b[1] > y && x < ((b[0] - a[0]) * (y - a[1])) / (b[1] - a[1]) + a[0]) winding = !winding;
+/** 原画を 14×14 の文字の表にする。左半分だけの行、行数の不足、ほかの原画の参照を展開する。 */
+export function readArt(name: string): string[][] {
+  const source = retroArt[name];
+  if (!source) throw new Error(`Retro の原画がありません: ${name}`);
+  const reference = source.match(/^@([\w-]+) ([\w-]+)$/);
+  if (reference) {
+    const art = readArt(reference[2]!);
+    switch (reference[1]) {
+      case 'flip-x':
+        return art.map((row) => row.toReversed());
+      case 'flip-y':
+        return art.toReversed();
+      case 'rotate':
+        return art.map((row, y) => row.map((_, x) => art[ART - 1 - x]![y]!));
+      case 'slash':
+        // 斜線の両側を 1 ドットずつ空けて、下の絵と切り離す
+        return art.map((row, y) =>
+          row.map((dot, x) => (x === y || x === y + 1 ? '#' : x === y - 1 || x === y + 2 ? '.' : dot)),
+        );
+      default:
+        throw new Error(`${name}: 未知の指定です: ${source}`);
     }
   }
-  return winding;
+  const rows = source.trim().split('\n').map((row) => (row.length === ART / 2 ? row + [...row].reverse().join('') : row));
+  const wrong = rows.findIndex((row) => row.length !== ART || /[^#+.]/.test(row));
+  if (wrong >= 0 || rows.length > ART) throw new Error(`${name}: ${wrong + 1} 行目の大きさか文字が正しくありません`);
+  const top = Math.floor((ART - rows.length) / 2);
+  return Array.from({ length: ART }, (_, y) => [...(rows[y - top] ?? '.'.repeat(ART))]);
 }
 
 /** ドットの集まりの輪郭をたどり、1 つのパスにする。 */
@@ -190,11 +183,10 @@ export function trace(bitmap: Bitmap): string {
     if (!has(x - 1, y)) add(x, y + 1, 0, -1);
   }
   let d = '';
-  const margin = (24 - DOTS * DOT) / 2;
   for (const [start] of edges) {
     while (edges.get(start)?.length) {
       let [x, y] = start.split(',').map(Number) as [number, number];
-      d += `M${pair(x * DOT + margin, y * DOT + margin)}`;
+      d += `M${pair(x * DOT, y * DOT)}`;
       let direction: [number, number] | undefined;
       let run = 0;
       const flush = () => {
@@ -220,113 +212,44 @@ export function trace(bitmap: Bitmap): string {
   return d;
 }
 
-function retro(tone: string, line: string): string {
-  const dots = plot(linesOf(shapesIn(line)), !tone);
-  const area = linesOf(shapesIn(tone));
-  const fill: Bitmap = new Set();
-  const heights = area.flatMap(({ points }) => points.map(([, y]) => y));
-  const middle = toDot((Math.min(...heights) + Math.max(...heights)) / 2);
-  for (let y = 0; y < DOTS; y++) {
-    for (let x = 0; x < DOTS; x++) {
-      // 下半分だけを網点にして、8 ビット機の陰影に見せる
-      if (y < middle || (x + y) % 2 || dots.has(y * DOTS + x)) continue;
-      if (inside(area, (x / (DOTS - 1)) * 18 + 3 + 0.01, (y / (DOTS - 1)) * 18 + 3 + 0.01)) fill.add(y * DOTS + x);
-    }
-  }
-  const shade = fill.size ? `<path data-layer="tone" opacity=".4" d="${trace(fill)}"/>` : '';
-  return `${shade}<path d="${trace(dots)}"/>`;
+function retro(name: string): string {
+  const dots = (mark: string): Bitmap =>
+    new Set(readArt(name).flatMap((row, y) => row.flatMap((dot, x) => (dot === mark ? [(y + 1) * DOTS + x + 1] : []))));
+  const [fill, ink] = [dots('+'), dots('#')];
+  const shade = fill.size ? `<path data-layer="tone" opacity=".35" d="${trace(fill)}"/>` : '';
+  return `${shade}<path d="${trace(ink)}"/>`;
 }
 
-// ---------- Cyberpunk：面取りした直線と、横にずれた残像 ----------
+// ---------- Modern・Cyberpunk：専用のパス ----------
 
-const ANGULAR: Detail = {
-  arc: (radius, sweep) => Math.max(1, Math.round(sweep / (radius <= 3 ? Math.PI / 2 : Math.PI / 4) - 0.1)),
-  curve: 2,
-};
-
-/** 円は、辺が水平・垂直になる八角形にする。 */
-function angular(shape: Shape): Line[] {
-  if (shape.tag !== 'circle') return linesOf([shape], ANGULAR);
-  const [cx, cy, r] = [shape.attrs.cx, shape.attrs.cy, shape.attrs.r].map(Number) as [number, number, number];
-  const cut = r * 0.5;
-  const corners: Point[] = [
-    [cx - r + cut, cy - r], [cx + r - cut, cy - r], [cx + r, cy - r + cut], [cx + r, cy + r - cut],
-    [cx + r - cut, cy + r], [cx - r + cut, cy + r], [cx - r, cy + r - cut], [cx - r, cy - r + cut],
-  ];
-  return [{ points: [...corners, corners[0]!], closed: true }];
+function artOf<T>(art: Record<string, T>, name: string): T {
+  if (!Object.hasOwn(art, name)) throw new Error(`原画がありません: ${name}`);
+  return art[name]!;
 }
 
-const polyline = ({ points, closed }: Line): string => {
-  const body = closed ? points.slice(0, -1) : points;
-  let [x, y] = body[0]!.map((value) => Math.round(value * 100) / 100) as [number, number];
-  let d = `M${pair(x, y)}`;
-  for (const point of body.slice(1)) {
-    const [nx, ny] = point.map((value) => Math.round(value * 100) / 100) as [number, number];
-    if (nx === x && ny === y) continue;
-    d += ny === y ? `h${round(nx - x)}` : nx === x ? `v${round(ny - y)}` : `l${pair(nx - x, ny - y)}`;
-    [x, y] = [nx, ny];
-  }
-  return closed ? `${d}z` : d;
-};
-
-/** 線のうち、高さが top〜bottom の部分だけを取り出す。 */
-function slice(lines: Line[], top: number, bottom: number): Line[] {
-  const result: Line[] = [];
-  for (const { points } of lines) {
-    let current: Point[] = [];
-    for (let i = 1; i < points.length; i++) {
-      const [a, b] = [points[i - 1]!, points[i]!];
-      const dy = b[1] - a[1];
-      const inBand = a[1] > top && a[1] < bottom;
-      const [t0, t1] = dy === 0 ? (inBand ? [0, 1] : [1, 0]) : [(top - a[1]) / dy, (bottom - a[1]) / dy].sort((m, n) => m - n) as [number, number];
-      const [from, to] = [Math.max(0, t0!), Math.min(1, t1!)];
-      if (from >= to) continue;
-      const at = (t: number): Point => [a[0] + (b[0] - a[0]) * t, a[1] + dy * t];
-      if (current.length === 0 || from > 0) {
-        if (current.length > 1) result.push({ points: current, closed: false });
-        current = [at(from)];
-      }
-      current.push(at(to));
-      if (to < 1) {
-        result.push({ points: current, closed: false });
-        current = [];
-      }
-    }
-    if (current.length > 1) result.push({ points: current, closed: false });
-  }
-  return result;
+function modern(name: string): string {
+  const { line, soft } = artOf(modernArt, name);
+  return `${soft ? `<path data-layer="tone" opacity=".45" d="${soft}"/>` : ''}<path d="${line}"/>`;
 }
 
-const shift = (lines: Line[], dx: number): Line[] =>
-  lines.map(({ points, closed }) => ({ closed, points: points.map(([x, y]) => [x + dx, y] as const) }));
-
-function cyberpunk(line: string): string {
-  const lines = shapesIn(line)
-    .flatMap(angular)
-    .map((item) =>
-      // 点は小さな横棒にする。端が平らな線では、長さがないと見えない
-      lengthOf(item.points) < 0.5
-        ? { closed: false, points: [[item.points[0]![0] - 1, item.points[0]![1]], [item.points[0]![0] + 1, item.points[0]![1]]] as Point[] }
-        : item,
-    );
-  const ghost = [...shift(slice(lines, 6.5, 10), -1.8), ...shift(slice(lines, 14, 17.5), 1.8)];
-  const shade = ghost.length ? `<path data-layer="tone" opacity=".45" d="${ghost.map(polyline).join('')}"/>` : '';
-  return `${shade}<path d="${lines.map(polyline).join('')}"/>`;
+function cyberpunk(name: string): string {
+  const { line, solid } = artOf(cyberpunkArt, name);
+  return `${line ? `<path d="${line}"/>` : ''}${solid ? `<path fill="currentColor" stroke="none" d="${solid}"/>` : ''}`;
 }
 
 /** アイコン 1 つを、指定したセットの描き方にする。 */
 export function restyle(set: SetName, name: string, layers: { tone: string; line: string }): string {
-  // 矢印や × のような記号に背後の面があると、ボタンや入力欄の中で濁る。囲まれた形を持つものだけに面を付ける
-  const solid = linesOf(shapesIn(layers.line)).some(({ closed }) => closed);
-  const tone = solid ? layers.tone : '';
   switch (set) {
     case 'modern':
-      return modern(tone, layers.line);
-    case 'organic':
-      return organic(name, tone, layers.line);
+      return modern(name);
+    case 'organic': {
+      // 矢印や × のような記号に背後の面があると、ボタンや入力欄の中で濁る。囲まれた形を持つものだけに面を付ける
+      const solid = linesOf(shapesIn(layers.line)).some(({ closed }) => closed);
+      return organic(name, solid ? layers.tone : '', layers.line);
+    }
     case 'retro':
-      return retro(tone, layers.line);
+      return retro(name);
     case 'cyberpunk':
-      return cyberpunk(layers.line);
+      return cyberpunk(name);
   }
 }
