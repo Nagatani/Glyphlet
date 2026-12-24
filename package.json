@@ -5,6 +5,15 @@
   "private": true,
   "license": "MIT",
   "type": "module",
+  "sideEffects": ["./src/main.tsx", "**/*.css"],
+  "exports": {
+    "./react": "./src/lib/react/index.ts",
+    "./svg": "./src/lib/svg/index.ts",
+    "./catalog": "./src/assets/catalog.ts",
+    "./icons/*.svg": "./src/assets/icons/*.svg",
+    "./illustrations/*.svg": "./src/assets/illustrations/*.svg",
+    "./package.json": "./package.json"
+  },
   "engines": {
     "node": ">=22.18"
   },

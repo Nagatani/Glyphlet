@@ -107,6 +107,18 @@ hero.innerHTML = renderIllustration('welcome', { accent: '#2F7DE1' });
 `<img>` で読み込んだ SVG は、ページの文字色や CSS 変数を引き継ぎません。
 色を変えたい場合はインラインで埋め込むか、カタログで色を指定して書き出してください。
 
+### モノレポから参照する
+
+npm / pnpm の workspaces や git submodule として置いた場合は、コピーせずにパッケージ名で読み込めます。
+TypeScript のまま公開しているので、Vite などのバンドラーが必要です。
+
+| 読み込み元 | 中身 |
+| --- | --- |
+| `glyphlet/react` | React コンポーネント |
+| `glyphlet/svg` | SVG 文字列 |
+| `glyphlet/catalog` | カテゴリ・日本語名・検索タグ |
+| `glyphlet/icons/<name>.svg` `glyphlet/illustrations/<name>.svg` | SVG ファイル |
+
 ### 色をテーマに合わせる
 
 ```css
