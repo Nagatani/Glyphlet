@@ -5,7 +5,8 @@
 
 ![カタログアプリの画面。左に見た目の設定、右にアイコンの一覧が並ぶ](docs/catalog.png)
 
-- **2 つのスタイル** — Outline（線画）と Duotone（淡い塗り＋線画）を、同じデータから切り替え
+- **2 つの基本スタイル** — Outline（線画）と Duotone（淡い塗り＋線画）を、同じデータから切り替え
+- **4 つのアイコンセット** — 効果音ライブラリ [Plucklet](https://github.com/Nagatani/Plucklet) の音色をかたどった Modern・Organic・Retro・Cyberpunk。どれも全 108 種
 - **色はテーマに追従** — 線は `currentColor`、イラストの差し色は CSS 変数 `--accent`
 - **依存なし** — 素の SVG。React 版が必要とするのも React だけ
 - **アクセシビリティ** — 既定は装飾扱い（`aria-hidden`）。`title` を渡すと読み上げ対象になる
@@ -79,6 +80,29 @@ export function Example() {
 このほか `className` `onClick` `ref` など、`<svg>` の属性をそのまま渡せます。
 イラストの大きさは `width` と `height`、または CSS で指定します。
 
+### アイコンセット
+
+[Plucklet](https://github.com/Nagatani/Plucklet) の 4 つの音色に合わせたセットです。音と同じ名前で、部品名は基本のアイコンと変わりません。
+
+| セット | 描き方 | 標準の線幅 |
+| --- | --- | --- |
+| `modern` | ガラス板。細い線と、ずらした半透明の面 | `1.5` |
+| `organic` | 筆。太さがゆらぎ、線の端が細くなる | `1.75` |
+| `retro` | 15×15 のドット絵。陰影は網点 | なし（`strokeWidth` は無視） |
+| `cyberpunk` | 面取りした直線と、横にずれた残像 | `1.75` |
+
+```tsx
+// 1 つのセットだけを使う
+import { TrashIcon } from './glyphlet/react/sets/retro';
+
+// 画面の上で切り替える
+import { TrashIcon } from './glyphlet/react/switchable';
+<TrashIcon variant="cyberpunk" /> // outline / duotone / modern / organic / retro / cyberpunk
+```
+
+`switchable` は 6 通りの描き方をすべて含みます。切り替えない場合は `sets/` から読み込むと軽くなります。
+どちらも、使ったアイコンだけがバンドルに含まれます。
+
 ### SVG 文字列（React 以外）
 
 ```bash
@@ -95,6 +119,14 @@ button.innerHTML = outlineIcons.trash;
 // 見た目を指定して作る
 card.innerHTML = renderIcon('shield-check', { size: 32, variant: 'duotone', color: '#1E9E6A' });
 hero.innerHTML = renderIllustration('welcome', { accent: '#2F7DE1' });
+```
+
+4 つのセットは `sets` から使います。
+
+```ts
+import { renderStyledIcon } from './glyphlet/svg/sets';
+
+button.innerHTML = renderStyledIcon('trash', { variant: 'retro', size: 32 });
 ```
 
 `IconName` 型があるので、存在しない名前は型エラーになります。
@@ -115,7 +147,8 @@ TypeScript のまま公開しているので、Vite などのバンドラーが�
 | 読み込み元 | 中身 |
 | --- | --- |
 | `glyphlet/react` | React コンポーネント |
-| `glyphlet/svg` | SVG 文字列 |
+| `glyphlet/react/sets/<セット名>` `glyphlet/react/switchable` | アイコンセットの React コンポーネント |
+| `glyphlet/svg` `glyphlet/svg/sets` | SVG 文字列 |
 | `glyphlet/catalog` | カテゴリ・日本語名・検索タグ |
 | `glyphlet/icons/<name>.svg` `glyphlet/illustrations/<name>.svg` | SVG ファイル |
 
@@ -135,7 +168,7 @@ TypeScript のまま公開しているので、Vite などのバンドラーが�
 
 1. [DESIGN.md](DESIGN.md) のルールに沿って `src/assets/icons/<name>.svg` を作る
 2. `src/assets/catalog.ts` にカテゴリ・日本語名・タグを追加する
-3. `npm run generate` で `src/lib/` を更新する
+3. `npm run generate` で `src/lib/` を更新する（4 つのセットも同時にできる）
 4. `npm test` でルール違反がないか確認する
 
 | コマンド | 内容 |

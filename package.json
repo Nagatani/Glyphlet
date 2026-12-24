@@ -8,7 +8,10 @@
   "sideEffects": ["./src/main.tsx", "**/*.css"],
   "exports": {
     "./react": "./src/lib/react/index.ts",
+    "./react/switchable": "./src/lib/react/switchable.tsx",
+    "./react/sets/*": "./src/lib/react/sets/*.tsx",
     "./svg": "./src/lib/svg/index.ts",
+    "./svg/sets": "./src/lib/svg/sets/index.ts",
     "./catalog": "./src/assets/catalog.ts",
     "./icons/*.svg": "./src/assets/icons/*.svg",
     "./illustrations/*.svg": "./src/assets/illustrations/*.svg",

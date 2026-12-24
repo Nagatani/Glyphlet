@@ -26,6 +26,7 @@ function checkCommonRules(kind: AssetKind, name: string) {
   }
   for (const { attrs } of shapesIn(svg)) {
     expect(JSON.stringify(attrs), '小数は第 2 位まで').not.toMatch(/\.\d{3,}/);
+    expect(attrs.d ?? '', '自由曲線は C / S だけを使う').not.toMatch(/q/i);
   }
 }
 

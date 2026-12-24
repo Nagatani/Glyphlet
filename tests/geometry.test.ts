@@ -23,7 +23,7 @@ describe('geometry', () => {
     expect(strokeLength(circle)).toBeCloseTo(2 * Math.PI, 1);
   });
 
-  it.each(['', 'L1 1', 'M1', 'M0 0 L1', 'M0 0 Q1 1 2 2', 'M0 0 l1 1 x', 'M0 0 a1 1 0 2 0 1 1'])(
+  it.each(['', 'L1 1', 'M1', 'M0 0 L1', 'M0 0 T2 2', 'M0 0 l1 1 x', 'M0 0 a1 1 0 2 0 1 1'])(
     '不正なパス "%s" を拒否する',
     (d) => {
       expect(() => parsePath(d)).toThrow();

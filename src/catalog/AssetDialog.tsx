@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { CodeIcon, CopyIcon, DownloadIcon, ImageIcon, LinkIcon, XIcon } from '../lib/react';
 import {
-  renderIcon,
   renderIllustration,
   type IconName,
   type IllustrationName,
 } from '../lib/svg';
+import { renderStyledIcon } from '../lib/svg/sets';
 import { download, formatSvg, resolveColors, svgToDataUrl, svgToJsx, svgToPng } from './export';
-import { DEFAULT_ACCENT, INK, type Settings } from './settings';
+import { DEFAULT_ACCENT, INK, isSet, type Settings } from './settings';
 import { Svg } from './Svg';
 import { UsagePreview } from './UsagePreview';
 
@@ -35,11 +35,12 @@ function describe(selection: Selection, settings: Settings) {
     return {
       width: size,
       height: size,
-      svg: renderIcon(selection.name, { ...options, size }),
-      preview: renderIcon(selection.name, { ...options, size: 240 }),
+      svg: renderStyledIcon(selection.name, { ...options, size }),
+      preview: renderStyledIcon(selection.name, { ...options, size: 240 }),
       usage:
-        `<${pascal(selection.name)}Icon size={${size}} strokeWidth={${strokeWidth}}` +
+        `<${pascal(selection.name)}Icon size={${size}}${variant === 'retro' ? '' : ` strokeWidth={${strokeWidth}}`}` +
         `${variant === 'duotone' ? ' variant="duotone"' : ''}${colorProp} />`,
+      source: isSet(variant) ? `sets/${variant}` : undefined,
     };
   }
   const customAccent = accent === DEFAULT_ACCENT ? undefined : accent;
@@ -50,6 +51,7 @@ function describe(selection: Selection, settings: Settings) {
     svg,
     preview: svg,
     usage: `<${pascal(selection.name)}Illustration${customAccent ? ` accent="${accent}"` : ''}${colorProp} />`,
+    source: undefined,
   };
 }
 
@@ -57,7 +59,7 @@ export function AssetDialog({ selection, settings, onClose }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const [status, setStatus] = useState({ message: '', failed: false });
   const [scale, setScale] = useState(4);
-  const { width, height, svg, preview, usage } = describe(selection, settings);
+  const { width, height, svg, preview, usage, source } = describe(selection, settings);
   const standalone = resolveColors(svg, settings.color || INK[settings.theme]);
 
   useEffect(() => {
@@ -171,7 +173,7 @@ export function AssetDialog({ selection, settings, onClose }: Props) {
         </div>
 
         <div className="snippet">
-          <span>React コンポーネント</span>
+          <span>React コンポーネント{source && `（glyphlet/react/${source}）`}</span>
           <code>{usage}</code>
           <button type="button" className="icon-button" aria-label="コンポーネントの使用例をコピー" onClick={() => copy(usage, '使用例')}>
             <CopyIcon size={16} />
