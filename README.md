@@ -12,7 +12,9 @@
 
 ## カタログを開く
 
-Node.js 22.18 以上が必要です。
+ブラウザで <https://nagatani.github.io/Glyphlet/> を開くと、すぐに使えます。
+
+手元で動かす場合は Node.js 22.18 以上が必要です。
 
 ```bash
 npm install
