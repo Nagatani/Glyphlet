@@ -4,7 +4,7 @@ import { createIcon } from './create';
 export const AlertTriangleIcon = /*#__PURE__*/ createIcon(
   'AlertTriangleIcon',
   <g data-layer="tone" fill="currentColor" stroke="none" opacity="0.2"><path d="M10.3 4.5a2 2 0 0 1 3.4 0l7 12.1a2 2 0 0 1-1.7 3H5a2 2 0 0 1-1.7-3z"/></g>,
-  <><path d="M10.3 4.5a2 2 0 0 1 3.4 0l7 12.1a2 2 0 0 1-1.7 3H5a2 2 0 0 1-1.7-3z"/><path d="M12 9.5v3.5"/><path d="M12 16.2h.01"/></>,
+  <><path d="M10.3 4.5a2 2 0 0 1 3.4 0l7 12.1a2 2 0 0 1-1.7 3H5a2 2 0 0 1-1.7-3z"/><path d="M12 9v3.5"/><path d="M12 16h.01"/></>,
 );
 
 export const ArrowDownIcon = /*#__PURE__*/ createIcon(
@@ -88,13 +88,13 @@ export const BugIcon = /*#__PURE__*/ createIcon(
 export const BuildingIcon = /*#__PURE__*/ createIcon(
   'BuildingIcon',
   <g data-layer="tone" fill="currentColor" stroke="none" opacity="0.2"><path d="M5 21V6a3 3 0 0 1 3-3h5a3 3 0 0 1 3 3v15z"/></g>,
-  <><path d="M5 21V6a3 3 0 0 1 3-3h5a3 3 0 0 1 3 3v15"/><path d="M16 10h1a3 3 0 0 1 3 3v8"/><path d="M3 21h18"/><path d="M9 8h3"/><path d="M9 12h3"/><path d="M9 16h3"/></>,
+  <><path d="M5 21V6a3 3 0 0 1 3-3h5a3 3 0 0 1 3 3v15"/><path d="M16 10h1a3 3 0 0 1 3 3v8"/><path d="M3 21h18"/><path d="M9 8.5h3"/><path d="M9 13h3"/></>,
 );
 
 export const CalendarIcon = /*#__PURE__*/ createIcon(
   'CalendarIcon',
   <g data-layer="tone" fill="currentColor" stroke="none" opacity="0.2"><rect x="4" y="5" width="16" height="16" rx="3"/></g>,
-  <><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M4 10h16"/><path d="M8.5 3v4"/><path d="M15.5 3v4"/><path d="M8.5 15h.01"/><path d="M12 15h.01"/><path d="M15.5 15h.01"/></>,
+  <><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M4 10h16"/><path d="M8.5 3v4"/><path d="M15.5 3v4"/><path d="M8 15h.01"/><path d="M12 15h.01"/><path d="M16 15h.01"/></>,
 );
 
 export const CameraIcon = /*#__PURE__*/ createIcon(
@@ -274,13 +274,13 @@ export const GitBranchIcon = /*#__PURE__*/ createIcon(
 export const GlobeIcon = /*#__PURE__*/ createIcon(
   'GlobeIcon',
   <g data-layer="tone" fill="currentColor" stroke="none" opacity="0.2"><circle cx="12" cy="12" r="9"/></g>,
-  <><circle cx="12" cy="12" r="9"/><path d="M3 12h5.2"/><path d="M15.8 12H21"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></>,
+  <><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></>,
 );
 
 export const GridIcon = /*#__PURE__*/ createIcon(
   'GridIcon',
-  <g data-layer="tone" fill="currentColor" stroke="none" opacity="0.2"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></g>,
-  <><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></>,
+  <g data-layer="tone" fill="currentColor" stroke="none" opacity="0.2"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></g>,
+  <><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></>,
 );
 
 export const HeartIcon = /*#__PURE__*/ createIcon(
@@ -370,7 +370,7 @@ export const MenuIcon = /*#__PURE__*/ createIcon(
 export const MessageIcon = /*#__PURE__*/ createIcon(
   'MessageIcon',
   <g data-layer="tone" fill="currentColor" stroke="none" opacity="0.2"><path d="M7 4h10a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-4.5l-3.9 3.2a1 1 0 0 1-1.6-.8V17a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z"/></g>,
-  <><path d="M7 4h10a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-4.5l-3.9 3.2a1 1 0 0 1-1.6-.8V17a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z"/><path d="M8.5 10.5h.01"/><path d="M12 10.5h.01"/><path d="M15.5 10.5h.01"/></>,
+  <><path d="M7 4h10a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-4.5l-3.9 3.2a1 1 0 0 1-1.6-.8V17a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z"/><path d="M8 10.5h.01"/><path d="M12 10.5h.01"/><path d="M16 10.5h.01"/></>,
 );
 
 export const MessagesIcon = /*#__PURE__*/ createIcon(
@@ -495,8 +495,8 @@ export const SendIcon = /*#__PURE__*/ createIcon(
 
 export const ServerIcon = /*#__PURE__*/ createIcon(
   'ServerIcon',
-  <g data-layer="tone" fill="currentColor" stroke="none" opacity="0.2"><rect x="4" y="3.5" width="16" height="7" rx="2.5"/><rect x="4" y="13.5" width="16" height="7" rx="2.5"/></g>,
-  <><rect x="4" y="3.5" width="16" height="7" rx="2.5"/><rect x="4" y="13.5" width="16" height="7" rx="2.5"/><path d="M8 7h.01"/><path d="M8 17h.01"/><path d="M12.5 7H16"/><path d="M12.5 17H16"/></>,
+  <g data-layer="tone" fill="currentColor" stroke="none" opacity="0.2"><rect x="4" y="4" width="16" height="6" rx="2.5"/><rect x="4" y="14" width="16" height="6" rx="2.5"/></g>,
+  <><rect x="4" y="4" width="16" height="6" rx="2.5"/><rect x="4" y="14" width="16" height="6" rx="2.5"/><path d="M8 7h.01"/><path d="M8 17h.01"/></>,
 );
 
 export const SettingsIcon = /*#__PURE__*/ createIcon(
@@ -640,11 +640,11 @@ export const XIcon = /*#__PURE__*/ createIcon(
 export const XCircleIcon = /*#__PURE__*/ createIcon(
   'XCircleIcon',
   <g data-layer="tone" fill="currentColor" stroke="none" opacity="0.2"><circle cx="12" cy="12" r="9"/></g>,
-  <><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6"/><path d="M15 9l-6 6"/></>,
+  <><circle cx="12" cy="12" r="9"/><path d="M8.5 8.5l7 7"/><path d="M15.5 8.5l-7 7"/></>,
 );
 
 export const YenIcon = /*#__PURE__*/ createIcon(
   'YenIcon',
   <g data-layer="tone" fill="currentColor" stroke="none" opacity="0.2"><circle cx="12" cy="12" r="9"/></g>,
-  <><circle cx="12" cy="12" r="9"/><path d="M8.5 7.5L12 12l3.5-4.5"/><path d="M12 12v5"/><path d="M9 13.5h6"/></>,
+  <><circle cx="12" cy="12" r="9"/><path d="M8.5 7l3.5 5 3.5-5"/><path d="M12 12v5"/><path d="M9 13.5h6"/></>,
 );

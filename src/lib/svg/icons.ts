@@ -4,7 +4,7 @@
 export const iconParts = {
   'alert-triangle': {
     tone: '<g data-layer="tone" fill="currentColor" stroke="none" opacity="0.2"><path d="M10.3 4.5a2 2 0 0 1 3.4 0l7 12.1a2 2 0 0 1-1.7 3H5a2 2 0 0 1-1.7-3z"/></g>',
-    line: '<path d="M10.3 4.5a2 2 0 0 1 3.4 0l7 12.1a2 2 0 0 1-1.7 3H5a2 2 0 0 1-1.7-3z"/><path d="M12 9.5v3.5"/><path d="M12 16.2h.01"/>',
+    line: '<path d="M10.3 4.5a2 2 0 0 1 3.4 0l7 12.1a2 2 0 0 1-1.7 3H5a2 2 0 0 1-1.7-3z"/><path d="M12 9v3.5"/><path d="M12 16h.01"/>',
   },
   'arrow-down': {
     tone: '<g data-layer="tone" fill="currentColor" stroke="none" opacity="0.2"><path d="M12 20l-7-7h14z"/></g>',
@@ -60,11 +60,11 @@ export const iconParts = {
   },
   'building': {
     tone: '<g data-layer="tone" fill="currentColor" stroke="none" opacity="0.2"><path d="M5 21V6a3 3 0 0 1 3-3h5a3 3 0 0 1 3 3v15z"/></g>',
-    line: '<path d="M5 21V6a3 3 0 0 1 3-3h5a3 3 0 0 1 3 3v15"/><path d="M16 10h1a3 3 0 0 1 3 3v8"/><path d="M3 21h18"/><path d="M9 8h3"/><path d="M9 12h3"/><path d="M9 16h3"/>',
+    line: '<path d="M5 21V6a3 3 0 0 1 3-3h5a3 3 0 0 1 3 3v15"/><path d="M16 10h1a3 3 0 0 1 3 3v8"/><path d="M3 21h18"/><path d="M9 8.5h3"/><path d="M9 13h3"/>',
   },
   'calendar': {
     tone: '<g data-layer="tone" fill="currentColor" stroke="none" opacity="0.2"><rect x="4" y="5" width="16" height="16" rx="3"/></g>',
-    line: '<rect x="4" y="5" width="16" height="16" rx="3"/><path d="M4 10h16"/><path d="M8.5 3v4"/><path d="M15.5 3v4"/><path d="M8.5 15h.01"/><path d="M12 15h.01"/><path d="M15.5 15h.01"/>',
+    line: '<rect x="4" y="5" width="16" height="16" rx="3"/><path d="M4 10h16"/><path d="M8.5 3v4"/><path d="M15.5 3v4"/><path d="M8 15h.01"/><path d="M12 15h.01"/><path d="M16 15h.01"/>',
   },
   'camera': {
     tone: '<g data-layer="tone" fill="currentColor" stroke="none" opacity="0.2"><path d="M6 7h1.2a2 2 0 0 0 1.7-1l.6-1a2 2 0 0 1 1.7-1h1.6a2 2 0 0 1 1.7 1l.6 1a2 2 0 0 0 1.7 1H18a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-7a3 3 0 0 1 3-3z"/></g>',
@@ -184,11 +184,11 @@ export const iconParts = {
   },
   'globe': {
     tone: '<g data-layer="tone" fill="currentColor" stroke="none" opacity="0.2"><circle cx="12" cy="12" r="9"/></g>',
-    line: '<circle cx="12" cy="12" r="9"/><path d="M3 12h5.2"/><path d="M15.8 12H21"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>',
+    line: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>',
   },
   'grid': {
-    tone: '<g data-layer="tone" fill="currentColor" stroke="none" opacity="0.2"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></g>',
-    line: '<rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/>',
+    tone: '<g data-layer="tone" fill="currentColor" stroke="none" opacity="0.2"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></g>',
+    line: '<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/>',
   },
   'heart': {
     tone: '<g data-layer="tone" fill="currentColor" stroke="none" opacity="0.2"><path d="M12 20.5c-.6 0-9-5-9-11.2A4.8 4.8 0 0 1 12 7a4.8 4.8 0 0 1 9 2.3c0 6.2-8.4 11.2-9 11.2z"/></g>',
@@ -248,7 +248,7 @@ export const iconParts = {
   },
   'message': {
     tone: '<g data-layer="tone" fill="currentColor" stroke="none" opacity="0.2"><path d="M7 4h10a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-4.5l-3.9 3.2a1 1 0 0 1-1.6-.8V17a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z"/></g>',
-    line: '<path d="M7 4h10a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-4.5l-3.9 3.2a1 1 0 0 1-1.6-.8V17a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z"/><path d="M8.5 10.5h.01"/><path d="M12 10.5h.01"/><path d="M15.5 10.5h.01"/>',
+    line: '<path d="M7 4h10a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-4.5l-3.9 3.2a1 1 0 0 1-1.6-.8V17a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z"/><path d="M8 10.5h.01"/><path d="M12 10.5h.01"/><path d="M16 10.5h.01"/>',
   },
   'messages': {
     tone: '<g data-layer="tone" fill="currentColor" stroke="none" opacity="0.2"><path d="M6.5 4H13a3 3 0 0 1 3 3v3a3 3 0 0 1-3 3H8l-3.4 2.5a1 1 0 0 1-1.6-.8V7.5A3.5 3.5 0 0 1 6.5 4z"/></g>',
@@ -331,8 +331,8 @@ export const iconParts = {
     line: '<path d="M19.6 3.2L4 8.3a1 1 0 0 0-.1 1.9l6.6 2.8a1 1 0 0 1 .5.5l2.8 6.6a1 1 0 0 0 1.9-.1l5.1-15.6a1 1 0 0 0-1.2-1.2z"/><path d="M10.8 13.2L15 9"/>',
   },
   'server': {
-    tone: '<g data-layer="tone" fill="currentColor" stroke="none" opacity="0.2"><rect x="4" y="3.5" width="16" height="7" rx="2.5"/><rect x="4" y="13.5" width="16" height="7" rx="2.5"/></g>',
-    line: '<rect x="4" y="3.5" width="16" height="7" rx="2.5"/><rect x="4" y="13.5" width="16" height="7" rx="2.5"/><path d="M8 7h.01"/><path d="M8 17h.01"/><path d="M12.5 7H16"/><path d="M12.5 17H16"/>',
+    tone: '<g data-layer="tone" fill="currentColor" stroke="none" opacity="0.2"><rect x="4" y="4" width="16" height="6" rx="2.5"/><rect x="4" y="14" width="16" height="6" rx="2.5"/></g>',
+    line: '<rect x="4" y="4" width="16" height="6" rx="2.5"/><rect x="4" y="14" width="16" height="6" rx="2.5"/><path d="M8 7h.01"/><path d="M8 17h.01"/>',
   },
   'settings': {
     tone: '<g data-layer="tone" fill="currentColor" stroke="none" opacity="0.2"><path d="M10.4 5.6L10.59 3.11A9 9 0 0 1 13.41 3.11L13.6 5.6A6.6 6.6 0 0 1 15.4 6.34L15.4 6.34L17.29 4.72A9 9 0 0 1 19.28 6.71L17.66 8.6A6.6 6.6 0 0 1 18.4 10.4L18.4 10.4L20.89 10.59A9 9 0 0 1 20.89 13.41L18.4 13.6A6.6 6.6 0 0 1 17.66 15.4L17.66 15.4L19.28 17.29A9 9 0 0 1 17.29 19.28L15.4 17.66A6.6 6.6 0 0 1 13.6 18.4L13.6 18.4L13.41 20.89A9 9 0 0 1 10.59 20.89L10.4 18.4A6.6 6.6 0 0 1 8.6 17.66L8.6 17.66L6.71 19.28A9 9 0 0 1 4.72 17.29L6.34 15.4A6.6 6.6 0 0 1 5.6 13.6L5.6 13.6L3.11 13.41A9 9 0 0 1 3.11 10.59L5.6 10.4A6.6 6.6 0 0 1 6.34 8.6L6.34 8.6L4.72 6.71A9 9 0 0 1 6.71 4.72L8.6 6.34A6.6 6.6 0 0 1 10.4 5.6z"/></g>',
@@ -428,11 +428,11 @@ export const iconParts = {
   },
   'x-circle': {
     tone: '<g data-layer="tone" fill="currentColor" stroke="none" opacity="0.2"><circle cx="12" cy="12" r="9"/></g>',
-    line: '<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6"/><path d="M15 9l-6 6"/>',
+    line: '<circle cx="12" cy="12" r="9"/><path d="M8.5 8.5l7 7"/><path d="M15.5 8.5l-7 7"/>',
   },
   'yen': {
     tone: '<g data-layer="tone" fill="currentColor" stroke="none" opacity="0.2"><circle cx="12" cy="12" r="9"/></g>',
-    line: '<circle cx="12" cy="12" r="9"/><path d="M8.5 7.5L12 12l3.5-4.5"/><path d="M12 12v5"/><path d="M9 13.5h6"/>',
+    line: '<circle cx="12" cy="12" r="9"/><path d="M8.5 7l3.5 5 3.5-5"/><path d="M12 12v5"/><path d="M9 13.5h6"/>',
   },
 } as const;
 

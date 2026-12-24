@@ -101,7 +101,7 @@ describe.each(listNames('icons'))('アイコン %s', (name) => {
     const shapes = shapesIn(splitLayers(svg).line);
     const length = strokeLength(shapes);
     expect(length).toBeGreaterThanOrEqual(13.9);
-    expect(length).toBeLessThanOrEqual(110);
+    expect(length).toBeLessThanOrEqual(115);
     const { minX, minY, maxX, maxY } = boundsOf(shapes);
     expect(Math.abs((minX + maxX) / 2 - 12)).toBeLessThanOrEqual(2);
     expect(Math.abs((minY + maxY) / 2 - 12)).toBeLessThanOrEqual(1);

@@ -6,7 +6,7 @@
   <path d="M4 10h16" />
   <path d="M8.5 3v4" />
   <path d="M15.5 3v4" />
-  <path d="M8.5 15h.01" />
+  <path d="M8 15h.01" />
   <path d="M12 15h.01" />
-  <path d="M15.5 15h.01" />
+  <path d="M16 15h.01" />
 </svg>

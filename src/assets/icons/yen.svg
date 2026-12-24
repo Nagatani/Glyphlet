@@ -3,7 +3,7 @@
     <circle cx="12" cy="12" r="9" />
   </g>
   <circle cx="12" cy="12" r="9" />
-  <path d="M8.5 7.5L12 12l3.5-4.5" />
+  <path d="M8.5 7l3.5 5 3.5-5" />
   <path d="M12 12v5" />
   <path d="M9 13.5h6" />
 </svg>
