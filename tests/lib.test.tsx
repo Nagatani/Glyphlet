@@ -18,9 +18,11 @@ import {
   type IllustrationName,
 } from '../src/lib/svg';
 import { cyberpunkArt } from '../src/assets/sets/cyberpunk';
+import { showaArt } from '../src/assets/sets/showa';
+import { waArt } from '../src/assets/sets/wa';
 import { modernArt } from '../src/assets/sets/modern';
 import { retroArt } from '../src/assets/sets/retro';
-import { iconSets, renderStyledIcon, SET_SIZE, type SetName } from '../src/lib/svg/sets';
+import { iconSets, renderStyledIcon, SET_SIZE, SET_STROKE, type SetName } from '../src/lib/svg/sets';
 import { descendants, parseSvg as parse, structureOf } from './xml';
 
 const pascal = (name: string) => name.replace(/(?:^|-)(\w)/g, (_, c: string) => c.toUpperCase());
@@ -68,7 +70,7 @@ describe.each(Object.keys(iconSets) as SetName[])('%s セット', (set) => {
       const fromReact = parse(renderToStaticMarkup(createElement(Icon, { variant: set })));
       const fromString = parse(renderStyledIcon(name, { variant: set }));
       expect(structureOf(fromReact), name).toEqual(structureOf(fromString));
-      for (const attr of ['fill', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'viewBox']) {
+      for (const attr of ['fill', 'fill-rule', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'viewBox']) {
         expect(fromReact.getAttribute(attr), `${name} ${attr}`).toBe(fromString.getAttribute(attr) || null);
       }
       expect(fromReact.getAttribute('aria-hidden')).toBe('true');
@@ -104,10 +106,24 @@ describe('セットごとの描き方', () => {
     for (const [name, body] of all('cyberpunk')) for (const d of paths(body)) expect(d, name).not.toMatch(/[acqst]/i);
   });
 
+  it('wa は線を使わず、塗りだけでできている', () => {
+    for (const [name] of all('wa')) expect(renderStyledIcon(name as IconName, { variant: 'wa', strokeWidth: 3 }), name).not.toContain('stroke');
+  });
+
+  it('showa は、影をいちばん下に 1 枚だけ重ね、線と影の端まで枠に収まる', () => {
+    for (const [name, body] of all('showa')) {
+      expect(body, name).toMatch(/^<g opacity="\.3">(?:<path[^>]*>)+<\/g><path/);
+      const { minX, minY, maxX, maxY } = boundsOf(shapesIn(body));
+      const half = SET_STROKE.showa / 2;
+      expect(Math.min(minX, minY) - half, name).toBeGreaterThanOrEqual(0);
+      expect(Math.max(maxX, maxY) + half, name).toBeLessThanOrEqual(24);
+    }
+  });
+
   it('organic 以外は、基本のアイコンの線を使い回さない', () => {
     // 記号は、だれが描いても同じ線になるものだけを例外にする
     const universal = ['minus', 'plus', 'x'];
-    for (const set of ['modern', 'retro', 'cyberpunk'] as const) {
+    for (const set of ['modern', 'retro', 'cyberpunk', 'wa', 'showa'] as const) {
       for (const [name, body] of all(set)) {
         if (universal.includes(name)) continue;
         expect(paths(body), `${set} ${name}`).not.toContain(paths(outlineIcons[name as IconName]).join(''));
@@ -117,7 +133,7 @@ describe('セットごとの描き方', () => {
 
   it('専用の原画は、アイコンの一覧と過不足なく対応する', () => {
     const names = Object.keys(outlineIcons).sort();
-    for (const art of [modernArt, retroArt, cyberpunkArt]) expect(Object.keys(art).sort()).toEqual(names);
+    for (const art of [modernArt, retroArt, cyberpunkArt, waArt, showaArt]) expect(Object.keys(art).sort()).toEqual(names);
   });
 });
 

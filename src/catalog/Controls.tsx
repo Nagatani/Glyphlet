@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { MoonIcon, SunIcon } from '../lib/react';
-import { accentPresets, colorPresets, INK, STYLES, sizeOf, strokeOf, type Settings } from './settings';
+import { accentPresets, colorPresets, hasStroke, INK, STYLES, sizeOf, strokeOf, type Settings } from './settings';
 
 interface Props {
   settings: Settings;
@@ -116,7 +116,7 @@ export function Controls({ settings, onChange, onReset }: Props) {
         step={settings.variant === 'retro' ? 16 : 1}
         onChange={(size) => onChange({ size })}
       />
-      {settings.variant !== 'retro' && (
+      {hasStroke(settings.variant) && (
         <Range
           label="線幅"
           value={settings.strokeWidth}

@@ -11,9 +11,14 @@ export const STYLES: { value: Style; label: string }[] = [
   { value: 'organic', label: 'Organic' },
   { value: 'retro', label: 'Retro' },
   { value: 'cyberpunk', label: 'Cyberpunk' },
+  { value: 'wa', label: 'Wa' },
+  { value: 'showa', label: 'Showa' },
 ];
 
 export const isSet = (style: Style): style is SetName => style !== 'outline' && style !== 'duotone';
+
+/** 線幅を変えられる描き方か。ドット絵の Retro と切り絵の Wa には線がない。 */
+export const hasStroke = (style: Style): boolean => strokeOf(style) > 0;
 
 /** その描き方の標準の線幅。 */
 export const strokeOf = (style: Style): number => (isSet(style) ? SET_STROKE[style] : 2);

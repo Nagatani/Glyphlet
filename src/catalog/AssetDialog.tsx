@@ -7,7 +7,7 @@ import {
 } from '../lib/svg';
 import { renderStyledIcon } from '../lib/svg/sets';
 import { download, formatSvg, resolveColors, svgToDataUrl, svgToJsx, svgToPng } from './export';
-import { DEFAULT_ACCENT, INK, isSet, type Settings } from './settings';
+import { DEFAULT_ACCENT, hasStroke, INK, isSet, type Settings } from './settings';
 import { Svg } from './Svg';
 import { UsagePreview } from './UsagePreview';
 
@@ -38,7 +38,7 @@ function describe(selection: Selection, settings: Settings) {
       svg: renderStyledIcon(selection.name, { ...options, size }),
       preview: renderStyledIcon(selection.name, { ...options, size: 240 }),
       usage:
-        `<${pascal(selection.name)}Icon size={${size}}${variant === 'retro' ? '' : ` strokeWidth={${strokeWidth}}`}` +
+        `<${pascal(selection.name)}Icon size={${size}}${hasStroke(variant) ? ` strokeWidth={${strokeWidth}}` : ''}` +
         `${variant === 'duotone' ? ' variant="duotone"' : ''}${colorProp} />`,
       source: isSet(variant) ? `sets/${variant}` : undefined,
     };
