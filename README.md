@@ -6,7 +6,7 @@
 ![カタログアプリの画面。左に見た目の設定、右にアイコンの一覧が並ぶ](docs/catalog.png)
 
 - **2 つの基本スタイル** — Outline（線画）と Duotone（淡い塗り＋線画）を、同じデータから切り替え
-- **4 つのアイコンセット** — 効果音ライブラリ [Plucklet](https://github.com/Nagatani/Plucklet) の音色をかたどった Modern・Organic・Retro・Cyberpunk。どれも全 108 種
+- **6 つのアイコンセット** — 効果音ライブラリ [Plucklet](https://github.com/Nagatani/Plucklet) の音色をかたどった Modern・Organic・Retro・Cyberpunk・Wa・Showa。どれも全 108 種
 - **色はテーマに追従** — 線は `currentColor`、イラストの差し色は CSS 変数 `--accent`
 - **依存なし** — 素の SVG。React 版が必要とするのも React だけ
 - **アクセシビリティ** — 既定は装飾扱い（`aria-hidden`）。`title` を渡すと読み上げ対象になる
@@ -82,7 +82,7 @@ export function Example() {
 
 ### アイコンセット
 
-[Plucklet](https://github.com/Nagatani/Plucklet) の 4 つの音色に合わせたセットです。音と同じ名前で、部品名は基本のアイコンと変わりません。
+[Plucklet](https://github.com/Nagatani/Plucklet) の音色に合わせたセットです。音と同じ名前で（`showa` だけは音色 `vintage` に合わせています）、部品名は基本のアイコンと変わりません。
 
 | セット | 描き方 | 標準の線幅 |
 | --- | --- | --- |
@@ -90,6 +90,8 @@ export function Example() {
 | `organic` | 筆。太さがゆらぎ、線の端が細くなる。`2.5` 前後まで太くすると、ゆらぎがなじむ | `1.75` |
 | `retro` | 16×16 のドット絵 | なし（`strokeWidth` は無視） |
 | `cyberpunk` | 直線だけの角張った形。角を 45 度に切り落とす | `2` |
+| `wa` | 切り絵と家紋。塗りつぶした形を細い切れ目で分ける。鈴、猪目、四つ目結、反りのある屋根など | なし（`strokeWidth` は無視） |
+| `showa` | ホーロー看板の影付き文字。太く丸い線に、右下へずれた影を付ける。黒電話、足付きテレビ、オート三輪など | `2.25` |
 
 ```tsx
 // 1 つのセットだけを使う
@@ -97,13 +99,13 @@ import { TrashIcon } from './glyphlet/react/sets/retro';
 
 // 画面の上で切り替える
 import { TrashIcon } from './glyphlet/react/switchable';
-<TrashIcon variant="cyberpunk" /> // outline / duotone / modern / organic / retro / cyberpunk
+<TrashIcon variant="cyberpunk" /> // outline / duotone / modern / organic / retro / cyberpunk / wa / showa
 ```
 
 > **Retro は 16 の倍数の大きさ（16・32・48px）で使ってください。** 1 ドットが整数の画素になり、にじまずに表示されます。
 > 高精細（2 倍）の画面なら 24px や 40px でもにじみません。標準の大きさは、このセットだけ 32px です。
 
-`switchable` は 6 通りの描き方をすべて含みます。切り替えない場合は `sets/` から読み込むと軽くなります。
+`switchable` は 8 通りの描き方をすべて含みます。切り替えない場合は `sets/` から読み込むと軽くなります。
 どちらも、使ったアイコンだけがバンドルに含まれます。
 
 ### SVG 文字列（React 以外）
@@ -124,7 +126,7 @@ card.innerHTML = renderIcon('shield-check', { size: 32, variant: 'duotone', colo
 hero.innerHTML = renderIllustration('welcome', { accent: '#2F7DE1' });
 ```
 
-4 つのセットは `sets` から使います。
+6 つのセットは `sets` から使います。
 
 ```ts
 import { renderStyledIcon } from './glyphlet/svg/sets';
@@ -170,7 +172,7 @@ TypeScript のまま公開しているので、Vite などのバンドラーが�
 ## アイコンを追加する
 
 1. [DESIGN.md](DESIGN.md) のルールに沿って `src/assets/icons/<name>.svg` を作る
-2. `src/assets/sets/` の `modern.ts` `retro.ts` `cyberpunk.ts` に、同じ名前の原画を足す（Organic は自動でできる）
+2. `src/assets/sets/` の `modern.ts` `retro.ts` `cyberpunk.ts` `wa.ts` `showa.ts` に、同じ名前の原画を足す（Organic は自動でできる）
 3. `src/assets/catalog.ts` にカテゴリ・日本語名・タグを追加する
 4. `npm run generate` で `src/lib/` を更新する
 5. `npm test` でルール違反がないか確認する

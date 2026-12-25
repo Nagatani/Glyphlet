@@ -1,10 +1,12 @@
 // このファイルは `npm run generate` で自動生成されます。直接編集しないでください。
-/** すべての描き方を 1 つの部品で切り替えられる版。データ量は約 6 倍になるので、切り替えないなら sets/ を直接使う。 */
+/** すべての描き方を 1 つの部品で切り替えられる版。データ量は約 10 倍になるので、切り替えないなら sets/ を直接使う。 */
 import * as base from './icons';
 import * as modern from './sets/modern';
 import * as organic from './sets/organic';
 import * as retro from './sets/retro';
 import * as cyberpunk from './sets/cyberpunk';
+import * as wa from './sets/wa';
+import * as showa from './sets/showa';
 import { createSwitchableIcon } from './sets/create';
 
 export const AlertTriangleIcon = /*#__PURE__*/ createSwitchableIcon('AlertTriangleIcon', {
@@ -13,6 +15,8 @@ export const AlertTriangleIcon = /*#__PURE__*/ createSwitchableIcon('AlertTriang
   organic: organic.AlertTriangleIcon,
   retro: retro.AlertTriangleIcon,
   cyberpunk: cyberpunk.AlertTriangleIcon,
+  wa: wa.AlertTriangleIcon,
+  showa: showa.AlertTriangleIcon,
 });
 
 export const ArrowDownIcon = /*#__PURE__*/ createSwitchableIcon('ArrowDownIcon', {
@@ -21,6 +25,8 @@ export const ArrowDownIcon = /*#__PURE__*/ createSwitchableIcon('ArrowDownIcon',
   organic: organic.ArrowDownIcon,
   retro: retro.ArrowDownIcon,
   cyberpunk: cyberpunk.ArrowDownIcon,
+  wa: wa.ArrowDownIcon,
+  showa: showa.ArrowDownIcon,
 });
 
 export const ArrowLeftIcon = /*#__PURE__*/ createSwitchableIcon('ArrowLeftIcon', {
@@ -29,6 +35,8 @@ export const ArrowLeftIcon = /*#__PURE__*/ createSwitchableIcon('ArrowLeftIcon',
   organic: organic.ArrowLeftIcon,
   retro: retro.ArrowLeftIcon,
   cyberpunk: cyberpunk.ArrowLeftIcon,
+  wa: wa.ArrowLeftIcon,
+  showa: showa.ArrowLeftIcon,
 });
 
 export const ArrowRightIcon = /*#__PURE__*/ createSwitchableIcon('ArrowRightIcon', {
@@ -37,6 +45,8 @@ export const ArrowRightIcon = /*#__PURE__*/ createSwitchableIcon('ArrowRightIcon
   organic: organic.ArrowRightIcon,
   retro: retro.ArrowRightIcon,
   cyberpunk: cyberpunk.ArrowRightIcon,
+  wa: wa.ArrowRightIcon,
+  showa: showa.ArrowRightIcon,
 });
 
 export const ArrowUpIcon = /*#__PURE__*/ createSwitchableIcon('ArrowUpIcon', {
@@ -45,6 +55,8 @@ export const ArrowUpIcon = /*#__PURE__*/ createSwitchableIcon('ArrowUpIcon', {
   organic: organic.ArrowUpIcon,
   retro: retro.ArrowUpIcon,
   cyberpunk: cyberpunk.ArrowUpIcon,
+  wa: wa.ArrowUpIcon,
+  showa: showa.ArrowUpIcon,
 });
 
 export const ArrowUpRightIcon = /*#__PURE__*/ createSwitchableIcon('ArrowUpRightIcon', {
@@ -53,6 +65,8 @@ export const ArrowUpRightIcon = /*#__PURE__*/ createSwitchableIcon('ArrowUpRight
   organic: organic.ArrowUpRightIcon,
   retro: retro.ArrowUpRightIcon,
   cyberpunk: cyberpunk.ArrowUpRightIcon,
+  wa: wa.ArrowUpRightIcon,
+  showa: showa.ArrowUpRightIcon,
 });
 
 export const AtSignIcon = /*#__PURE__*/ createSwitchableIcon('AtSignIcon', {
@@ -61,6 +75,8 @@ export const AtSignIcon = /*#__PURE__*/ createSwitchableIcon('AtSignIcon', {
   organic: organic.AtSignIcon,
   retro: retro.AtSignIcon,
   cyberpunk: cyberpunk.AtSignIcon,
+  wa: wa.AtSignIcon,
+  showa: showa.AtSignIcon,
 });
 
 export const BagIcon = /*#__PURE__*/ createSwitchableIcon('BagIcon', {
@@ -69,6 +85,8 @@ export const BagIcon = /*#__PURE__*/ createSwitchableIcon('BagIcon', {
   organic: organic.BagIcon,
   retro: retro.BagIcon,
   cyberpunk: cyberpunk.BagIcon,
+  wa: wa.BagIcon,
+  showa: showa.BagIcon,
 });
 
 export const BarChartIcon = /*#__PURE__*/ createSwitchableIcon('BarChartIcon', {
@@ -77,6 +95,8 @@ export const BarChartIcon = /*#__PURE__*/ createSwitchableIcon('BarChartIcon', {
   organic: organic.BarChartIcon,
   retro: retro.BarChartIcon,
   cyberpunk: cyberpunk.BarChartIcon,
+  wa: wa.BarChartIcon,
+  showa: showa.BarChartIcon,
 });
 
 export const BellIcon = /*#__PURE__*/ createSwitchableIcon('BellIcon', {
@@ -85,6 +105,8 @@ export const BellIcon = /*#__PURE__*/ createSwitchableIcon('BellIcon', {
   organic: organic.BellIcon,
   retro: retro.BellIcon,
   cyberpunk: cyberpunk.BellIcon,
+  wa: wa.BellIcon,
+  showa: showa.BellIcon,
 });
 
 export const BellOffIcon = /*#__PURE__*/ createSwitchableIcon('BellOffIcon', {
@@ -93,6 +115,8 @@ export const BellOffIcon = /*#__PURE__*/ createSwitchableIcon('BellOffIcon', {
   organic: organic.BellOffIcon,
   retro: retro.BellOffIcon,
   cyberpunk: cyberpunk.BellOffIcon,
+  wa: wa.BellOffIcon,
+  showa: showa.BellOffIcon,
 });
 
 export const BracesIcon = /*#__PURE__*/ createSwitchableIcon('BracesIcon', {
@@ -101,6 +125,8 @@ export const BracesIcon = /*#__PURE__*/ createSwitchableIcon('BracesIcon', {
   organic: organic.BracesIcon,
   retro: retro.BracesIcon,
   cyberpunk: cyberpunk.BracesIcon,
+  wa: wa.BracesIcon,
+  showa: showa.BracesIcon,
 });
 
 export const BriefcaseIcon = /*#__PURE__*/ createSwitchableIcon('BriefcaseIcon', {
@@ -109,6 +135,8 @@ export const BriefcaseIcon = /*#__PURE__*/ createSwitchableIcon('BriefcaseIcon',
   organic: organic.BriefcaseIcon,
   retro: retro.BriefcaseIcon,
   cyberpunk: cyberpunk.BriefcaseIcon,
+  wa: wa.BriefcaseIcon,
+  showa: showa.BriefcaseIcon,
 });
 
 export const BugIcon = /*#__PURE__*/ createSwitchableIcon('BugIcon', {
@@ -117,6 +145,8 @@ export const BugIcon = /*#__PURE__*/ createSwitchableIcon('BugIcon', {
   organic: organic.BugIcon,
   retro: retro.BugIcon,
   cyberpunk: cyberpunk.BugIcon,
+  wa: wa.BugIcon,
+  showa: showa.BugIcon,
 });
 
 export const BuildingIcon = /*#__PURE__*/ createSwitchableIcon('BuildingIcon', {
@@ -125,6 +155,8 @@ export const BuildingIcon = /*#__PURE__*/ createSwitchableIcon('BuildingIcon', {
   organic: organic.BuildingIcon,
   retro: retro.BuildingIcon,
   cyberpunk: cyberpunk.BuildingIcon,
+  wa: wa.BuildingIcon,
+  showa: showa.BuildingIcon,
 });
 
 export const CalendarIcon = /*#__PURE__*/ createSwitchableIcon('CalendarIcon', {
@@ -133,6 +165,8 @@ export const CalendarIcon = /*#__PURE__*/ createSwitchableIcon('CalendarIcon', {
   organic: organic.CalendarIcon,
   retro: retro.CalendarIcon,
   cyberpunk: cyberpunk.CalendarIcon,
+  wa: wa.CalendarIcon,
+  showa: showa.CalendarIcon,
 });
 
 export const CameraIcon = /*#__PURE__*/ createSwitchableIcon('CameraIcon', {
@@ -141,6 +175,8 @@ export const CameraIcon = /*#__PURE__*/ createSwitchableIcon('CameraIcon', {
   organic: organic.CameraIcon,
   retro: retro.CameraIcon,
   cyberpunk: cyberpunk.CameraIcon,
+  wa: wa.CameraIcon,
+  showa: showa.CameraIcon,
 });
 
 export const CartIcon = /*#__PURE__*/ createSwitchableIcon('CartIcon', {
@@ -149,6 +185,8 @@ export const CartIcon = /*#__PURE__*/ createSwitchableIcon('CartIcon', {
   organic: organic.CartIcon,
   retro: retro.CartIcon,
   cyberpunk: cyberpunk.CartIcon,
+  wa: wa.CartIcon,
+  showa: showa.CartIcon,
 });
 
 export const CheckIcon = /*#__PURE__*/ createSwitchableIcon('CheckIcon', {
@@ -157,6 +195,8 @@ export const CheckIcon = /*#__PURE__*/ createSwitchableIcon('CheckIcon', {
   organic: organic.CheckIcon,
   retro: retro.CheckIcon,
   cyberpunk: cyberpunk.CheckIcon,
+  wa: wa.CheckIcon,
+  showa: showa.CheckIcon,
 });
 
 export const CheckCircleIcon = /*#__PURE__*/ createSwitchableIcon('CheckCircleIcon', {
@@ -165,6 +205,8 @@ export const CheckCircleIcon = /*#__PURE__*/ createSwitchableIcon('CheckCircleIc
   organic: organic.CheckCircleIcon,
   retro: retro.CheckCircleIcon,
   cyberpunk: cyberpunk.CheckCircleIcon,
+  wa: wa.CheckCircleIcon,
+  showa: showa.CheckCircleIcon,
 });
 
 export const ChevronDownIcon = /*#__PURE__*/ createSwitchableIcon('ChevronDownIcon', {
@@ -173,6 +215,8 @@ export const ChevronDownIcon = /*#__PURE__*/ createSwitchableIcon('ChevronDownIc
   organic: organic.ChevronDownIcon,
   retro: retro.ChevronDownIcon,
   cyberpunk: cyberpunk.ChevronDownIcon,
+  wa: wa.ChevronDownIcon,
+  showa: showa.ChevronDownIcon,
 });
 
 export const ChevronLeftIcon = /*#__PURE__*/ createSwitchableIcon('ChevronLeftIcon', {
@@ -181,6 +225,8 @@ export const ChevronLeftIcon = /*#__PURE__*/ createSwitchableIcon('ChevronLeftIc
   organic: organic.ChevronLeftIcon,
   retro: retro.ChevronLeftIcon,
   cyberpunk: cyberpunk.ChevronLeftIcon,
+  wa: wa.ChevronLeftIcon,
+  showa: showa.ChevronLeftIcon,
 });
 
 export const ChevronRightIcon = /*#__PURE__*/ createSwitchableIcon('ChevronRightIcon', {
@@ -189,6 +235,8 @@ export const ChevronRightIcon = /*#__PURE__*/ createSwitchableIcon('ChevronRight
   organic: organic.ChevronRightIcon,
   retro: retro.ChevronRightIcon,
   cyberpunk: cyberpunk.ChevronRightIcon,
+  wa: wa.ChevronRightIcon,
+  showa: showa.ChevronRightIcon,
 });
 
 export const ChevronUpIcon = /*#__PURE__*/ createSwitchableIcon('ChevronUpIcon', {
@@ -197,6 +245,8 @@ export const ChevronUpIcon = /*#__PURE__*/ createSwitchableIcon('ChevronUpIcon',
   organic: organic.ChevronUpIcon,
   retro: retro.ChevronUpIcon,
   cyberpunk: cyberpunk.ChevronUpIcon,
+  wa: wa.ChevronUpIcon,
+  showa: showa.ChevronUpIcon,
 });
 
 export const ChevronsUpDownIcon = /*#__PURE__*/ createSwitchableIcon('ChevronsUpDownIcon', {
@@ -205,6 +255,8 @@ export const ChevronsUpDownIcon = /*#__PURE__*/ createSwitchableIcon('ChevronsUp
   organic: organic.ChevronsUpDownIcon,
   retro: retro.ChevronsUpDownIcon,
   cyberpunk: cyberpunk.ChevronsUpDownIcon,
+  wa: wa.ChevronsUpDownIcon,
+  showa: showa.ChevronsUpDownIcon,
 });
 
 export const ClockIcon = /*#__PURE__*/ createSwitchableIcon('ClockIcon', {
@@ -213,6 +265,8 @@ export const ClockIcon = /*#__PURE__*/ createSwitchableIcon('ClockIcon', {
   organic: organic.ClockIcon,
   retro: retro.ClockIcon,
   cyberpunk: cyberpunk.ClockIcon,
+  wa: wa.ClockIcon,
+  showa: showa.ClockIcon,
 });
 
 export const CloudIcon = /*#__PURE__*/ createSwitchableIcon('CloudIcon', {
@@ -221,6 +275,8 @@ export const CloudIcon = /*#__PURE__*/ createSwitchableIcon('CloudIcon', {
   organic: organic.CloudIcon,
   retro: retro.CloudIcon,
   cyberpunk: cyberpunk.CloudIcon,
+  wa: wa.CloudIcon,
+  showa: showa.CloudIcon,
 });
 
 export const CodeIcon = /*#__PURE__*/ createSwitchableIcon('CodeIcon', {
@@ -229,6 +285,8 @@ export const CodeIcon = /*#__PURE__*/ createSwitchableIcon('CodeIcon', {
   organic: organic.CodeIcon,
   retro: retro.CodeIcon,
   cyberpunk: cyberpunk.CodeIcon,
+  wa: wa.CodeIcon,
+  showa: showa.CodeIcon,
 });
 
 export const CompassIcon = /*#__PURE__*/ createSwitchableIcon('CompassIcon', {
@@ -237,6 +295,8 @@ export const CompassIcon = /*#__PURE__*/ createSwitchableIcon('CompassIcon', {
   organic: organic.CompassIcon,
   retro: retro.CompassIcon,
   cyberpunk: cyberpunk.CompassIcon,
+  wa: wa.CompassIcon,
+  showa: showa.CompassIcon,
 });
 
 export const CopyIcon = /*#__PURE__*/ createSwitchableIcon('CopyIcon', {
@@ -245,6 +305,8 @@ export const CopyIcon = /*#__PURE__*/ createSwitchableIcon('CopyIcon', {
   organic: organic.CopyIcon,
   retro: retro.CopyIcon,
   cyberpunk: cyberpunk.CopyIcon,
+  wa: wa.CopyIcon,
+  showa: showa.CopyIcon,
 });
 
 export const CornerDownLeftIcon = /*#__PURE__*/ createSwitchableIcon('CornerDownLeftIcon', {
@@ -253,6 +315,8 @@ export const CornerDownLeftIcon = /*#__PURE__*/ createSwitchableIcon('CornerDown
   organic: organic.CornerDownLeftIcon,
   retro: retro.CornerDownLeftIcon,
   cyberpunk: cyberpunk.CornerDownLeftIcon,
+  wa: wa.CornerDownLeftIcon,
+  showa: showa.CornerDownLeftIcon,
 });
 
 export const CpuIcon = /*#__PURE__*/ createSwitchableIcon('CpuIcon', {
@@ -261,6 +325,8 @@ export const CpuIcon = /*#__PURE__*/ createSwitchableIcon('CpuIcon', {
   organic: organic.CpuIcon,
   retro: retro.CpuIcon,
   cyberpunk: cyberpunk.CpuIcon,
+  wa: wa.CpuIcon,
+  showa: showa.CpuIcon,
 });
 
 export const CreditCardIcon = /*#__PURE__*/ createSwitchableIcon('CreditCardIcon', {
@@ -269,6 +335,8 @@ export const CreditCardIcon = /*#__PURE__*/ createSwitchableIcon('CreditCardIcon
   organic: organic.CreditCardIcon,
   retro: retro.CreditCardIcon,
   cyberpunk: cyberpunk.CreditCardIcon,
+  wa: wa.CreditCardIcon,
+  showa: showa.CreditCardIcon,
 });
 
 export const DatabaseIcon = /*#__PURE__*/ createSwitchableIcon('DatabaseIcon', {
@@ -277,6 +345,8 @@ export const DatabaseIcon = /*#__PURE__*/ createSwitchableIcon('DatabaseIcon', {
   organic: organic.DatabaseIcon,
   retro: retro.DatabaseIcon,
   cyberpunk: cyberpunk.DatabaseIcon,
+  wa: wa.DatabaseIcon,
+  showa: showa.DatabaseIcon,
 });
 
 export const DownloadIcon = /*#__PURE__*/ createSwitchableIcon('DownloadIcon', {
@@ -285,6 +355,8 @@ export const DownloadIcon = /*#__PURE__*/ createSwitchableIcon('DownloadIcon', {
   organic: organic.DownloadIcon,
   retro: retro.DownloadIcon,
   cyberpunk: cyberpunk.DownloadIcon,
+  wa: wa.DownloadIcon,
+  showa: showa.DownloadIcon,
 });
 
 export const ExternalLinkIcon = /*#__PURE__*/ createSwitchableIcon('ExternalLinkIcon', {
@@ -293,6 +365,8 @@ export const ExternalLinkIcon = /*#__PURE__*/ createSwitchableIcon('ExternalLink
   organic: organic.ExternalLinkIcon,
   retro: retro.ExternalLinkIcon,
   cyberpunk: cyberpunk.ExternalLinkIcon,
+  wa: wa.ExternalLinkIcon,
+  showa: showa.ExternalLinkIcon,
 });
 
 export const EyeIcon = /*#__PURE__*/ createSwitchableIcon('EyeIcon', {
@@ -301,6 +375,8 @@ export const EyeIcon = /*#__PURE__*/ createSwitchableIcon('EyeIcon', {
   organic: organic.EyeIcon,
   retro: retro.EyeIcon,
   cyberpunk: cyberpunk.EyeIcon,
+  wa: wa.EyeIcon,
+  showa: showa.EyeIcon,
 });
 
 export const EyeOffIcon = /*#__PURE__*/ createSwitchableIcon('EyeOffIcon', {
@@ -309,6 +385,8 @@ export const EyeOffIcon = /*#__PURE__*/ createSwitchableIcon('EyeOffIcon', {
   organic: organic.EyeOffIcon,
   retro: retro.EyeOffIcon,
   cyberpunk: cyberpunk.EyeOffIcon,
+  wa: wa.EyeOffIcon,
+  showa: showa.EyeOffIcon,
 });
 
 export const FileIcon = /*#__PURE__*/ createSwitchableIcon('FileIcon', {
@@ -317,6 +395,8 @@ export const FileIcon = /*#__PURE__*/ createSwitchableIcon('FileIcon', {
   organic: organic.FileIcon,
   retro: retro.FileIcon,
   cyberpunk: cyberpunk.FileIcon,
+  wa: wa.FileIcon,
+  showa: showa.FileIcon,
 });
 
 export const FileTextIcon = /*#__PURE__*/ createSwitchableIcon('FileTextIcon', {
@@ -325,6 +405,8 @@ export const FileTextIcon = /*#__PURE__*/ createSwitchableIcon('FileTextIcon', {
   organic: organic.FileTextIcon,
   retro: retro.FileTextIcon,
   cyberpunk: cyberpunk.FileTextIcon,
+  wa: wa.FileTextIcon,
+  showa: showa.FileTextIcon,
 });
 
 export const FilterIcon = /*#__PURE__*/ createSwitchableIcon('FilterIcon', {
@@ -333,6 +415,8 @@ export const FilterIcon = /*#__PURE__*/ createSwitchableIcon('FilterIcon', {
   organic: organic.FilterIcon,
   retro: retro.FilterIcon,
   cyberpunk: cyberpunk.FilterIcon,
+  wa: wa.FilterIcon,
+  showa: showa.FilterIcon,
 });
 
 export const FolderIcon = /*#__PURE__*/ createSwitchableIcon('FolderIcon', {
@@ -341,6 +425,8 @@ export const FolderIcon = /*#__PURE__*/ createSwitchableIcon('FolderIcon', {
   organic: organic.FolderIcon,
   retro: retro.FolderIcon,
   cyberpunk: cyberpunk.FolderIcon,
+  wa: wa.FolderIcon,
+  showa: showa.FolderIcon,
 });
 
 export const FolderOpenIcon = /*#__PURE__*/ createSwitchableIcon('FolderOpenIcon', {
@@ -349,6 +435,8 @@ export const FolderOpenIcon = /*#__PURE__*/ createSwitchableIcon('FolderOpenIcon
   organic: organic.FolderOpenIcon,
   retro: retro.FolderOpenIcon,
   cyberpunk: cyberpunk.FolderOpenIcon,
+  wa: wa.FolderOpenIcon,
+  showa: showa.FolderOpenIcon,
 });
 
 export const GiftIcon = /*#__PURE__*/ createSwitchableIcon('GiftIcon', {
@@ -357,6 +445,8 @@ export const GiftIcon = /*#__PURE__*/ createSwitchableIcon('GiftIcon', {
   organic: organic.GiftIcon,
   retro: retro.GiftIcon,
   cyberpunk: cyberpunk.GiftIcon,
+  wa: wa.GiftIcon,
+  showa: showa.GiftIcon,
 });
 
 export const GitBranchIcon = /*#__PURE__*/ createSwitchableIcon('GitBranchIcon', {
@@ -365,6 +455,8 @@ export const GitBranchIcon = /*#__PURE__*/ createSwitchableIcon('GitBranchIcon',
   organic: organic.GitBranchIcon,
   retro: retro.GitBranchIcon,
   cyberpunk: cyberpunk.GitBranchIcon,
+  wa: wa.GitBranchIcon,
+  showa: showa.GitBranchIcon,
 });
 
 export const GlobeIcon = /*#__PURE__*/ createSwitchableIcon('GlobeIcon', {
@@ -373,6 +465,8 @@ export const GlobeIcon = /*#__PURE__*/ createSwitchableIcon('GlobeIcon', {
   organic: organic.GlobeIcon,
   retro: retro.GlobeIcon,
   cyberpunk: cyberpunk.GlobeIcon,
+  wa: wa.GlobeIcon,
+  showa: showa.GlobeIcon,
 });
 
 export const GridIcon = /*#__PURE__*/ createSwitchableIcon('GridIcon', {
@@ -381,6 +475,8 @@ export const GridIcon = /*#__PURE__*/ createSwitchableIcon('GridIcon', {
   organic: organic.GridIcon,
   retro: retro.GridIcon,
   cyberpunk: cyberpunk.GridIcon,
+  wa: wa.GridIcon,
+  showa: showa.GridIcon,
 });
 
 export const HeartIcon = /*#__PURE__*/ createSwitchableIcon('HeartIcon', {
@@ -389,6 +485,8 @@ export const HeartIcon = /*#__PURE__*/ createSwitchableIcon('HeartIcon', {
   organic: organic.HeartIcon,
   retro: retro.HeartIcon,
   cyberpunk: cyberpunk.HeartIcon,
+  wa: wa.HeartIcon,
+  showa: showa.HeartIcon,
 });
 
 export const HelpCircleIcon = /*#__PURE__*/ createSwitchableIcon('HelpCircleIcon', {
@@ -397,6 +495,8 @@ export const HelpCircleIcon = /*#__PURE__*/ createSwitchableIcon('HelpCircleIcon
   organic: organic.HelpCircleIcon,
   retro: retro.HelpCircleIcon,
   cyberpunk: cyberpunk.HelpCircleIcon,
+  wa: wa.HelpCircleIcon,
+  showa: showa.HelpCircleIcon,
 });
 
 export const HomeIcon = /*#__PURE__*/ createSwitchableIcon('HomeIcon', {
@@ -405,6 +505,8 @@ export const HomeIcon = /*#__PURE__*/ createSwitchableIcon('HomeIcon', {
   organic: organic.HomeIcon,
   retro: retro.HomeIcon,
   cyberpunk: cyberpunk.HomeIcon,
+  wa: wa.HomeIcon,
+  showa: showa.HomeIcon,
 });
 
 export const ImageIcon = /*#__PURE__*/ createSwitchableIcon('ImageIcon', {
@@ -413,6 +515,8 @@ export const ImageIcon = /*#__PURE__*/ createSwitchableIcon('ImageIcon', {
   organic: organic.ImageIcon,
   retro: retro.ImageIcon,
   cyberpunk: cyberpunk.ImageIcon,
+  wa: wa.ImageIcon,
+  showa: showa.ImageIcon,
 });
 
 export const InboxIcon = /*#__PURE__*/ createSwitchableIcon('InboxIcon', {
@@ -421,6 +525,8 @@ export const InboxIcon = /*#__PURE__*/ createSwitchableIcon('InboxIcon', {
   organic: organic.InboxIcon,
   retro: retro.InboxIcon,
   cyberpunk: cyberpunk.InboxIcon,
+  wa: wa.InboxIcon,
+  showa: showa.InboxIcon,
 });
 
 export const InfoIcon = /*#__PURE__*/ createSwitchableIcon('InfoIcon', {
@@ -429,6 +535,8 @@ export const InfoIcon = /*#__PURE__*/ createSwitchableIcon('InfoIcon', {
   organic: organic.InfoIcon,
   retro: retro.InfoIcon,
   cyberpunk: cyberpunk.InfoIcon,
+  wa: wa.InfoIcon,
+  showa: showa.InfoIcon,
 });
 
 export const LineChartIcon = /*#__PURE__*/ createSwitchableIcon('LineChartIcon', {
@@ -437,6 +545,8 @@ export const LineChartIcon = /*#__PURE__*/ createSwitchableIcon('LineChartIcon',
   organic: organic.LineChartIcon,
   retro: retro.LineChartIcon,
   cyberpunk: cyberpunk.LineChartIcon,
+  wa: wa.LineChartIcon,
+  showa: showa.LineChartIcon,
 });
 
 export const LinkIcon = /*#__PURE__*/ createSwitchableIcon('LinkIcon', {
@@ -445,6 +555,8 @@ export const LinkIcon = /*#__PURE__*/ createSwitchableIcon('LinkIcon', {
   organic: organic.LinkIcon,
   retro: retro.LinkIcon,
   cyberpunk: cyberpunk.LinkIcon,
+  wa: wa.LinkIcon,
+  showa: showa.LinkIcon,
 });
 
 export const LoaderIcon = /*#__PURE__*/ createSwitchableIcon('LoaderIcon', {
@@ -453,6 +565,8 @@ export const LoaderIcon = /*#__PURE__*/ createSwitchableIcon('LoaderIcon', {
   organic: organic.LoaderIcon,
   retro: retro.LoaderIcon,
   cyberpunk: cyberpunk.LoaderIcon,
+  wa: wa.LoaderIcon,
+  showa: showa.LoaderIcon,
 });
 
 export const LockIcon = /*#__PURE__*/ createSwitchableIcon('LockIcon', {
@@ -461,6 +575,8 @@ export const LockIcon = /*#__PURE__*/ createSwitchableIcon('LockIcon', {
   organic: organic.LockIcon,
   retro: retro.LockIcon,
   cyberpunk: cyberpunk.LockIcon,
+  wa: wa.LockIcon,
+  showa: showa.LockIcon,
 });
 
 export const MailIcon = /*#__PURE__*/ createSwitchableIcon('MailIcon', {
@@ -469,6 +585,8 @@ export const MailIcon = /*#__PURE__*/ createSwitchableIcon('MailIcon', {
   organic: organic.MailIcon,
   retro: retro.MailIcon,
   cyberpunk: cyberpunk.MailIcon,
+  wa: wa.MailIcon,
+  showa: showa.MailIcon,
 });
 
 export const MapPinIcon = /*#__PURE__*/ createSwitchableIcon('MapPinIcon', {
@@ -477,6 +595,8 @@ export const MapPinIcon = /*#__PURE__*/ createSwitchableIcon('MapPinIcon', {
   organic: organic.MapPinIcon,
   retro: retro.MapPinIcon,
   cyberpunk: cyberpunk.MapPinIcon,
+  wa: wa.MapPinIcon,
+  showa: showa.MapPinIcon,
 });
 
 export const MegaphoneIcon = /*#__PURE__*/ createSwitchableIcon('MegaphoneIcon', {
@@ -485,6 +605,8 @@ export const MegaphoneIcon = /*#__PURE__*/ createSwitchableIcon('MegaphoneIcon',
   organic: organic.MegaphoneIcon,
   retro: retro.MegaphoneIcon,
   cyberpunk: cyberpunk.MegaphoneIcon,
+  wa: wa.MegaphoneIcon,
+  showa: showa.MegaphoneIcon,
 });
 
 export const MenuIcon = /*#__PURE__*/ createSwitchableIcon('MenuIcon', {
@@ -493,6 +615,8 @@ export const MenuIcon = /*#__PURE__*/ createSwitchableIcon('MenuIcon', {
   organic: organic.MenuIcon,
   retro: retro.MenuIcon,
   cyberpunk: cyberpunk.MenuIcon,
+  wa: wa.MenuIcon,
+  showa: showa.MenuIcon,
 });
 
 export const MessageIcon = /*#__PURE__*/ createSwitchableIcon('MessageIcon', {
@@ -501,6 +625,8 @@ export const MessageIcon = /*#__PURE__*/ createSwitchableIcon('MessageIcon', {
   organic: organic.MessageIcon,
   retro: retro.MessageIcon,
   cyberpunk: cyberpunk.MessageIcon,
+  wa: wa.MessageIcon,
+  showa: showa.MessageIcon,
 });
 
 export const MessagesIcon = /*#__PURE__*/ createSwitchableIcon('MessagesIcon', {
@@ -509,6 +635,8 @@ export const MessagesIcon = /*#__PURE__*/ createSwitchableIcon('MessagesIcon', {
   organic: organic.MessagesIcon,
   retro: retro.MessagesIcon,
   cyberpunk: cyberpunk.MessagesIcon,
+  wa: wa.MessagesIcon,
+  showa: showa.MessagesIcon,
 });
 
 export const MinusIcon = /*#__PURE__*/ createSwitchableIcon('MinusIcon', {
@@ -517,6 +645,8 @@ export const MinusIcon = /*#__PURE__*/ createSwitchableIcon('MinusIcon', {
   organic: organic.MinusIcon,
   retro: retro.MinusIcon,
   cyberpunk: cyberpunk.MinusIcon,
+  wa: wa.MinusIcon,
+  showa: showa.MinusIcon,
 });
 
 export const MonitorIcon = /*#__PURE__*/ createSwitchableIcon('MonitorIcon', {
@@ -525,6 +655,8 @@ export const MonitorIcon = /*#__PURE__*/ createSwitchableIcon('MonitorIcon', {
   organic: organic.MonitorIcon,
   retro: retro.MonitorIcon,
   cyberpunk: cyberpunk.MonitorIcon,
+  wa: wa.MonitorIcon,
+  showa: showa.MonitorIcon,
 });
 
 export const MoonIcon = /*#__PURE__*/ createSwitchableIcon('MoonIcon', {
@@ -533,6 +665,8 @@ export const MoonIcon = /*#__PURE__*/ createSwitchableIcon('MoonIcon', {
   organic: organic.MoonIcon,
   retro: retro.MoonIcon,
   cyberpunk: cyberpunk.MoonIcon,
+  wa: wa.MoonIcon,
+  showa: showa.MoonIcon,
 });
 
 export const MusicIcon = /*#__PURE__*/ createSwitchableIcon('MusicIcon', {
@@ -541,6 +675,8 @@ export const MusicIcon = /*#__PURE__*/ createSwitchableIcon('MusicIcon', {
   organic: organic.MusicIcon,
   retro: retro.MusicIcon,
   cyberpunk: cyberpunk.MusicIcon,
+  wa: wa.MusicIcon,
+  showa: showa.MusicIcon,
 });
 
 export const PackageIcon = /*#__PURE__*/ createSwitchableIcon('PackageIcon', {
@@ -549,6 +685,8 @@ export const PackageIcon = /*#__PURE__*/ createSwitchableIcon('PackageIcon', {
   organic: organic.PackageIcon,
   retro: retro.PackageIcon,
   cyberpunk: cyberpunk.PackageIcon,
+  wa: wa.PackageIcon,
+  showa: showa.PackageIcon,
 });
 
 export const PencilIcon = /*#__PURE__*/ createSwitchableIcon('PencilIcon', {
@@ -557,6 +695,8 @@ export const PencilIcon = /*#__PURE__*/ createSwitchableIcon('PencilIcon', {
   organic: organic.PencilIcon,
   retro: retro.PencilIcon,
   cyberpunk: cyberpunk.PencilIcon,
+  wa: wa.PencilIcon,
+  showa: showa.PencilIcon,
 });
 
 export const PhoneIcon = /*#__PURE__*/ createSwitchableIcon('PhoneIcon', {
@@ -565,6 +705,8 @@ export const PhoneIcon = /*#__PURE__*/ createSwitchableIcon('PhoneIcon', {
   organic: organic.PhoneIcon,
   retro: retro.PhoneIcon,
   cyberpunk: cyberpunk.PhoneIcon,
+  wa: wa.PhoneIcon,
+  showa: showa.PhoneIcon,
 });
 
 export const PieChartIcon = /*#__PURE__*/ createSwitchableIcon('PieChartIcon', {
@@ -573,6 +715,8 @@ export const PieChartIcon = /*#__PURE__*/ createSwitchableIcon('PieChartIcon', {
   organic: organic.PieChartIcon,
   retro: retro.PieChartIcon,
   cyberpunk: cyberpunk.PieChartIcon,
+  wa: wa.PieChartIcon,
+  showa: showa.PieChartIcon,
 });
 
 export const PinIcon = /*#__PURE__*/ createSwitchableIcon('PinIcon', {
@@ -581,6 +725,8 @@ export const PinIcon = /*#__PURE__*/ createSwitchableIcon('PinIcon', {
   organic: organic.PinIcon,
   retro: retro.PinIcon,
   cyberpunk: cyberpunk.PinIcon,
+  wa: wa.PinIcon,
+  showa: showa.PinIcon,
 });
 
 export const PlayIcon = /*#__PURE__*/ createSwitchableIcon('PlayIcon', {
@@ -589,6 +735,8 @@ export const PlayIcon = /*#__PURE__*/ createSwitchableIcon('PlayIcon', {
   organic: organic.PlayIcon,
   retro: retro.PlayIcon,
   cyberpunk: cyberpunk.PlayIcon,
+  wa: wa.PlayIcon,
+  showa: showa.PlayIcon,
 });
 
 export const PlusIcon = /*#__PURE__*/ createSwitchableIcon('PlusIcon', {
@@ -597,6 +745,8 @@ export const PlusIcon = /*#__PURE__*/ createSwitchableIcon('PlusIcon', {
   organic: organic.PlusIcon,
   retro: retro.PlusIcon,
   cyberpunk: cyberpunk.PlusIcon,
+  wa: wa.PlusIcon,
+  showa: showa.PlusIcon,
 });
 
 export const PowerIcon = /*#__PURE__*/ createSwitchableIcon('PowerIcon', {
@@ -605,6 +755,8 @@ export const PowerIcon = /*#__PURE__*/ createSwitchableIcon('PowerIcon', {
   organic: organic.PowerIcon,
   retro: retro.PowerIcon,
   cyberpunk: cyberpunk.PowerIcon,
+  wa: wa.PowerIcon,
+  showa: showa.PowerIcon,
 });
 
 export const ReceiptIcon = /*#__PURE__*/ createSwitchableIcon('ReceiptIcon', {
@@ -613,6 +765,8 @@ export const ReceiptIcon = /*#__PURE__*/ createSwitchableIcon('ReceiptIcon', {
   organic: organic.ReceiptIcon,
   retro: retro.ReceiptIcon,
   cyberpunk: cyberpunk.ReceiptIcon,
+  wa: wa.ReceiptIcon,
+  showa: showa.ReceiptIcon,
 });
 
 export const RedoIcon = /*#__PURE__*/ createSwitchableIcon('RedoIcon', {
@@ -621,6 +775,8 @@ export const RedoIcon = /*#__PURE__*/ createSwitchableIcon('RedoIcon', {
   organic: organic.RedoIcon,
   retro: retro.RedoIcon,
   cyberpunk: cyberpunk.RedoIcon,
+  wa: wa.RedoIcon,
+  showa: showa.RedoIcon,
 });
 
 export const RefreshIcon = /*#__PURE__*/ createSwitchableIcon('RefreshIcon', {
@@ -629,6 +785,8 @@ export const RefreshIcon = /*#__PURE__*/ createSwitchableIcon('RefreshIcon', {
   organic: organic.RefreshIcon,
   retro: retro.RefreshIcon,
   cyberpunk: cyberpunk.RefreshIcon,
+  wa: wa.RefreshIcon,
+  showa: showa.RefreshIcon,
 });
 
 export const SaveIcon = /*#__PURE__*/ createSwitchableIcon('SaveIcon', {
@@ -637,6 +795,8 @@ export const SaveIcon = /*#__PURE__*/ createSwitchableIcon('SaveIcon', {
   organic: organic.SaveIcon,
   retro: retro.SaveIcon,
   cyberpunk: cyberpunk.SaveIcon,
+  wa: wa.SaveIcon,
+  showa: showa.SaveIcon,
 });
 
 export const ScissorsIcon = /*#__PURE__*/ createSwitchableIcon('ScissorsIcon', {
@@ -645,6 +805,8 @@ export const ScissorsIcon = /*#__PURE__*/ createSwitchableIcon('ScissorsIcon', {
   organic: organic.ScissorsIcon,
   retro: retro.ScissorsIcon,
   cyberpunk: cyberpunk.ScissorsIcon,
+  wa: wa.ScissorsIcon,
+  showa: showa.ScissorsIcon,
 });
 
 export const SearchIcon = /*#__PURE__*/ createSwitchableIcon('SearchIcon', {
@@ -653,6 +815,8 @@ export const SearchIcon = /*#__PURE__*/ createSwitchableIcon('SearchIcon', {
   organic: organic.SearchIcon,
   retro: retro.SearchIcon,
   cyberpunk: cyberpunk.SearchIcon,
+  wa: wa.SearchIcon,
+  showa: showa.SearchIcon,
 });
 
 export const SendIcon = /*#__PURE__*/ createSwitchableIcon('SendIcon', {
@@ -661,6 +825,8 @@ export const SendIcon = /*#__PURE__*/ createSwitchableIcon('SendIcon', {
   organic: organic.SendIcon,
   retro: retro.SendIcon,
   cyberpunk: cyberpunk.SendIcon,
+  wa: wa.SendIcon,
+  showa: showa.SendIcon,
 });
 
 export const ServerIcon = /*#__PURE__*/ createSwitchableIcon('ServerIcon', {
@@ -669,6 +835,8 @@ export const ServerIcon = /*#__PURE__*/ createSwitchableIcon('ServerIcon', {
   organic: organic.ServerIcon,
   retro: retro.ServerIcon,
   cyberpunk: cyberpunk.ServerIcon,
+  wa: wa.ServerIcon,
+  showa: showa.ServerIcon,
 });
 
 export const SettingsIcon = /*#__PURE__*/ createSwitchableIcon('SettingsIcon', {
@@ -677,6 +845,8 @@ export const SettingsIcon = /*#__PURE__*/ createSwitchableIcon('SettingsIcon', {
   organic: organic.SettingsIcon,
   retro: retro.SettingsIcon,
   cyberpunk: cyberpunk.SettingsIcon,
+  wa: wa.SettingsIcon,
+  showa: showa.SettingsIcon,
 });
 
 export const ShareIcon = /*#__PURE__*/ createSwitchableIcon('ShareIcon', {
@@ -685,6 +855,8 @@ export const ShareIcon = /*#__PURE__*/ createSwitchableIcon('ShareIcon', {
   organic: organic.ShareIcon,
   retro: retro.ShareIcon,
   cyberpunk: cyberpunk.ShareIcon,
+  wa: wa.ShareIcon,
+  showa: showa.ShareIcon,
 });
 
 export const ShieldCheckIcon = /*#__PURE__*/ createSwitchableIcon('ShieldCheckIcon', {
@@ -693,6 +865,8 @@ export const ShieldCheckIcon = /*#__PURE__*/ createSwitchableIcon('ShieldCheckIc
   organic: organic.ShieldCheckIcon,
   retro: retro.ShieldCheckIcon,
   cyberpunk: cyberpunk.ShieldCheckIcon,
+  wa: wa.ShieldCheckIcon,
+  showa: showa.ShieldCheckIcon,
 });
 
 export const SlidersIcon = /*#__PURE__*/ createSwitchableIcon('SlidersIcon', {
@@ -701,6 +875,8 @@ export const SlidersIcon = /*#__PURE__*/ createSwitchableIcon('SlidersIcon', {
   organic: organic.SlidersIcon,
   retro: retro.SlidersIcon,
   cyberpunk: cyberpunk.SlidersIcon,
+  wa: wa.SlidersIcon,
+  showa: showa.SlidersIcon,
 });
 
 export const SmileIcon = /*#__PURE__*/ createSwitchableIcon('SmileIcon', {
@@ -709,6 +885,8 @@ export const SmileIcon = /*#__PURE__*/ createSwitchableIcon('SmileIcon', {
   organic: organic.SmileIcon,
   retro: retro.SmileIcon,
   cyberpunk: cyberpunk.SmileIcon,
+  wa: wa.SmileIcon,
+  showa: showa.SmileIcon,
 });
 
 export const SortIcon = /*#__PURE__*/ createSwitchableIcon('SortIcon', {
@@ -717,6 +895,8 @@ export const SortIcon = /*#__PURE__*/ createSwitchableIcon('SortIcon', {
   organic: organic.SortIcon,
   retro: retro.SortIcon,
   cyberpunk: cyberpunk.SortIcon,
+  wa: wa.SortIcon,
+  showa: showa.SortIcon,
 });
 
 export const StarIcon = /*#__PURE__*/ createSwitchableIcon('StarIcon', {
@@ -725,6 +905,8 @@ export const StarIcon = /*#__PURE__*/ createSwitchableIcon('StarIcon', {
   organic: organic.StarIcon,
   retro: retro.StarIcon,
   cyberpunk: cyberpunk.StarIcon,
+  wa: wa.StarIcon,
+  showa: showa.StarIcon,
 });
 
 export const SunIcon = /*#__PURE__*/ createSwitchableIcon('SunIcon', {
@@ -733,6 +915,8 @@ export const SunIcon = /*#__PURE__*/ createSwitchableIcon('SunIcon', {
   organic: organic.SunIcon,
   retro: retro.SunIcon,
   cyberpunk: cyberpunk.SunIcon,
+  wa: wa.SunIcon,
+  showa: showa.SunIcon,
 });
 
 export const TagIcon = /*#__PURE__*/ createSwitchableIcon('TagIcon', {
@@ -741,6 +925,8 @@ export const TagIcon = /*#__PURE__*/ createSwitchableIcon('TagIcon', {
   organic: organic.TagIcon,
   retro: retro.TagIcon,
   cyberpunk: cyberpunk.TagIcon,
+  wa: wa.TagIcon,
+  showa: showa.TagIcon,
 });
 
 export const TargetIcon = /*#__PURE__*/ createSwitchableIcon('TargetIcon', {
@@ -749,6 +935,8 @@ export const TargetIcon = /*#__PURE__*/ createSwitchableIcon('TargetIcon', {
   organic: organic.TargetIcon,
   retro: retro.TargetIcon,
   cyberpunk: cyberpunk.TargetIcon,
+  wa: wa.TargetIcon,
+  showa: showa.TargetIcon,
 });
 
 export const TerminalIcon = /*#__PURE__*/ createSwitchableIcon('TerminalIcon', {
@@ -757,6 +945,8 @@ export const TerminalIcon = /*#__PURE__*/ createSwitchableIcon('TerminalIcon', {
   organic: organic.TerminalIcon,
   retro: retro.TerminalIcon,
   cyberpunk: cyberpunk.TerminalIcon,
+  wa: wa.TerminalIcon,
+  showa: showa.TerminalIcon,
 });
 
 export const TrashIcon = /*#__PURE__*/ createSwitchableIcon('TrashIcon', {
@@ -765,6 +955,8 @@ export const TrashIcon = /*#__PURE__*/ createSwitchableIcon('TrashIcon', {
   organic: organic.TrashIcon,
   retro: retro.TrashIcon,
   cyberpunk: cyberpunk.TrashIcon,
+  wa: wa.TrashIcon,
+  showa: showa.TrashIcon,
 });
 
 export const TrendingDownIcon = /*#__PURE__*/ createSwitchableIcon('TrendingDownIcon', {
@@ -773,6 +965,8 @@ export const TrendingDownIcon = /*#__PURE__*/ createSwitchableIcon('TrendingDown
   organic: organic.TrendingDownIcon,
   retro: retro.TrendingDownIcon,
   cyberpunk: cyberpunk.TrendingDownIcon,
+  wa: wa.TrendingDownIcon,
+  showa: showa.TrendingDownIcon,
 });
 
 export const TrendingUpIcon = /*#__PURE__*/ createSwitchableIcon('TrendingUpIcon', {
@@ -781,6 +975,8 @@ export const TrendingUpIcon = /*#__PURE__*/ createSwitchableIcon('TrendingUpIcon
   organic: organic.TrendingUpIcon,
   retro: retro.TrendingUpIcon,
   cyberpunk: cyberpunk.TrendingUpIcon,
+  wa: wa.TrendingUpIcon,
+  showa: showa.TrendingUpIcon,
 });
 
 export const TruckIcon = /*#__PURE__*/ createSwitchableIcon('TruckIcon', {
@@ -789,6 +985,8 @@ export const TruckIcon = /*#__PURE__*/ createSwitchableIcon('TruckIcon', {
   organic: organic.TruckIcon,
   retro: retro.TruckIcon,
   cyberpunk: cyberpunk.TruckIcon,
+  wa: wa.TruckIcon,
+  showa: showa.TruckIcon,
 });
 
 export const UndoIcon = /*#__PURE__*/ createSwitchableIcon('UndoIcon', {
@@ -797,6 +995,8 @@ export const UndoIcon = /*#__PURE__*/ createSwitchableIcon('UndoIcon', {
   organic: organic.UndoIcon,
   retro: retro.UndoIcon,
   cyberpunk: cyberpunk.UndoIcon,
+  wa: wa.UndoIcon,
+  showa: showa.UndoIcon,
 });
 
 export const UnlockIcon = /*#__PURE__*/ createSwitchableIcon('UnlockIcon', {
@@ -805,6 +1005,8 @@ export const UnlockIcon = /*#__PURE__*/ createSwitchableIcon('UnlockIcon', {
   organic: organic.UnlockIcon,
   retro: retro.UnlockIcon,
   cyberpunk: cyberpunk.UnlockIcon,
+  wa: wa.UnlockIcon,
+  showa: showa.UnlockIcon,
 });
 
 export const UploadIcon = /*#__PURE__*/ createSwitchableIcon('UploadIcon', {
@@ -813,6 +1015,8 @@ export const UploadIcon = /*#__PURE__*/ createSwitchableIcon('UploadIcon', {
   organic: organic.UploadIcon,
   retro: retro.UploadIcon,
   cyberpunk: cyberpunk.UploadIcon,
+  wa: wa.UploadIcon,
+  showa: showa.UploadIcon,
 });
 
 export const UserIcon = /*#__PURE__*/ createSwitchableIcon('UserIcon', {
@@ -821,6 +1025,8 @@ export const UserIcon = /*#__PURE__*/ createSwitchableIcon('UserIcon', {
   organic: organic.UserIcon,
   retro: retro.UserIcon,
   cyberpunk: cyberpunk.UserIcon,
+  wa: wa.UserIcon,
+  showa: showa.UserIcon,
 });
 
 export const UsersIcon = /*#__PURE__*/ createSwitchableIcon('UsersIcon', {
@@ -829,6 +1035,8 @@ export const UsersIcon = /*#__PURE__*/ createSwitchableIcon('UsersIcon', {
   organic: organic.UsersIcon,
   retro: retro.UsersIcon,
   cyberpunk: cyberpunk.UsersIcon,
+  wa: wa.UsersIcon,
+  showa: showa.UsersIcon,
 });
 
 export const VideoIcon = /*#__PURE__*/ createSwitchableIcon('VideoIcon', {
@@ -837,6 +1045,8 @@ export const VideoIcon = /*#__PURE__*/ createSwitchableIcon('VideoIcon', {
   organic: organic.VideoIcon,
   retro: retro.VideoIcon,
   cyberpunk: cyberpunk.VideoIcon,
+  wa: wa.VideoIcon,
+  showa: showa.VideoIcon,
 });
 
 export const WalletIcon = /*#__PURE__*/ createSwitchableIcon('WalletIcon', {
@@ -845,6 +1055,8 @@ export const WalletIcon = /*#__PURE__*/ createSwitchableIcon('WalletIcon', {
   organic: organic.WalletIcon,
   retro: retro.WalletIcon,
   cyberpunk: cyberpunk.WalletIcon,
+  wa: wa.WalletIcon,
+  showa: showa.WalletIcon,
 });
 
 export const XIcon = /*#__PURE__*/ createSwitchableIcon('XIcon', {
@@ -853,6 +1065,8 @@ export const XIcon = /*#__PURE__*/ createSwitchableIcon('XIcon', {
   organic: organic.XIcon,
   retro: retro.XIcon,
   cyberpunk: cyberpunk.XIcon,
+  wa: wa.XIcon,
+  showa: showa.XIcon,
 });
 
 export const XCircleIcon = /*#__PURE__*/ createSwitchableIcon('XCircleIcon', {
@@ -861,6 +1075,8 @@ export const XCircleIcon = /*#__PURE__*/ createSwitchableIcon('XCircleIcon', {
   organic: organic.XCircleIcon,
   retro: retro.XCircleIcon,
   cyberpunk: cyberpunk.XCircleIcon,
+  wa: wa.XCircleIcon,
+  showa: showa.XCircleIcon,
 });
 
 export const YenIcon = /*#__PURE__*/ createSwitchableIcon('YenIcon', {
@@ -869,4 +1085,6 @@ export const YenIcon = /*#__PURE__*/ createSwitchableIcon('YenIcon', {
   organic: organic.YenIcon,
   retro: retro.YenIcon,
   cyberpunk: cyberpunk.YenIcon,
+  wa: wa.YenIcon,
+  showa: showa.YenIcon,
 });

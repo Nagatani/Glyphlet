@@ -61,7 +61,7 @@ ${bodies
 
   return {
     ...Object.fromEntries(sets),
-    'react/switchable.tsx': `${HEADER}/** すべての描き方を 1 つの部品で切り替えられる版。データ量は約 6 倍になるので、切り替えないなら sets/ を直接使う。 */
+    'react/switchable.tsx': `${HEADER}/** すべての描き方を 1 つの部品で切り替えられる版。データ量は約 10 倍になるので、切り替えないなら sets/ を直接使う。 */
 import * as base from './icons';
 ${SET_NAMES.map((set) => `import * as ${set} from './sets/${set}';`).join('\n')}
 import { createSwitchableIcon } from './sets/create';

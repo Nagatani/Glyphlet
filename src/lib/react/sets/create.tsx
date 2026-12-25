@@ -1,7 +1,7 @@
 import { forwardRef, type ComponentType, type ReactNode, type RefAttributes } from 'react';
 import { a11yProps, type IconProps } from '../create';
 
-export type SetName = 'modern' | 'organic' | 'retro' | 'cyberpunk';
+export type SetName = 'modern' | 'organic' | 'retro' | 'cyberpunk' | 'wa' | 'showa';
 
 export type SetIconProps = Omit<IconProps, 'variant'>;
 
@@ -10,11 +10,25 @@ export interface SwitchableIconProps extends SetIconProps {
   variant?: 'outline' | 'duotone' | SetName;
 }
 
-/** セットごとの標準の線幅。`retro` はドット絵なので線幅を持たない。 */
-export const SET_STROKE: Readonly<Record<SetName, number>> = { modern: 1.5, organic: 1.75, retro: 0, cyberpunk: 2 };
+/** セットごとの標準の線幅。`retro` はドット絵、`wa` は切り絵なので線幅を持たない。 */
+export const SET_STROKE: Readonly<Record<SetName, number>> = {
+  modern: 1.5,
+  organic: 1.75,
+  retro: 0,
+  cyberpunk: 2,
+  wa: 0,
+  showa: 2.25,
+};
 
 /** セットごとの標準の大きさ。`retro` は 16 の倍数にすると、1 ドットが整数の画素になりにじまない。 */
-export const SET_SIZE: Readonly<Record<SetName, number>> = { modern: 24, organic: 24, retro: 32, cyberpunk: 24 };
+export const SET_SIZE: Readonly<Record<SetName, number>> = {
+  modern: 24,
+  organic: 24,
+  retro: 32,
+  cyberpunk: 24,
+  wa: 24,
+  showa: 24,
+};
 
 const style = (set: SetName, width: number) => {
   switch (set) {
@@ -27,6 +41,10 @@ const style = (set: SetName, width: number) => {
       return { fill: 'currentColor', shapeRendering: 'crispEdges' } as const;
     case 'cyberpunk':
       return { fill: 'none', stroke: 'currentColor', strokeWidth: width, strokeLinecap: 'butt', strokeLinejoin: 'miter' } as const;
+    case 'wa':
+      return { fill: 'currentColor', fillRule: 'evenodd' } as const;
+    case 'showa':
+      return { fill: 'none', fillRule: 'evenodd', stroke: 'currentColor', strokeWidth: width, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
   }
 };
 

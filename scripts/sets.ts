@@ -1,14 +1,17 @@
 /**
- * Plucklet の 4 つの音色をかたどったアイコンセットを作る。
- * Modern・Retro・Cyberpunk は `src/assets/sets/` の専用の原画から、Organic はマスター SVG の線画を筆の形にして作る。
+ * Plucklet の音色をかたどったアイコンセットを作る。
+ * Modern・Retro・Cyberpunk・Wa・Showa は `src/assets/sets/` の専用の原画から、Organic はマスター SVG の線画を筆の形にして作る。
  */
 import { flattenShape, type Point, type Shape } from './geometry.ts';
 import { cyberpunkArt } from '../src/assets/sets/cyberpunk.ts';
 import { modernArt } from '../src/assets/sets/modern.ts';
 import { retroArt } from '../src/assets/sets/retro.ts';
+import { showaArt } from '../src/assets/sets/showa.ts';
+import { waArt } from '../src/assets/sets/wa.ts';
+import { move } from './shapes.ts';
 import { shapesIn } from './source.ts';
 
-export const SET_NAMES = ['modern', 'organic', 'retro', 'cyberpunk'] as const;
+export const SET_NAMES = ['modern', 'organic', 'retro', 'cyberpunk', 'wa', 'showa'] as const;
 export type SetName = (typeof SET_NAMES)[number];
 
 interface Line {
@@ -237,6 +240,35 @@ function cyberpunk(name: string): string {
   return `${line ? `<path d="${line}"/>` : ''}${solid ? `<path fill="currentColor" stroke="none" d="${solid}"/>` : ''}`;
 }
 
+// ---------- Wa：切り絵。塗りつぶした形と、細い切れ目 ----------
+
+const wa = (name: string) => artOf(waArt, name).map((d) => `<path d="${d}"/>`).join('');
+
+// ---------- Showa：看板の影付き文字。太く丸い線と、右下へずれた影 ----------
+
+/** 影を付けても枠の中央に見えるよう、原画をひと回り小さくして左上へ寄せる。 */
+const SIGN = { scale: 0.93, dx: -0.8, dy: -0.8 };
+const SHADOW = 1.6;
+
+function showa(name: string): string {
+  const { body = [], block = [], plate = [], line = [], detail = [], dot = [] } = artOf(showaArt, name);
+  const place = (d: string, shift = 0) => move(d, { ...SIGN, dx: SIGN.dx + shift, dy: SIGN.dy + shift });
+  const draw = (shapes: string[], attrs: string, shift = 0) =>
+    shapes.map((d) => `<path${attrs} d="${place(d, shift)}"/>`).join('');
+  const [solid, flat] = [' fill="currentColor"', ' fill="currentColor" stroke="none"'];
+  // 影は外側の輪郭だけをずらし、くり抜きは元の位置で抜く。白抜きの文字に影が透けると読みにくくなる
+  const under = plate.map((d) => {
+    const end = d.indexOf('z') + 1;
+    return `<path${flat} d="${place(d.slice(0, end), SHADOW)}${d.length > end ? place(d.slice(end)) : ''}"/>`;
+  });
+  return (
+    `<g opacity=".3">${draw([...body, ...block], solid, SHADOW)}${under.join('')}${draw(line, '', SHADOW)}</g>` +
+    draw([...body, ...line, ...detail], '') +
+    draw(block, solid) +
+    draw([...plate, ...dot], flat)
+  );
+}
+
 /** アイコン 1 つを、指定したセットの描き方にする。 */
 export function restyle(set: SetName, name: string, layers: { tone: string; line: string }): string {
   switch (set) {
@@ -251,5 +283,9 @@ export function restyle(set: SetName, name: string, layers: { tone: string; line
       return retro(name);
     case 'cyberpunk':
       return cyberpunk(name);
+    case 'wa':
+      return wa(name);
+    case 'showa':
+      return showa(name);
   }
 }
