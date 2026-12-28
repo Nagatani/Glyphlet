@@ -57,10 +57,13 @@ const source: Record<CategoryId, string> = {
     link | リンク | 鎖 連結 接続 URL chain connect attach
     scissors | ハサミ | 切り取り カット 切る cut clip trim
     pin | 画びょう | 固定 ピン留め 留める fix stick pushpin
-    sort | 並べ替え | ソート 順番 降順 order descending arrange`,
+    sort | 並べ替え | ソート 順番 降順 order descending arrange
+    more-horizontal | その他 | 三点 メニュー 詳細 もっと見る more menu ellipsis options`,
   communication: `
     bell | ベル | 通知 お知らせ 鈴 アラーム notification alarm alert
-    bell-off | 通知オフ | ミュート 消音 サイレント mute silent notification
+    bell-off | 通知オフ | ミュート 消音 サイレント 通知停止 mute silent notification
+    volume-2 | 音量 | スピーカー 音 サウンド オーディオ speaker sound audio volume
+    volume-x | ミュート | 消音 音なし 無音 mute silent sound off
     mail | メール | 封筒 手紙 受信 送信 email envelope letter
     message | メッセージ | 吹き出し チャット コメント chat comment bubble
     messages | 会話 | チャット やり取り 対話 相談 chat conversation discussion

@@ -397,6 +397,12 @@ export const MoonIcon = /*#__PURE__*/ createIcon(
   <><path d="M20 13.5A8.2 8.2 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/></>,
 );
 
+export const MoreHorizontalIcon = /*#__PURE__*/ createIcon(
+  'MoreHorizontalIcon',
+  <g data-layer="tone" fill="currentColor" stroke="none" opacity="0.2"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></g>,
+  <><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></>,
+);
+
 export const MusicIcon = /*#__PURE__*/ createIcon(
   'MusicIcon',
   <g data-layer="tone" fill="currentColor" stroke="none" opacity="0.2"><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/><path d="M9 10V6.6a2 2 0 0 1 1.6-2l7-1.4A2 2 0 0 1 20 5.2v2.6z"/></g>,
@@ -623,6 +629,18 @@ export const VideoIcon = /*#__PURE__*/ createIcon(
   'VideoIcon',
   <g data-layer="tone" fill="currentColor" stroke="none" opacity="0.2"><rect x="3" y="6" width="12" height="12" rx="3"/></g>,
   <><rect x="3" y="6" width="12" height="12" rx="3"/><path d="M15 10.8l4.5-2.7a1 1 0 0 1 1.5.9v6a1 1 0 0 1-1.5.9L15 13.2"/></>,
+);
+
+export const Volume2Icon = /*#__PURE__*/ createIcon(
+  'Volume2Icon',
+  <g data-layer="tone" fill="currentColor" stroke="none" opacity="0.2"><path d="M11 5 6 9H3v6h3l5 4V5z"/></g>,
+  <><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.2 8.8a4.5 4.5 0 0 1 0 6.4"/><path d="M18 6a8.5 8.5 0 0 1 0 12"/></>,
+);
+
+export const VolumeXIcon = /*#__PURE__*/ createIcon(
+  'VolumeXIcon',
+  <g data-layer="tone" fill="currentColor" stroke="none" opacity="0.2"><path d="M11 5 6 9H3v6h3l5 4V5z"/></g>,
+  <><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m21 9-6 6"/><path d="m15 9 6 6"/></>,
 );
 
 export const WalletIcon = /*#__PURE__*/ createIcon(
