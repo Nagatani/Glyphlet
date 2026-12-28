@@ -397,6 +397,12 @@ export const MoonIcon = /*#__PURE__*/ createSetIcon(
   <><path data-layer="tone" opacity=".35" d="M7.5 3h3v1.5h-1.5v1.5h-1.5v6h1.5v1.5h1.5v1.5h3v1.5h4.5v1.5h-1.5v1.5h-3v1.5h-4.5v-1.5h-3v-1.5h-1.5v-3h-1.5v-6h1.5v-3h1.5v-1.5h1.5z"/><path d="M7.5 1.5h6v1.5h-1.5v1.5h-1.5v-1.5h-3zM7.5 3v1.5h-1.5v-1.5zM6 4.5v1.5h-1.5v-1.5zM10.5 4.5v1.5h-1.5v-1.5zM4.5 6v3h-1.5v-3zM9 6v6h-1.5v-6zM3 9v6h-1.5v-6zM9 12h1.5v1.5h-1.5zM10.5 13.5h3v1.5h-3zM3 15h1.5v3h-1.5zM13.5 15h6v-1.5h3v1.5h-1.5v1.5h-1.5v1.5h-1.5v-1.5h-4.5zM4.5 18h1.5v1.5h-1.5zM18 18v1.5h-1.5v-1.5zM6 19.5h3v1.5h-3zM16.5 19.5v1.5h-3v-1.5zM9 21h4.5v1.5h-4.5z"/></>,
 );
 
+export const MoreHorizontalIcon = /*#__PURE__*/ createSetIcon(
+  'MoreHorizontalIcon',
+  'retro',
+  <><path d="M1.5 10.5h3v3h-3zM9 10.5h3v3h-3zM15 10.5h3v3h-3z"/></>,
+);
+
 export const MusicIcon = /*#__PURE__*/ createSetIcon(
   'MusicIcon',
   'retro',
@@ -623,6 +629,18 @@ export const VideoIcon = /*#__PURE__*/ createSetIcon(
   'VideoIcon',
   'retro',
   <><path data-layer="tone" opacity=".35" d="M3 6h12v12h-12zM19.5 7.5h1.5v9h-1.5v-1.5h-1.5v-6h1.5z"/><path d="M1.5 4.5h15v4.5h1.5v6h-1.5v4.5h-15zM4.5 6h-1.5v12h12v-12zM19.5 6h3v12h-3v-1.5h1.5v-9h-1.5zM19.5 7.5v1.5h-1.5v-1.5zM18 15h1.5v1.5h-1.5z"/></>,
+);
+
+export const Volume2Icon = /*#__PURE__*/ createSetIcon(
+  'Volume2Icon',
+  'retro',
+  <><path data-layer="tone" opacity=".35" d="M7.5 6h1.5v13.5h-1.5v-1.5h-1.5v-3h-3v-4.5h3v-3h1.5z"/><path d="M9 3h1.5v18h-3v-1.5h1.5v-13.5h-1.5v-1.5h1.5zM16.5 3h1.5v1.5h-1.5zM18 4.5h1.5v1.5h-1.5zM16.5 4.5v1.5h-1.5v-1.5zM7.5 6v1.5h-1.5v-1.5zM15 6v3h-1.5v-3zM19.5 6h1.5v12h-1.5zM6 7.5v3h-3v4.5h3v3h-1.5v-1.5h-3v-7.5h3v-1.5zM15 9h1.5v6h-1.5zM13.5 9v6h-1.5v-6zM13.5 15h1.5v3h-1.5zM6 18h1.5v1.5h-1.5zM15 18h1.5v1.5h-1.5zM19.5 18v1.5h-1.5v-1.5zM16.5 19.5h1.5v1.5h-1.5z"/></>,
+);
+
+export const VolumeXIcon = /*#__PURE__*/ createSetIcon(
+  'VolumeXIcon',
+  'retro',
+  <><path data-layer="tone" opacity=".35" d="M7.5 6h1.5v13.5h-1.5v-1.5h-1.5v-3h-3v-4.5h3v-3h1.5z"/><path d="M9 3h1.5v18h-3v-1.5h1.5v-13.5h-1.5v-1.5h1.5zM7.5 6v1.5h-1.5v-1.5zM6 7.5v3h-3v4.5h3v3h-1.5v-1.5h-3v-7.5h3v-1.5zM13.5 6h1.5v1.5h-1.5zM15 7.5h1.5v1.5h-1.5zM19.5 6h1.5v1.5h-1.5zM19.5 7.5v1.5h-1.5v-1.5zM16.5 9h1.5v1.5h-1.5zM18 10.5h1.5v1.5h-1.5zM16.5 10.5v1.5h-1.5v-1.5zM15 12v1.5h-1.5v-1.5zM19.5 12h1.5v1.5h-1.5zM15 13.5h1.5v1.5h-1.5zM19.5 13.5v1.5h-1.5v-1.5zM16.5 15h1.5v1.5h-1.5zM18 16.5h1.5v1.5h-1.5zM16.5 16.5v1.5h-1.5v-1.5zM6 18h1.5v1.5h-1.5zM15 18v1.5h-1.5v-1.5zM19.5 18h1.5v1.5h-1.5z"/></>,
 );
 
 export const WalletIcon = /*#__PURE__*/ createSetIcon(

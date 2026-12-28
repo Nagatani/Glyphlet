@@ -397,6 +397,12 @@ export const MoonIcon = /*#__PURE__*/ createSetIcon(
   <><path d="M11 3L5 7l-2 6 4 6 6 2 5-3 3-5-6 2-5-5z"/></>,
 );
 
+export const MoreHorizontalIcon = /*#__PURE__*/ createSetIcon(
+  'MoreHorizontalIcon',
+  'cyberpunk',
+  <><path fill="currentColor" stroke="none" d="M3.5 10.5h3v3h-3zM10.5 10.5h3v3h-3zM17.5 10.5h3v3h-3z"/></>,
+);
+
 export const MusicIcon = /*#__PURE__*/ createSetIcon(
   'MusicIcon',
   'cyberpunk',
@@ -623,6 +629,18 @@ export const VideoIcon = /*#__PURE__*/ createSetIcon(
   'VideoIcon',
   'cyberpunk',
   <><path d="M3 6h12v9l-3 3H3zM15 11l6-4v10l-6-4"/></>,
+);
+
+export const Volume2Icon = /*#__PURE__*/ createSetIcon(
+  'Volume2Icon',
+  'cyberpunk',
+  <><path d="M3 9h4l4-4v14l-4-4H3zM15 8.5l2 2v3l-2 2M18 5.5l3 3v7l-3 3"/></>,
+);
+
+export const VolumeXIcon = /*#__PURE__*/ createSetIcon(
+  'VolumeXIcon',
+  'cyberpunk',
+  <><path d="M3 9h4l4-4v14l-4-4H3zM15 9l6 6M21 9l-6 6"/></>,
 );
 
 export const WalletIcon = /*#__PURE__*/ createSetIcon(

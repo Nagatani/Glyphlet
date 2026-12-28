@@ -669,6 +669,16 @@ export const MoonIcon = /*#__PURE__*/ createSwitchableIcon('MoonIcon', {
   showa: showa.MoonIcon,
 });
 
+export const MoreHorizontalIcon = /*#__PURE__*/ createSwitchableIcon('MoreHorizontalIcon', {
+  base: base.MoreHorizontalIcon,
+  modern: modern.MoreHorizontalIcon,
+  organic: organic.MoreHorizontalIcon,
+  retro: retro.MoreHorizontalIcon,
+  cyberpunk: cyberpunk.MoreHorizontalIcon,
+  wa: wa.MoreHorizontalIcon,
+  showa: showa.MoreHorizontalIcon,
+});
+
 export const MusicIcon = /*#__PURE__*/ createSwitchableIcon('MusicIcon', {
   base: base.MusicIcon,
   modern: modern.MusicIcon,
@@ -1047,6 +1057,26 @@ export const VideoIcon = /*#__PURE__*/ createSwitchableIcon('VideoIcon', {
   cyberpunk: cyberpunk.VideoIcon,
   wa: wa.VideoIcon,
   showa: showa.VideoIcon,
+});
+
+export const Volume2Icon = /*#__PURE__*/ createSwitchableIcon('Volume2Icon', {
+  base: base.Volume2Icon,
+  modern: modern.Volume2Icon,
+  organic: organic.Volume2Icon,
+  retro: retro.Volume2Icon,
+  cyberpunk: cyberpunk.Volume2Icon,
+  wa: wa.Volume2Icon,
+  showa: showa.Volume2Icon,
+});
+
+export const VolumeXIcon = /*#__PURE__*/ createSwitchableIcon('VolumeXIcon', {
+  base: base.VolumeXIcon,
+  modern: modern.VolumeXIcon,
+  organic: organic.VolumeXIcon,
+  retro: retro.VolumeXIcon,
+  cyberpunk: cyberpunk.VolumeXIcon,
+  wa: wa.VolumeXIcon,
+  showa: showa.VolumeXIcon,
 });
 
 export const WalletIcon = /*#__PURE__*/ createSwitchableIcon('WalletIcon', {

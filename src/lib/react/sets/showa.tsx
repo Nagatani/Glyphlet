@@ -397,6 +397,12 @@ export const MoonIcon = /*#__PURE__*/ createSetIcon(
   <><g opacity=".3"><path fill="currentColor" d="M14.2 4.89A8.18 8.18 0 1 0 20.71 15.59A6.98 6.98 0 0 1 14.2 4.89z"/><path fill="currentColor" stroke="none" d="M18.38 4.43L19.22 6.38L21.17 7.22L19.22 8.06L18.38 10.01L17.54 8.06L15.59 7.22L17.54 6.38z"/></g><path d="M12.6 3.3A8.18 8.18 0 1 0 19.11 13.99A6.98 6.98 0 0 1 12.6 3.3z"/><path fill="currentColor" stroke="none" d="M16.78 2.83L17.62 4.78L19.57 5.62L17.62 6.46L16.78 8.41L15.94 6.46L13.99 5.62L15.94 4.78z"/></>,
 );
 
+export const MoreHorizontalIcon = /*#__PURE__*/ createSetIcon(
+  'MoreHorizontalIcon',
+  'showa',
+  <><g opacity=".3"><path fill="currentColor" d="M4.24 12.8A2.05 2.05 0 1 0 8.34 12.8A2.05 2.05 0 1 0 4.24 12.8z"/><path fill="currentColor" d="M10.75 12.8A2.05 2.05 0 1 0 14.85 12.8A2.05 2.05 0 1 0 10.75 12.8z"/><path fill="currentColor" d="M17.26 12.8A2.05 2.05 0 1 0 21.36 12.8A2.05 2.05 0 1 0 17.26 12.8z"/></g><path fill="currentColor" d="M2.64 11.2A2.05 2.05 0 1 0 6.74 11.2A2.05 2.05 0 1 0 2.64 11.2z"/><path fill="currentColor" d="M9.15 11.2A2.05 2.05 0 1 0 13.25 11.2A2.05 2.05 0 1 0 9.15 11.2z"/><path fill="currentColor" d="M15.66 11.2A2.05 2.05 0 1 0 19.76 11.2A2.05 2.05 0 1 0 15.66 11.2z"/></>,
+);
+
 export const MusicIcon = /*#__PURE__*/ createSetIcon(
   'MusicIcon',
   'showa',
@@ -623,6 +629,18 @@ export const VideoIcon = /*#__PURE__*/ createSetIcon(
   'VideoIcon',
   'showa',
   <><g opacity=".3"><path fill="currentColor" d="M6.29 11.87L13.73 11.87A1.86 1.86 0 0 1 15.59 13.73L15.59 18.85A1.86 1.86 0 0 1 13.73 20.71L6.29 20.71A1.86 1.86 0 0 1 4.43 18.85L4.43 13.73A1.86 1.86 0 0 1 6.29 11.87z"/><path fill="currentColor" d="M17.92 14.94L21.17 13.08L21.17 19.59L17.92 17.73z"/><path fill="currentColor" stroke="none" d="M4.15 6.94A3.07 3.07 0 1 0 10.29 6.94A3.07 3.07 0 1 0 4.15 6.94zM4.6 5.34A1.02 1.02 0 1 0 6.64 5.34A1.02 1.02 0 1 0 4.6 5.34z"/><path fill="currentColor" stroke="none" d="M10.94 7.22A2.79 2.79 0 1 0 16.52 7.22A2.79 2.79 0 1 0 10.94 7.22zM11.2 5.62A.93 .93 0 1 0 13.06 5.62A.93 .93 0 1 0 11.2 5.62z"/></g><path d="M4.69 10.27L12.13 10.27A1.86 1.86 0 0 1 13.99 12.13L13.99 17.25A1.86 1.86 0 0 1 12.13 19.11L4.69 19.11A1.86 1.86 0 0 1 2.83 17.25L2.83 12.13A1.86 1.86 0 0 1 4.69 10.27z"/><path fill="currentColor" d="M16.32 13.34L19.57 11.48L19.57 17.99L16.32 16.13z"/><path fill="currentColor" stroke="none" d="M2.55 5.34A3.07 3.07 0 1 0 8.69 5.34A3.07 3.07 0 1 0 2.55 5.34zM4.6 5.34A1.02 1.02 0 1 0 6.64 5.34A1.02 1.02 0 1 0 4.6 5.34z"/><path fill="currentColor" stroke="none" d="M9.34 5.62A2.79 2.79 0 1 0 14.92 5.62A2.79 2.79 0 1 0 9.34 5.62zM11.2 5.62A.93 .93 0 1 0 13.06 5.62A.93 .93 0 1 0 11.2 5.62z"/></>,
+);
+
+export const Volume2Icon = /*#__PURE__*/ createSetIcon(
+  'Volume2Icon',
+  'showa',
+  <><g opacity=".3"><path fill="currentColor" d="M4.89 10.01L7.96 10.01L12.34 6.29L12.34 19.31L7.96 15.59L4.89 15.59z"/><path d="M15.59 9.82A4.28 4.28 0 0 1 15.59 15.78"/><path d="M18.19 7.22A8 8 0 0 1 18.19 18.38"/></g><path d="M3.3 8.41L6.36 8.41L10.74 4.69L10.74 17.71L6.36 13.99L3.3 13.99z"/><path d="M13.99 8.22A4.28 4.28 0 0 1 13.99 14.18"/><path d="M16.59 5.62A8 8 0 0 1 16.59 16.78"/></>,
+);
+
+export const VolumeXIcon = /*#__PURE__*/ createSetIcon(
+  'VolumeXIcon',
+  'showa',
+  <><g opacity=".3"><path fill="currentColor" d="M4.89 10.01L7.96 10.01L12.34 6.29L12.34 19.31L7.96 15.59L4.89 15.59z"/><path d="M15.59 10.01L20.71 15.59"/><path d="M20.71 10.01L15.59 15.59"/></g><path d="M3.3 8.41L6.36 8.41L10.74 4.69L10.74 17.71L6.36 13.99L3.3 13.99z"/><path d="M13.99 8.41L19.11 13.99"/><path d="M19.11 8.41L13.99 13.99"/></>,
 );
 
 export const WalletIcon = /*#__PURE__*/ createSetIcon(

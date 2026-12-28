@@ -13,7 +13,7 @@ export interface SwitchableIconProps extends SetIconProps {
 /** セットごとの標準の線幅。`retro` はドット絵、`wa` は切り絵なので線幅を持たない。 */
 export const SET_STROKE: Readonly<Record<SetName, number>> = {
   modern: 1.5,
-  organic: 1.75,
+  organic: 2.5,
   retro: 0,
   cyberpunk: 2,
   wa: 0,

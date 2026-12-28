@@ -134,6 +134,8 @@ export const cyberpunkIcons = {
     '<path d="M3 4h18v9l-3 3H3zM12 16v4M7 20h10"/>',
   'moon':
     '<path d="M11 3L5 7l-2 6 4 6 6 2 5-3 3-5-6 2-5-5z"/>',
+  'more-horizontal':
+    '<path fill="currentColor" stroke="none" d="M3.5 10.5h3v3h-3zM10.5 10.5h3v3h-3zM17.5 10.5h3v3h-3z"/>',
   'music':
     '<path d="M9 18V5l11-2v13"/><path fill="currentColor" stroke="none" d="M3 18l2-2h5v3l-2 2H3zM14 16l2-2h5v3l-2 2h-5z"/>',
   'package':
@@ -210,6 +212,10 @@ export const cyberpunkIcons = {
     '<path d="M6.5 4h4L13 6.5v2L10.5 11h-4L4 8.5v-2zM3 20v-3l2.5-2.5h6L14 17v3zM15 4h2l2 2.5v2L17 11h-2M17 14.5h1.5L21 17v3h-4"/>',
   'video':
     '<path d="M3 6h12v9l-3 3H3zM15 11l6-4v10l-6-4"/>',
+  'volume-2':
+    '<path d="M3 9h4l4-4v14l-4-4H3zM15 8.5l2 2v3l-2 2M18 5.5l3 3v7l-3 3"/>',
+  'volume-x':
+    '<path d="M3 9h4l4-4v14l-4-4H3zM15 9l6 6M21 9l-6 6"/>',
   'wallet':
     '<path d="M18 8V5H3v15h15l3-3V8H3"/><path fill="currentColor" stroke="none" d="M14 12h7v4h-7z"/>',
   'x':
