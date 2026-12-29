@@ -400,7 +400,7 @@ export const MoonIcon = /*#__PURE__*/ createSetIcon(
 export const MoreHorizontalIcon = /*#__PURE__*/ createSetIcon(
   'MoreHorizontalIcon',
   'retro',
-  <><path d="M1.5 10.5h3v3h-3zM9 10.5h3v3h-3zM15 10.5h3v3h-3z"/></>,
+  <><path d="M3 10.5h3v3h-3zM10.5 10.5h3v3h-3zM18 10.5h3v3h-3z"/></>,
 );
 
 export const MusicIcon = /*#__PURE__*/ createSetIcon(

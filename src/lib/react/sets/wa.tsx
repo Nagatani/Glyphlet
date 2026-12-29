@@ -634,7 +634,7 @@ export const VideoIcon = /*#__PURE__*/ createSetIcon(
 export const Volume2Icon = /*#__PURE__*/ createSetIcon(
   'Volume2Icon',
   'wa',
-  <><path d="M3 9L6.2 9L11.5 4.5L11.5 19.5L6.2 15L3 15z"/><path d="M7.56 8.27A5.8 5.8 0 0 1 16.44 8.27L14.91 9.56A3.8 3.8 0 0 0 9.09 9.56z"/><path d="M4.75 6.34A9.2 9.2 0 0 1 19.25 6.34L17.67 7.57A7.2 7.2 0 0 0 6.33 7.57z"/></>,
+  <><path d="M3 9L6.2 9L11.5 4.5L11.5 19.5L6.2 15L3 15z"/><path d="M15.73 7.56A5.8 5.8 0 0 1 15.73 16.44L14.44 14.91A3.8 3.8 0 0 0 14.44 9.09z"/><path d="M17.66 4.75A9.2 9.2 0 0 1 17.66 19.25L16.43 17.67A7.2 7.2 0 0 0 16.43 6.33z"/></>,
 );
 
 export const VolumeXIcon = /*#__PURE__*/ createSetIcon(
