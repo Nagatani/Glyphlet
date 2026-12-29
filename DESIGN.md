@@ -80,6 +80,7 @@ Modern・Retro・Cyberpunk・Wa・Showa は、アイコンごとに専用の原�
 
 - **Retro** は文字の表で描く。すべての座標がマス目に乗り、16 の倍数の大きさで 1 ドットが整数の画素になる **[検証]**。
   矢印やチェックは 2 ドット幅、物の輪郭は 1 ドット幅にして、中を淡い面で埋める。
+  追加・削除・確認などの派生形は、`@on 下の絵 x,y 部品` で共通の部品（`retroParts`）を重ねて作る。
 - **Cyberpunk** は曲線と円弧を使わない **[検証]**。円は八角形、矢じりと点は塗りつぶした面にする。
 - **Modern** は、見分けるのに要る形を主の線に置く。淡い線が見えなくても何の絵か分かるようにする。
 - **Wa** は塗りだけで描き、線を使わない **[検証]**。中の様子は幅 1.2〜1.6 の切れ目で表す。これより細いと 16px で消える。
@@ -119,6 +120,9 @@ Modern・Retro・Cyberpunk・Wa・Showa は、アイコンごとに専用の原�
 | React アイコン | PascalCase + `Icon` | `ArrowUpRightIcon` |
 | React イラスト | PascalCase + `Illustration` | `NotFoundIllustration` |
 
+同じ対象に付ける修飾は `-plus`（追加）`-minus`（除外）`-check`（確認済み）`-x`（却下・削除）`-off`（無効）に揃え、
+どのセットでも同じ位置に同じ記号を置く。
+
 用途の言葉（「削除」「delete」など）は `src/assets/catalog.ts` のタグに入れ、検索で見つかるようにします。
 
 ## 7. アクセシビリティ
@@ -129,7 +133,7 @@ Modern・Retro・Cyberpunk・Wa・Showa は、アイコンごとに専用の原�
 ## 8. 追加の手順
 
 1. `src/assets/icons/<name>.svg` をマスター形式で作る。
-2. `src/assets/sets/` の 3 ファイルに、同じ名前の原画を足す。
+2. `src/assets/sets/` の `modern.ts` `retro.ts` `cyberpunk.ts` `wa.ts` `showa.ts` に、同じ名前の原画を足す。
 3. `src/assets/catalog.ts` にカテゴリ・日本語名・タグを追加する。
 4. `npm run generate` で `src/lib/` を再生成する。
 5. `npm test` を通し、カタログで 16px・線幅 1〜3・両スタイルを目視する。
