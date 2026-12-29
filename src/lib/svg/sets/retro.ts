@@ -135,7 +135,7 @@ export const retroIcons = {
   'moon':
     '<path data-layer="tone" opacity=".35" d="M7.5 3h3v1.5h-1.5v1.5h-1.5v6h1.5v1.5h1.5v1.5h3v1.5h4.5v1.5h-1.5v1.5h-3v1.5h-4.5v-1.5h-3v-1.5h-1.5v-3h-1.5v-6h1.5v-3h1.5v-1.5h1.5z"/><path d="M7.5 1.5h6v1.5h-1.5v1.5h-1.5v-1.5h-3zM7.5 3v1.5h-1.5v-1.5zM6 4.5v1.5h-1.5v-1.5zM10.5 4.5v1.5h-1.5v-1.5zM4.5 6v3h-1.5v-3zM9 6v6h-1.5v-6zM3 9v6h-1.5v-6zM9 12h1.5v1.5h-1.5zM10.5 13.5h3v1.5h-3zM3 15h1.5v3h-1.5zM13.5 15h6v-1.5h3v1.5h-1.5v1.5h-1.5v1.5h-1.5v-1.5h-4.5zM4.5 18h1.5v1.5h-1.5zM18 18v1.5h-1.5v-1.5zM6 19.5h3v1.5h-3zM16.5 19.5v1.5h-3v-1.5zM9 21h4.5v1.5h-4.5z"/>',
   'more-horizontal':
-    '<path d="M1.5 10.5h3v3h-3zM9 10.5h3v3h-3zM15 10.5h3v3h-3z"/>',
+    '<path d="M3 10.5h3v3h-3zM10.5 10.5h3v3h-3zM18 10.5h3v3h-3z"/>',
   'music':
     '<path d="M7.5 3h15v16.5h-1.5v1.5h-6v-1.5h-1.5v-3h1.5v-1.5h4.5v-9h-9v13.5h-1.5v1.5h-6v-1.5h-1.5v-3h1.5v-1.5h4.5z"/>',
   'package':

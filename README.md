@@ -1,12 +1,12 @@
 # Glyphlet
 
-統一したデザインルールで描いた SVG アイコン 108 種と、Web アプリ向けイラスト 10 種。
+統一したデザインルールで描いた SVG アイコン 111 種と、Web アプリ向けイラスト 10 種。
 検索・カスタマイズ・コピーができるカタログアプリも付いています。
 
 ![カタログアプリの画面。左に見た目の設定、右にアイコンの一覧が並ぶ](docs/catalog.png)
 
 - **2 つの基本スタイル** — Outline（線画）と Duotone（淡い塗り＋線画）を、同じデータから切り替え
-- **6 つのアイコンセット** — 効果音ライブラリ [Plucklet](https://github.com/Nagatani/Plucklet) の音色をかたどった Modern・Organic・Retro・Cyberpunk・Wa・Showa。どれも全 108 種
+- **6 つのアイコンセット** — 効果音ライブラリ [Plucklet](https://github.com/Nagatani/Plucklet) の音色をかたどった Modern・Organic・Retro・Cyberpunk・Wa・Showa。どれも全 111 種
 - **色はテーマに追従** — 線は `currentColor`、イラストの差し色は CSS 変数 `--accent`
 - **依存なし** — 素の SVG。React 版が必要とするのも React だけ
 - **アクセシビリティ** — 既定は装飾扱い（`aria-hidden`）。`title` を渡すと読み上げ対象になる
@@ -87,7 +87,7 @@ export function Example() {
 | セット | 描き方 | 標準の線幅 |
 | --- | --- | --- |
 | `modern` | 丸みのある細い線。補助の線は淡く添える | `1.5` |
-| `organic` | 筆。太さがゆらぎ、線の端が細くなる。`2.5` 前後まで太くすると、ゆらぎがなじむ | `1.75` |
+| `organic` | 筆。太さがゆらぎ、線の端が細くなる。ゆらぎがなじむよう太めにする | `2.5` |
 | `retro` | 16×16 のドット絵 | なし（`strokeWidth` は無視） |
 | `cyberpunk` | 直線だけの角張った形。角を 45 度に切り落とす | `2` |
 | `wa` | 切り絵と家紋。塗りつぶした形を細い切れ目で分ける。鈴、猪目、四つ目結、反りのある屋根など | なし（`strokeWidth` は無視） |
