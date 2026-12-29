@@ -8,23 +8,27 @@ interface Props {
   onReset: () => void;
 }
 
-function Range(props: {
+export function Range(props: {
   label: string;
+  /** 値の後ろに付ける単位。既定値 `px` */
+  unit?: string;
   value: number;
   min: number;
   max: number;
   step: number;
   onChange: (value: number) => void;
 }) {
-  const { label, value, onChange, ...range } = props;
+  const { label, unit = 'px', value, onChange, ...range } = props;
   return (
     <label className="field">
       <span className="field-head">
         {label}
-        <output>{value}px</output>
+        <output>{value}{unit}</output>
       </span>
       <input
         type="range"
+        // <label> の名前は先にある <output> に付くため、つまみにも付ける
+        aria-label={label}
         value={value}
         onChange={(event) => onChange(Number(event.target.value))}
         {...range}
@@ -33,7 +37,7 @@ function Range(props: {
   );
 }
 
-function Segmented<T extends string>(props: {
+export function Segmented<T extends string>(props: {
   legend: string;
   name: string;
   value: T;

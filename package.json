@@ -11,6 +11,8 @@
     "./react/switchable": "./src/lib/react/switchable.tsx",
     "./react/sets/*": "./src/lib/react/sets/*.tsx",
     "./react/animations": "./src/lib/react/animations.tsx",
+    "./motion": "./src/lib/motion/index.ts",
+    "./motion/react": "./src/lib/motion/react.tsx",
     "./svg": "./src/lib/svg/index.ts",
     "./svg/sets": "./src/lib/svg/sets/index.ts",
     "./svg/animations": "./src/lib/svg/animations/index.ts",

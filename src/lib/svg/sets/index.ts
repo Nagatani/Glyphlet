@@ -1,5 +1,6 @@
 import type { IconName } from '../icons';
-import { escapeXml, renderIcon, type IconOptions, type IconVariant } from '../render';
+import { renderIcon, type IconOptions, type IconVariant } from '../render';
+import { escapeXml } from '../wrap';
 import { cyberpunkIcons } from './cyberpunk';
 import { modernIcons } from './modern';
 import { organicIcons } from './organic';
