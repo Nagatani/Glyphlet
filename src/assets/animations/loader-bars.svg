@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <style>
+    .gl-loader-bars-bar-1 { animation: gl-loader-bars-wave calc(1s / var(--gl-speed, 1)) ease-in-out infinite var(--gl-play, running); transform-origin: 24px 24px; }
+    .gl-loader-bars-bar-2 { animation: gl-loader-bars-wave calc(1s / var(--gl-speed, 1)) ease-in-out calc(-0.88s / var(--gl-speed, 1)) infinite var(--gl-play, running); transform-origin: 24px 24px; }
+    .gl-loader-bars-bar-3 { animation: gl-loader-bars-wave calc(1s / var(--gl-speed, 1)) ease-in-out calc(-0.76s / var(--gl-speed, 1)) infinite var(--gl-play, running); transform-origin: 24px 24px; }
+    .gl-loader-bars-bar-4 { animation: gl-loader-bars-wave calc(1s / var(--gl-speed, 1)) ease-in-out calc(-0.64s / var(--gl-speed, 1)) infinite var(--gl-play, running); transform-origin: 24px 24px; }
+    .gl-loader-bars-bar-5 { animation: gl-loader-bars-wave calc(1s / var(--gl-speed, 1)) ease-in-out calc(-0.52s / var(--gl-speed, 1)) infinite var(--gl-play, running); transform-origin: 24px 24px; }
+    @keyframes gl-loader-bars-wave { 0%, 70%, 100% { transform: scaleY(0.4); } 35% { transform: scaleY(1); } }
+    @keyframes gl-loader-bars-calm { 50% { opacity: 0.45; } }
+    @media (prefers-reduced-motion: reduce) {
+      .gl-loader-bars-bar-1, .gl-loader-bars-bar-2, .gl-loader-bars-bar-3, .gl-loader-bars-bar-4, .gl-loader-bars-bar-5 { animation: none; }
+      .gl-loader-bars { animation: gl-loader-bars-calm calc(2.4s / var(--gl-speed, 1)) ease-in-out infinite var(--gl-play, running); }
+    }
+  </style>
+  <g class="gl-loader-bars" fill="currentColor" stroke="none">
+    <rect class="gl-loader-bars-bar-1" x="3" y="7" width="6" height="34" rx="3" />
+    <rect class="gl-loader-bars-bar-2" x="12" y="7" width="6" height="34" rx="3" />
+    <rect class="gl-loader-bars-bar-3" x="21" y="7" width="6" height="34" rx="3" />
+    <rect class="gl-loader-bars-bar-4" x="30" y="7" width="6" height="34" rx="3" />
+    <rect class="gl-loader-bars-bar-5" x="39" y="7" width="6" height="34" rx="3" />
+  </g>
+</svg>

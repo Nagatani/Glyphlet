@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <style>
+    .gl-success-check-disc { animation: gl-success-check-pop calc(0.4s / var(--gl-speed, 1)) ease-out both var(--gl-play, running); transform-origin: 48px 48px; }
+    .gl-success-check-ring { animation: gl-success-check-draw calc(0.6s / var(--gl-speed, 1)) ease-in-out both var(--gl-play, running); stroke-dasharray: 1 1; }
+    .gl-success-check-check { animation: gl-success-check-draw calc(0.35s / var(--gl-speed, 1)) ease-out calc(0.5s / var(--gl-speed, 1)) both var(--gl-play, running); stroke-dasharray: 1 1; }
+    @keyframes gl-success-check-pop { from { transform: scale(0.6); opacity: 0; } }
+    @keyframes gl-success-check-draw { from { stroke-dashoffset: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      .gl-success-check-disc, .gl-success-check-ring, .gl-success-check-check { animation: none; }
+    }
+  </style>
+  <g class="gl-success-check-disc" fill="var(--accent, #F2643D)" stroke="none" opacity="0.28">
+    <circle cx="48" cy="48" r="36" />
+  </g>
+  <path class="gl-success-check-ring" pathLength="1" d="M48 12a36 36 0 1 1 0 72 36 36 0 0 1 0-72" />
+  <path class="gl-success-check-check" pathLength="1" stroke="var(--accent, #F2643D)" d="M32 49l11 11 22-23" />
+</svg>

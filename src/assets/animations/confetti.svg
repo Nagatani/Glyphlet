@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <style>
+    .gl-confetti-cone { animation: gl-confetti-kick calc(2.4s / var(--gl-speed, 1)) ease-out infinite var(--gl-play, running); transform-origin: 84px 204px; }
+    .gl-confetti-bit-1 { animation: gl-confetti-fly-1 calc(2.4s / var(--gl-speed, 1)) ease-out infinite var(--gl-play, running); transform-box: fill-box; transform-origin: center; }
+    .gl-confetti-bit-2 { animation: gl-confetti-fly-2 calc(2.4s / var(--gl-speed, 1)) ease-out infinite var(--gl-play, running); transform-box: fill-box; transform-origin: center; }
+    .gl-confetti-bit-3 { animation: gl-confetti-fly-3 calc(2.4s / var(--gl-speed, 1)) ease-out infinite var(--gl-play, running); transform-box: fill-box; transform-origin: center; }
+    .gl-confetti-bit-4 { animation: gl-confetti-fly-4 calc(2.4s / var(--gl-speed, 1)) ease-out infinite var(--gl-play, running); transform-box: fill-box; transform-origin: center; }
+    .gl-confetti-bit-5 { animation: gl-confetti-fly-5 calc(2.4s / var(--gl-speed, 1)) ease-out infinite var(--gl-play, running); transform-box: fill-box; transform-origin: center; }
+    .gl-confetti-bit-6 { animation: gl-confetti-fly-6 calc(2.4s / var(--gl-speed, 1)) ease-out infinite var(--gl-play, running); transform-box: fill-box; transform-origin: center; }
+    .gl-confetti-streamer { animation: gl-confetti-draw calc(2.4s / var(--gl-speed, 1)) ease-out infinite var(--gl-play, running); stroke-dasharray: 1 1; }
+    @keyframes gl-confetti-kick { 0%, 20%, 100% { transform: scale(1); } 6% { transform: scale(0.92); } }
+    @keyframes gl-confetti-fly-1 { 0%, 5% { transform: translate(-56px, 76px) scale(0.2) rotate(0); opacity: 0; } 12% { opacity: 1; } 45%, 75% { transform: translate(0, 0) scale(1) rotate(360deg); opacity: 1; } 100% { transform: translate(0, 26px) scale(1) rotate(450deg); opacity: 0; } }
+    @keyframes gl-confetti-fly-2 { 0%, 5% { transform: translate(-2px, 92px) scale(0.2) rotate(0); opacity: 0; } 12% { opacity: 1; } 45%, 75% { transform: translate(0, 0) scale(1) rotate(180deg); opacity: 1; } 100% { transform: translate(0, 26px) scale(1) rotate(270deg); opacity: 0; } }
+    @keyframes gl-confetti-fly-3 { 0%, 5% { transform: translate(-90px, 26px) scale(0.2) rotate(0); opacity: 0; } 12% { opacity: 1; } 45%, 75% { transform: translate(0, 0) scale(1) rotate(360deg); opacity: 1; } 100% { transform: translate(0, 26px) scale(1) rotate(450deg); opacity: 0; } }
+    @keyframes gl-confetti-fly-4 { 0%, 5% { transform: translate(-30px, 50px) scale(0.2) rotate(0); opacity: 0; } 12% { opacity: 1; } 45%, 75% { transform: translate(0, 0) scale(1) rotate(180deg); opacity: 1; } 100% { transform: translate(0, 26px) scale(1) rotate(270deg); opacity: 0; } }
+    @keyframes gl-confetti-fly-5 { 0%, 5% { transform: translate(-78px, -14px) scale(0.2) rotate(0); opacity: 0; } 12% { opacity: 1; } 45%, 75% { transform: translate(0, 0) scale(1) rotate(360deg); opacity: 1; } 100% { transform: translate(0, 26px) scale(1) rotate(450deg); opacity: 0; } }
+    @keyframes gl-confetti-fly-6 { 0%, 5% { transform: translate(-40px, 6px) scale(0.2) rotate(0); opacity: 0; } 12% { opacity: 1; } 45%, 75% { transform: translate(0, 0) scale(1) rotate(180deg); opacity: 1; } 100% { transform: translate(0, 26px) scale(1) rotate(270deg); opacity: 0; } }
+    @keyframes gl-confetti-draw { 0%, 5% { stroke-dashoffset: 1; opacity: 1; } 45%, 75% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .gl-confetti-cone, .gl-confetti-bit-1, .gl-confetti-bit-2, .gl-confetti-bit-3, .gl-confetti-bit-4, .gl-confetti-bit-5, .gl-confetti-bit-6, .gl-confetti-streamer { animation: none; }
+    }
+  </style>
+  <g fill="var(--accent, #F2643D)" stroke="none" opacity="0.12">
+    <path d="M66 66c26-34 72-42 112-34s78 28 88 66 0 76-32 92-60 10-100 12-78-8-90-46-2-60 22-90z" />
+  </g>
+  <g class="gl-confetti-cone">
+    <path fill="var(--accent, #F2643D)" fill-opacity="0.28" d="M84 204l38-94 56 56z" />
+    <path d="M111 137l40 40" />
+    <path d="M99 167l22 22" />
+  </g>
+  <path class="gl-confetti-streamer" pathLength="1" stroke="var(--accent, #F2643D)" d="M138 108c-14-20 8-28-4-50" />
+  <path class="gl-confetti-streamer" pathLength="1" stroke="var(--accent, #F2643D)" d="M190 158c20 14 28-8 50 4" />
+  <path class="gl-confetti-streamer" pathLength="1" stroke="var(--accent, #F2643D)" d="M164 118l34-34" />
+  <circle class="gl-confetti-bit-1" cx="204" cy="62" r="7" fill="var(--accent, #F2643D)" />
+  <rect class="gl-confetti-bit-2" x="143.5" y="39.5" width="13" height="13" rx="3" />
+  <rect class="gl-confetti-bit-3" x="231.5" y="105.5" width="13" height="13" rx="3" fill="var(--accent, #F2643D)" />
+  <circle class="gl-confetti-bit-4" cx="178" cy="88" r="6" />
+  <circle class="gl-confetti-bit-5" cx="226" cy="152" r="6" fill="var(--accent, #F2643D)" />
+  <rect class="gl-confetti-bit-6" x="182.5" y="126.5" width="11" height="11" rx="3" />
+  <path d="M44 208h24" />
+  <path d="M112 208h100" />
+  <path d="M228 208h36" />
+  <path d="M280 208h4" />
+</svg>

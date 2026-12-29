@@ -5,7 +5,7 @@ import type { Shape } from './geometry.ts';
 
 const ASSETS = join(import.meta.dirname, '../src/assets');
 
-export type AssetKind = 'icons' | 'illustrations';
+export type AssetKind = 'icons' | 'illustrations' | 'animations';
 
 export function listNames(kind: AssetKind): string[] {
   return readdirSync(join(ASSETS, kind))
@@ -23,6 +23,20 @@ export function innerMarkup(svg: string): string {
   const match = /^<svg\b[^>]*>([\s\S]*)<\/svg>\s*$/.exec(svg);
   if (!match) throw new Error('ルート要素が <svg> ではありません');
   return match[1]!.replace(/>\s+</g, '><').replace(/\s+\/>/g, '/>').trim();
+}
+
+/** アニメーションを、大きさ・CSS・図形に分ける。CSS は 1 行に詰める。 */
+export function splitAnimation(svg: string) {
+  const root = /^<svg\b[^>]* viewBox="0 0 (\d+) (\d+)"[^>]* stroke-width="(\d+)"/.exec(svg);
+  const match = /^<style>([\s\S]*?)<\/style>([\s\S]+)$/.exec(innerMarkup(svg));
+  if (!root || !match) throw new Error('viewBox と stroke-width、先頭の <style> が必要です');
+  return {
+    width: Number(root[1]),
+    height: Number(root[2]),
+    strokeWidth: Number(root[3]),
+    css: match[1]!.trim().replace(/\s*\n\s*/g, ''),
+    body: match[2]!,
+  };
 }
 
 /** アイコンの中身を、淡い塗りと線画の 2 レイヤーに分ける。 */

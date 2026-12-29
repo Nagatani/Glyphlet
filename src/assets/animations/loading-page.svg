@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <style>
+    .gl-loading-page-block-1 { animation: gl-loading-page-shimmer calc(1.6s / var(--gl-speed, 1)) ease-in-out infinite var(--gl-play, running); }
+    .gl-loading-page-block-2 { animation: gl-loading-page-shimmer calc(1.6s / var(--gl-speed, 1)) ease-in-out calc(-1.42s / var(--gl-speed, 1)) infinite var(--gl-play, running); }
+    .gl-loading-page-block-3 { animation: gl-loading-page-shimmer calc(1.6s / var(--gl-speed, 1)) ease-in-out calc(-1.24s / var(--gl-speed, 1)) infinite var(--gl-play, running); }
+    .gl-loading-page-block-4 { animation: gl-loading-page-shimmer calc(1.6s / var(--gl-speed, 1)) ease-in-out calc(-1.06s / var(--gl-speed, 1)) infinite var(--gl-play, running); }
+    .gl-loading-page-bar { animation: gl-loading-page-run calc(1.6s / var(--gl-speed, 1)) ease-in-out infinite var(--gl-play, running); }
+    @keyframes gl-loading-page-shimmer { 0%, 70%, 100% { opacity: 0.28; } 35% { opacity: 0.85; } }
+    @keyframes gl-loading-page-run { from { stroke-dashoffset: 66; } to { stroke-dashoffset: -166; } }
+    @keyframes gl-loading-page-calm { 50% { opacity: 0.45; } }
+    @media (prefers-reduced-motion: reduce) {
+      .gl-loading-page-block-1, .gl-loading-page-block-2, .gl-loading-page-block-3, .gl-loading-page-block-4, .gl-loading-page-bar { animation: none; }
+      .gl-loading-page { animation: gl-loading-page-calm calc(2.4s / var(--gl-speed, 1)) ease-in-out infinite var(--gl-play, running); }
+    }
+  </style>
+  <g fill="var(--accent, #F2643D)" stroke="none" opacity="0.12">
+    <path d="M54 72c24-36 66-46 106-46s84 10 106 46 12 80-12 106-56 26-94 26-70 0-94-26-34-70-12-106z" />
+  </g>
+  <rect x="68" y="44" width="184" height="148" rx="14" />
+  <path d="M68 72h184" />
+  <path d="M84 58h.01M98 58h.01M112 58h.01" />
+  <g class="gl-loading-page" fill="var(--accent, #F2643D)" stroke="none">
+    <rect class="gl-loading-page-block-1" x="84" y="88" width="56" height="52" rx="6" opacity="0.28" />
+    <rect class="gl-loading-page-block-2" x="154" y="88" width="82" height="12" rx="6" opacity="0.28" />
+    <rect class="gl-loading-page-block-3" x="154" y="108" width="60" height="12" rx="6" opacity="0.28" />
+    <rect class="gl-loading-page-block-4" x="154" y="128" width="72" height="12" rx="6" opacity="0.28" />
+  </g>
+  <g stroke-width="8">
+    <path opacity="0.15" d="M88 166h144" />
+    <path class="gl-loading-page-bar" stroke="var(--accent, #F2643D)" stroke-dasharray="56 260" d="M88 166h144" />
+  </g>
+  <path d="M40 210h148" />
+  <path d="M204 210h48" />
+  <path d="M268 210h6" />
+  <g stroke="var(--accent, #F2643D)">
+    <path d="M276 64v10M271 69h10" />
+  </g>
+</svg>

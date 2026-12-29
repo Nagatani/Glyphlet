@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <style>
+    .gl-processing-gear { animation: gl-processing-spin calc(9s / var(--gl-speed, 1)) linear infinite var(--gl-play, running); transform-origin: 128px 96px; }
+    .gl-processing-gear-2 { animation: gl-processing-spin calc(6s / var(--gl-speed, 1)) linear infinite var(--gl-play, running); transform-origin: 194.9px 141.7px; animation-direction: reverse; }
+    .gl-processing-dot-1 { animation: gl-processing-blink calc(1.5s / var(--gl-speed, 1)) ease-in-out infinite var(--gl-play, running); }
+    .gl-processing-dot-2 { animation: gl-processing-blink calc(1.5s / var(--gl-speed, 1)) ease-in-out calc(-1.3s / var(--gl-speed, 1)) infinite var(--gl-play, running); }
+    .gl-processing-dot-3 { animation: gl-processing-blink calc(1.5s / var(--gl-speed, 1)) ease-in-out calc(-1.1s / var(--gl-speed, 1)) infinite var(--gl-play, running); }
+    @keyframes gl-processing-spin { to { transform: rotate(360deg); } }
+    @keyframes gl-processing-blink { 0%, 70%, 100% { opacity: 1; } 35% { opacity: 0.2; } }
+    @media (prefers-reduced-motion: reduce) {
+      .gl-processing-gear, .gl-processing-gear-2, .gl-processing-dot-1, .gl-processing-dot-2, .gl-processing-dot-3 { animation: none; }
+    }
+  </style>
+  <g fill="var(--accent, #F2643D)" stroke="none" opacity="0.12">
+    <path d="M56 84c22-38 70-58 116-54s80 24 94 60-2 76-26 96-56 12-92 14-74 0-94-34-12-56 2-82z" />
+  </g>
+  <g class="gl-processing-gear">
+    <path fill="var(--accent, #F2643D)" fill-opacity="0.28" d="M165.85 114.2L175.1 122.41A54 54 0 0 1 169.68 130.33L158.68 124.69A42 42 0 0 1 151.68 130.69L155.59 142.42A54 54 0 0 1 146.93 146.57L140.23 136.18A42 42 0 0 1 131.17 137.88L128.68 150A54 54 0 0 1 119.11 149.26L118.5 136.91A42 42 0 0 1 109.8 133.85L101.59 143.1A54 54 0 0 1 93.67 137.68L99.31 126.68A42 42 0 0 1 93.31 119.68L81.58 123.59A54 54 0 0 1 77.43 114.93L87.82 108.23A42 42 0 0 1 86.12 99.17L74 96.68A54 54 0 0 1 74.74 87.11L87.09 86.5A42 42 0 0 1 90.15 77.8L80.9 69.59A54 54 0 0 1 86.32 61.67L97.32 67.31A42 42 0 0 1 104.32 61.31L100.41 49.58A54 54 0 0 1 109.07 45.43L115.77 55.82A42 42 0 0 1 124.83 54.12L127.32 42A54 54 0 0 1 136.89 42.74L137.5 55.09A42 42 0 0 1 146.2 58.15L154.41 48.9A54 54 0 0 1 162.33 54.32L156.69 65.32A42 42 0 0 1 162.69 72.32L174.42 68.41A54 54 0 0 1 178.57 77.07L168.18 83.77A42 42 0 0 1 169.88 92.83L182 95.32A54 54 0 0 1 181.26 104.89L168.91 105.5A42 42 0 0 1 165.85 114.2z" />
+    <circle cx="128" cy="96" r="17" />
+    <path d="M128 68v4M128 120v4M100 96h4M152 96h4" />
+  </g>
+  <g class="gl-processing-gear-2">
+    <path fill="var(--accent, #F2643D)" d="M176.14 123.7L170.08 112.92A38 38 0 0 1 178.56 107.39L185.98 117.28A26 26 0 0 1 194.37 115.71L197.7 103.8A38 38 0 0 1 207.6 105.89L205.86 118.12A26 26 0 0 1 212.9 122.94L223.68 116.88A38 38 0 0 1 229.21 125.36L219.32 132.78A26 26 0 0 1 220.89 141.17L232.8 144.5A38 38 0 0 1 230.71 154.4L218.48 152.66A26 26 0 0 1 213.66 159.7L219.72 170.48A38 38 0 0 1 211.24 176.01L203.82 166.12A26 26 0 0 1 195.43 167.69L192.1 179.6A38 38 0 0 1 182.2 177.51L183.94 165.28A26 26 0 0 1 176.9 160.46L166.12 166.52A38 38 0 0 1 160.59 158.04L170.48 150.62A26 26 0 0 1 168.91 142.23L157 138.9A38 38 0 0 1 159.09 129L171.32 130.74A26 26 0 0 1 176.14 123.7z" />
+    <circle cx="194.9" cy="141.7" r="9" stroke="var(--on-accent, #FFFFFF)" />
+  </g>
+  <g fill="var(--accent, #F2643D)" stroke="none">
+    <circle class="gl-processing-dot-1" cx="72" cy="182" r="5" />
+    <circle class="gl-processing-dot-2" cx="90" cy="182" r="5" />
+    <circle class="gl-processing-dot-3" cx="108" cy="182" r="5" />
+  </g>
+  <path d="M44 206h140" />
+  <path d="M200 206h48" />
+  <path d="M264 206h6" />
+  <g stroke="var(--accent, #F2643D)">
+    <path d="M250 60v10M245 65h10" />
+  </g>
+</svg>

@@ -6,7 +6,7 @@ import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { restyle, SET_NAMES } from './sets.ts';
-import { innerMarkup, listNames, readSource, splitLayers } from './source.ts';
+import { innerMarkup, listNames, readSource, splitAnimation, splitLayers } from './source.ts';
 
 const LIB = join(import.meta.dirname, '../src/lib');
 const HEADER = '// このファイルは `npm run generate` で自動生成されます。直接編集しないでください。\n';
@@ -15,7 +15,7 @@ const pascal = (name: string) =>
   name.replace(/(?:^|-)(\w)/g, (_, letter: string) => letter.toUpperCase());
 
 const toJsx = (markup: string) =>
-  markup.replace(/ ([a-z]+(?:-[a-z]+)+)="/g, (whole, attr: string) =>
+  markup.replaceAll(' class="', ' className="').replace(/ ([a-z]+(?:-[a-z]+)+)="/g, (whole, attr: string) =>
     attr.startsWith('data-') || attr.startsWith('aria-')
       ? whole
       : ` ${attr.replace(/-(\w)/g, (_, letter: string) => letter.toUpperCase())}="`,
@@ -30,6 +30,11 @@ export function generate(): Record<string, string> {
   const illustrations = listNames('illustrations').map((name) => ({
     name,
     body: innerMarkup(readSource('illustrations', name)),
+  }));
+
+  const animations = listNames('animations').map((name) => ({
+    name,
+    ...splitAnimation(readSource('animations', name)),
   }));
 
   const sets = SET_NAMES.flatMap((set) => {
@@ -88,6 +93,28 @@ ${illustrations.map(({ name, body }) => `  '${name}':\n    '${body}',`).join('\n
 } as const;
 
 export type IllustrationName = keyof typeof illustrationParts;
+`,
+    'svg/animations/data.ts': `${HEADER}
+/** 各アニメーションの大きさ・CSS・図形。 */
+export const animationParts = {
+${animations
+  .map(
+    ({ name, width, height, strokeWidth, css, body }) =>
+      `  '${name}': {\n    width: ${width},\n    height: ${height},\n    strokeWidth: ${strokeWidth},\n    css: '${css}',\n    body: '${body}',\n  },`,
+  )
+  .join('\n')}
+} as const;
+
+export type AnimationName = keyof typeof animationParts;
+`,
+    'react/animations.tsx': `${HEADER}import { createAnimation } from './create-animation';
+
+${animations
+  .map(
+    ({ name, width, height, strokeWidth, css, body }) =>
+      `export const ${pascal(name)}Animation = /*#__PURE__*/ createAnimation(\n  '${pascal(name)}Animation',\n  { width: ${width}, height: ${height}, strokeWidth: ${strokeWidth} },\n  '${css}',\n  <>${toJsx(body)}</>,\n);`,
+  )
+  .join('\n\n')}
 `,
     'react/icons.tsx': `${HEADER}import { createIcon } from './create';
 

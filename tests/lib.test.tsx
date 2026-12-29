@@ -17,6 +17,7 @@ import {
   type IconName,
   type IllustrationName,
 } from '../src/lib/svg';
+import { animationNames, renderAnimation } from '../src/lib/svg/animations';
 import { cyberpunkArt } from '../src/assets/sets/cyberpunk';
 import { showaArt } from '../src/assets/sets/showa';
 import { waArt } from '../src/assets/sets/wa';
@@ -143,6 +144,37 @@ it('renderStyledIcon は、色・題名・従来の 2 つの描き方にも対�
   expect(parse(svg).getAttribute('role')).toBe('img');
   expect(renderStyledIcon('trash')).toBe(outlineIcons.trash);
   expect(renderStyledIcon('trash', { variant: 'duotone' })).toBe(duotoneIcons.trash);
+});
+
+describe('アニメーション', () => {
+  const Component = (name: string) =>
+    (reactLib as unknown as Record<string, typeof reactLib.LoaderRingAnimation>)[`${pascal(name)}Animation`]!;
+
+  it.each(animationNames)('React 版と SVG 文字列版の一致: %s', (name) => {
+    for (const options of [{}, { speed: 2, paused: true }]) {
+      const fromReact = parse(renderToStaticMarkup(createElement(Component(name), options)));
+      const fromString = parse(renderAnimation(name, options));
+      expect(structureOf(fromReact)).toEqual(structureOf(fromString));
+      expect(fromReact.getElementsByTagName('style')[0]?.textContent).toBe(fromString.getElementsByTagName('style')[0]?.textContent);
+      for (const attr of ['width', 'height', 'viewBox', 'stroke-width', 'style', 'aria-hidden']) {
+        expect(fromReact.getAttribute(attr), attr).toBe(fromString.getAttribute(attr));
+      }
+    }
+  });
+
+  it('大きさ・色・速さ・題名を指定できる', () => {
+    const svg = renderAnimation('uploading', { width: 160, color: '#123456', accent: '#00AA88', speed: 0.5, title: '送信中' });
+    const root = parse(svg);
+    expect([root.getAttribute('width'), root.getAttribute('height')]).toEqual(['160', '120']);
+    expect(root.getAttribute('style')).toBe('--gl-speed:0.5');
+    expect(root.getAttribute('role')).toBe('img');
+    expect(svg).toContain('#00AA88');
+    expect(svg).not.toMatch(/currentColor|var\(--accent/);
+    const html = renderToStaticMarkup(createElement(reactLib.LoaderRingAnimation, { size: 96, accent: '#00AA88', title: '読み込み中' }));
+    expect(html).toContain('width="96" height="96"');
+    expect(html).toContain('--accent:#00AA88');
+    expect(html).toContain('<title>読み込み中</title>');
+  });
 });
 
 describe('描画オプション', () => {

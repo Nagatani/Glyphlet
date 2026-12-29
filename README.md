@@ -1,12 +1,13 @@
 # Glyphlet
 
-統一したデザインルールで描いた SVG アイコン 298 種と、Web アプリ向けイラスト 10 種。
+統一したデザインルールで描いた SVG アイコン 298 種と、Web アプリ向けイラスト 34 種、CSS で動くアニメーション 18 種。
 検索・カスタマイズ・コピーができるカタログアプリも付いています。
 
 ![カタログアプリの画面。左に見た目の設定、右にアイコンの一覧が並ぶ](docs/catalog.png)
 
 - **2 つの基本スタイル** — Outline（線画）と Duotone（淡い塗り＋線画）を、同じデータから切り替え
 - **6 つのアイコンセット** — 効果音ライブラリ [Plucklet](https://github.com/Nagatani/Plucklet) の音色をかたどった Modern・Organic・Retro・Cyberpunk・Wa・Showa。どれも全 298 種
+- **動くイラスト** — 読み込み中・成功・送信中など。JavaScript を使わず、SVG と CSS だけで動く
 - **色はテーマに追従** — 線は `currentColor`、イラストの差し色は CSS 変数 `--accent`
 - **依存なし** — 素の SVG。React 版が必要とするのも React だけ
 - **アクセシビリティ** — 既定は装飾扱い（`aria-hidden`）。`title` を渡すと読み上げ対象になる
@@ -37,7 +38,7 @@ npm install
 npm run dev
 ```
 
-アイコンを選ぶと、SVG・React JSX・Data URL のコピーと、SVG・PNG のダウンロードができます。
+絵を選ぶと、SVG・React JSX・Data URL のコピーと、SVG・PNG のダウンロードができます（アニメーションは SVG のみ）。
 
 ## 他のプロジェクトで使う
 
@@ -47,7 +48,7 @@ npm run dev
 | --- | --- | --- |
 | [React コンポーネント](#react-コンポーネント) | `src/lib/react/` | React 18 以上、TypeScript |
 | [SVG 文字列](#svg-文字列react-以外) | `src/lib/svg/` | TypeScript |
-| [SVG ファイル](#svg-ファイル) | `src/assets/icons/` `src/assets/illustrations/` | なし |
+| [SVG ファイル](#svg-ファイル) | `src/assets/icons/` `src/assets/illustrations/` `src/assets/animations/` | なし |
 
 ### React コンポーネント
 
@@ -94,6 +95,50 @@ export function Example() {
 
 このほか `className` `onClick` `ref` など、`<svg>` の属性をそのまま渡せます。
 イラストの大きさは `width` と `height`、または CSS で指定します。
+
+### アニメーション
+
+SVG の中に CSS を含めた、動くイラストです。JavaScript もアニメーション用のライブラリも要りません。
+
+| 種類 | 名前 | 標準の大きさ |
+| --- | --- | --- |
+| 待機 | `loader-ring` `loader-dots` `loader-bars` `loader-pulse` `loader-orbit` `loader-grid` | 48×48 |
+| | `loader-line`（帯） / `typing`（入力中） | 160×8 / 64×48 |
+| 結果・通知 | `success-check` `error-cross`（1 回だけ動く） `ringing-bell` | 96×96 |
+| 場面 | `uploading` `searching` `processing` `sending` `loading-page` `reconnecting` `confetti` | 320×240 |
+
+```tsx
+import { LoaderRingAnimation, UploadingAnimation } from './glyphlet/react/animations';
+
+<button type="button" disabled>
+  <LoaderRingAnimation size={18} /> 保存しています
+</button>
+
+{/* 読み込み中であることは、文字でも伝える */}
+<div role="status">
+  <UploadingAnimation size={240} accent="#2F7DE1" speed={1.5} />
+  <p>アップロードしています</p>
+</div>
+```
+
+```ts
+import { renderAnimation } from './glyphlet/svg/animations';
+
+status.innerHTML = renderAnimation('success-check', { width: 72 });
+```
+
+| props（React） | 既定値 | 内容 |
+| --- | --- | --- |
+| `size` | 標準の幅 | 表示幅。高さは縦横比で決まる（`renderAnimation` では `width`） |
+| `speed` | `1` | 速さの倍率。CSS 変数 `--gl-speed` でも指定できる |
+| `paused` | `false` | 動きを止める。CSS 変数 `--gl-play: paused` でも指定できる |
+| `accent` `color` `title` | — | イラストと同じ |
+
+- OS で「視差効果を減らす」などを選んでいる人には、動きを止めた絵を見せます。待機の表示だけは、ゆっくりした明滅に変わります。
+- 動き続ける絵を長く表示する画面には、`paused` を切り替える「止める」ボタンを用意してください。
+- `src/assets/animations/*.svg` は、`<img>` で読み込んでも動きます（色は変えられません）。
+- `success-check` などをもう一度動かすには、React では `key` を変えて付け直します。
+- `style-src` を厳しく制限した CSP のページに直接埋め込むと、CSS が止められて動きません。その場合は `<img>` で読み込みます。
 
 ### アイコンセット
 
@@ -170,7 +215,8 @@ TypeScript のまま公開しているので、Vite などのバンドラーが�
 | `glyphlet/react/sets/<セット名>` `glyphlet/react/switchable` | アイコンセットの React コンポーネント |
 | `glyphlet/svg` `glyphlet/svg/sets` | SVG 文字列 |
 | `glyphlet/catalog` | カテゴリ・日本語名・検索タグ |
-| `glyphlet/icons/<name>.svg` `glyphlet/illustrations/<name>.svg` | SVG ファイル |
+| `glyphlet/react/animations` `glyphlet/svg/animations` | アニメーション |
+| `glyphlet/icons/<name>.svg` `glyphlet/illustrations/<name>.svg` `glyphlet/animations/<name>.svg` | SVG ファイル |
 
 ### 色をテーマに合わせる
 
@@ -191,6 +237,8 @@ TypeScript のまま公開しているので、Vite などのバンドラーが�
 3. `src/assets/catalog.ts` にカテゴリ・日本語名・タグを追加する
 4. `npm run generate` で `src/lib/` を更新する
 5. `npm test` でルール違反がないか確認する
+
+イラストは `src/assets/illustrations/`、アニメーションは `src/assets/animations/` に SVG を 1 つ置き、3〜5 を行います。
 
 | コマンド | 内容 |
 | --- | --- |

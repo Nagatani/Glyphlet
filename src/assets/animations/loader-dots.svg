@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <style>
+    .gl-loader-dots-dot { animation: gl-loader-dots-hop calc(1.2s / var(--gl-speed, 1)) ease-in-out infinite var(--gl-play, running); }
+    .gl-loader-dots-dot-2 { animation: gl-loader-dots-hop calc(1.2s / var(--gl-speed, 1)) ease-in-out calc(-1.05s / var(--gl-speed, 1)) infinite var(--gl-play, running); }
+    .gl-loader-dots-dot-3 { animation: gl-loader-dots-hop calc(1.2s / var(--gl-speed, 1)) ease-in-out calc(-0.9s / var(--gl-speed, 1)) infinite var(--gl-play, running); }
+    @keyframes gl-loader-dots-hop { 0%, 60%, 100% { transform: translateY(0); opacity: 0.4; } 30% { transform: translateY(-9px); opacity: 1; } }
+    @keyframes gl-loader-dots-calm { 50% { opacity: 0.45; } }
+    @media (prefers-reduced-motion: reduce) {
+      .gl-loader-dots-dot, .gl-loader-dots-dot-2, .gl-loader-dots-dot-3 { animation: none; }
+      .gl-loader-dots { animation: gl-loader-dots-calm calc(2.4s / var(--gl-speed, 1)) ease-in-out infinite var(--gl-play, running); }
+    }
+  </style>
+  <g class="gl-loader-dots" fill="currentColor" stroke="none">
+    <circle class="gl-loader-dots-dot" cx="9" cy="27" r="5" />
+    <circle class="gl-loader-dots-dot-2" cx="24" cy="27" r="5" />
+    <circle class="gl-loader-dots-dot-3" cx="39" cy="27" r="5" />
+  </g>
+</svg>

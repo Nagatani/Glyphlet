@@ -356,6 +356,24 @@ input[type='range'] {
   font-size: 17px;
 }
 
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 36px 0 12px;
+}
+
+.section-head .section-title {
+  margin: 0;
+}
+
+.section-head .text-button {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
 .icon-grid,
 .illustration-grid {
   display: grid;
@@ -420,6 +438,25 @@ input[type='range'] {
 
 .tile.is-illustration svg {
   width: 100%;
+  height: auto;
+}
+
+.tile.is-animation {
+  gap: 2px;
+  padding: 12px 16px 18px;
+}
+
+/* 小さな絵は標準の大きさのまま、大きな絵はマスの幅に収める */
+.tile.is-animation .svg {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  width: 100%;
+  min-height: 150px;
+}
+
+.tile.is-animation svg {
+  max-width: 100%;
   height: auto;
 }
 
@@ -517,6 +554,19 @@ input[type='range'] {
 .is-illustration .blueprint {
   background: none;
   border-radius: 12px;
+}
+
+.is-animation .blueprint {
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  min-height: 200px;
+  padding: 16px;
+}
+
+.is-animation .blueprint svg {
+  width: auto;
+  max-width: 100%;
 }
 
 .actions {
