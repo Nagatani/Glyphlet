@@ -3,10 +3,14 @@
 export const categories = [
   { id: 'navigation', label: 'ナビゲーション・矢印' },
   { id: 'action', label: 'アクション・編集' },
+  { id: 'editor', label: '文章・レイアウト' },
   { id: 'communication', label: 'コミュニケーション・通知' },
-  { id: 'file', label: 'ファイル・メディア・開発' },
+  { id: 'media', label: '音声・映像・再生' },
+  { id: 'file', label: 'ファイル・開発・機器' },
   { id: 'status', label: 'UI・ステータス' },
   { id: 'business', label: 'ビジネス・コマース・グラフ' },
+  { id: 'place', label: '場所・乗り物・暮らし' },
+  { id: 'nature', label: '天気・自然' },
 ] as const;
 
 export type CategoryId = (typeof categories)[number]['id'];
@@ -36,7 +40,28 @@ const source: Record<CategoryId, string> = {
     home | ホーム | 家 トップ いえ house top
     compass | コンパス | 方位 探索 発見 explore discover safari
     external-link | 外部リンク | 別タブ 新しいウィンドウ open new tab window
-    map-pin | 地図ピン | 場所 位置 住所 現在地 マップ location place address marker`,
+    map-pin | 地図ピン | 場所 位置 住所 現在地 マップ location place address marker
+    arrow-up-left | 左上矢印 | ななめ 斜め 戻す diagonal
+    arrow-down-left | 左下矢印 | ななめ 斜め 受信 着信 diagonal incoming
+    arrow-down-right | 右下矢印 | ななめ 斜め 減少 diagonal
+    arrow-left-right | 左右矢印 | 交換 入れ替え 双方向 振替 swap exchange transfer
+    arrow-up-down | 上下矢印 | 入れ替え 並べ替え 双方向 swap vertical sort
+    arrow-up-circle | 丸囲みの上矢印 | 上へ トップへ戻る up top circle
+    arrow-down-circle | 丸囲みの下矢印 | 下へ 続きを読む down circle
+    arrow-left-circle | 丸囲みの左矢印 | 戻る 前へ left back circle
+    arrow-right-circle | 丸囲みの右矢印 | 進む 次へ right next circle
+    corner-up-left | 左へ折れる矢印 | 返信 戻る 曲がる reply turn
+    corner-up-right | 右へ折れる矢印 | 転送 進む 曲がる forward turn
+    corner-down-right | 下から右へ折れる矢印 | 入れ子 子項目 階層 nested child
+    chevrons-up | 二重の山形（上） | 先頭へ 一番上 折りたたむ first top collapse
+    chevrons-down | 二重の山形（下） | 末尾へ 一番下 展開 last bottom expand
+    chevrons-left | 二重の山形（左） | 最初へ 先頭ページ 閉じる first previous collapse
+    chevrons-right | 二重の山形（右） | 最後へ 最終ページ 開く last next expand
+    more-vertical | その他（縦） | 三点 メニュー ケバブ 詳細 more menu kebab options
+    log-in | ログイン | サインイン 入る 入室 sign in enter
+    log-out | ログアウト | サインアウト 出る 退室 sign out exit leave
+    map | 地図 | マップ 案内 経路 折りたたみ route guide
+    navigation | ナビゲーション | 現在地 方向 案内 ルート direction gps location`,
   action: `
     copy | コピー | 複製 複写 クリップボード duplicate clipboard
     save | 保存 | セーブ フロッピー 記録 floppy disk store
@@ -58,12 +83,48 @@ const source: Record<CategoryId, string> = {
     scissors | ハサミ | 切り取り カット 切る cut clip trim
     pin | 画びょう | 固定 ピン留め 留める fix stick pushpin
     sort | 並べ替え | ソート 順番 降順 order descending arrange
-    more-horizontal | その他 | 三点 メニュー 詳細 もっと見る more menu ellipsis options`,
+    more-horizontal | その他 | 三点 メニュー 詳細 もっと見る more menu ellipsis options
+    plus-circle | 丸囲みのプラス | 追加 新規 作成 add new create
+    minus-circle | 丸囲みのマイナス | 削除 除く 取り消し remove subtract
+    rotate-cw | 右回転 | 回す 時計回り 再試行 rotate clockwise retry
+    rotate-ccw | 左回転 | 回す 反時計回り リセット rotate counterclockwise reset
+    zoom-in | 拡大 | ズームイン 大きく 虫眼鏡 magnify enlarge
+    zoom-out | 縮小 | ズームアウト 小さく 虫眼鏡 shrink reduce
+    maximize | 最大化 | 全画面 拡大 フルスクリーン fullscreen expand
+    minimize | 縮小表示 | 全画面解除 元のサイズ 折りたたむ exit fullscreen shrink
+    move | 移動 | 動かす ドラッグ 四方向 drag pan arrows
+    crop | 切り抜き | トリミング 画像編集 trim cut image
+    wand | 魔法の杖 | 自動補正 自動化 AI 生成 magic auto generate
+    palette | パレット | 色 絵の具 テーマ デザイン color paint theme
+    eraser | 消しゴム | 消す 書式解除 削除 erase clear rubber
+    ruler | 定規 | ものさし 寸法 長さ 測る measure scale size
+    wrench | レンチ | 修理 工具 スパナ メンテナンス tool repair fix
+    paperclip | クリップ | 添付 ファイル添付 attach attachment
+    clipboard | クリップボード | 貼り付け ペースト paste board
+    clipboard-check | クリップボード（完了） | 点検 提出 済み done task inspection
+    clipboard-list | クリップボード（一覧） | 記録 アンケート タスク report survey todo
+    printer | プリンター | 印刷 出力 紙 print output
+    archive | アーカイブ | 保管 書庫 しまう box store
+    key | キー | 鍵 かぎ パスワード 権限 password access api`,
+  editor: `
+    bold | 太字 | ボールド 強調 文字 書式 strong text format
+    italic | 斜体 | イタリック 文字 書式 text format
+    underline | 下線 | アンダーライン 文字 書式 text format
+    type | 文字 | フォント テキスト 書体 見出し font text heading
+    quote | 引用 | 引用符 コメント 抜粋 blockquote citation
+    align-left | 左揃え | 文字揃え 段落 書式 text paragraph
+    align-center | 中央揃え | 文字揃え センタリング 段落 書式 text center
+    align-right | 右揃え | 文字揃え 段落 書式 text paragraph
+    list | 箇条書き | リスト 一覧 項目 bullet items
+    list-ordered | 番号付きリスト | 順序 手順 番号 numbered steps
+    list-check | チェックリスト | やること 確認項目 タスク todo task checklist
+    table | 表 | テーブル スプレッドシート 行列 spreadsheet cells
+    columns | 段組み | カラム 分割 レイアウト 二列 layout split
+    sidebar | サイドバー | 側面 パネル レイアウト panel layout
+    layers | レイヤー | 重なり 階層 積み重ね stack level`,
   communication: `
     bell | ベル | 通知 お知らせ 鈴 アラーム notification alarm alert
     bell-off | 通知オフ | ミュート 消音 サイレント 通知停止 mute silent notification
-    volume-2 | 音量 | スピーカー 音 サウンド オーディオ speaker sound audio volume
-    volume-x | ミュート | 消音 音なし 無音 mute silent sound off
     mail | メール | 封筒 手紙 受信 送信 email envelope letter
     message | メッセージ | 吹き出し チャット コメント chat comment bubble
     messages | 会話 | チャット やり取り 対話 相談 chat conversation discussion
@@ -74,17 +135,55 @@ const source: Record<CategoryId, string> = {
     at-sign | アットマーク | メンション 宛先 mention email address
     megaphone | メガホン | お知らせ 告知 宣伝 広報 announce marketing campaign
     inbox | 受信トレイ | 受信箱 トレー 収集 tray mailbox
-    video | ビデオ | 動画 会議 録画 カメラ movie call meeting record
-    smile | 笑顔 | 絵文字 顔 リアクション 満足 emoji face happy reaction`,
+    smile | 笑顔 | 絵文字 顔 リアクション 満足 emoji face happy reaction
+    mail-open | 開いたメール | 開封 既読 封筒 手紙 read envelope letter
+    message-text | 本文のあるメッセージ | 吹き出し 文章 コメント chat comment text
+    message-plus | メッセージを追加 | 吹き出し 新規投稿 コメント new chat comment
+    message-question | 質問メッセージ | 吹き出し 問い合わせ 疑問 question faq inquiry
+    user-plus | ユーザー追加 | 招待 フォロー 友達申請 invite follow add
+    user-minus | ユーザー削除 | 退会 フォロー解除 除名 unfollow remove
+    user-check | ユーザー承認 | フォロー中 認証済み 出席 following approved verified
+    user-x | ユーザー拒否 | ブロック 利用停止 欠席 block reject
+    user-circle | プロフィール | アバター アカウント 顔写真 avatar account profile
+    id-card | 身分証 | 社員証 名札 会員証 免許証 badge identity license
+    thumbs-up | 高評価 | いいね 賛成 親指 like good approve
+    thumbs-down | 低評価 | よくない 反対 親指 dislike bad reject
+    frown | 困り顔 | 絵文字 悲しい 不満 残念 sad unhappy emoji
+    meh | 普通の顔 | 絵文字 無表情 どちらでもない neutral emoji
+    newspaper | 新聞 | ニュース 記事 報道 news article press
+    languages | 言語 | 翻訳 多言語 外国語 translate language i18n
+    rss | RSS | フィード 購読 更新情報 feed subscribe
+    broadcast | 配信 | 放送 ライブ 生中継 電波 live stream signal`,
+  media: `
+    pause | 一時停止 | ポーズ 休止 中断 hold break
+    stop | 停止 | 止める 終了 ストップ end halt
+    play-circle | 丸囲みの再生 | 動画 開始 実行 start video
+    pause-circle | 丸囲みの一時停止 | ポーズ 中断 休止 hold
+    stop-circle | 丸囲みの停止 | 止める 録画停止 終了 end
+    skip-forward | 次の曲 | スキップ 次へ 送り next track
+    skip-back | 前の曲 | スキップ 前へ 戻し previous track
+    fast-forward | 早送り | 倍速 先へ 進める speed forward
+    rewind | 巻き戻し | 早戻し 前へ 戻す back
+    repeat | 繰り返し | リピート ループ 反復 loop cycle
+    shuffle | シャッフル | ランダム 順不同 混ぜる random mix
+    volume-1 | 音量（小） | スピーカー 音 小さく quiet speaker sound
+    mic | マイク | 録音 音声入力 話す microphone record voice
+    mic-off | マイク（オフ） | 消音 録音停止 無音 mute microphone
+    headphones | ヘッドホン | 音楽 聴く イヤホン サポート audio listen support
+    video-off | ビデオ（オフ） | カメラ停止 映像なし 会議 camera disabled
+    gamepad | ゲームパッド | ゲーム コントローラー 遊び game controller play
+    play | 再生 | 動画 開始 実行 start run video media
+    music | 音楽 | 音符 曲 サウンド オーディオ note song audio sound
+    image | 画像 | 写真 ピクチャ 風景 picture photo gallery
+    camera | カメラ | 写真 撮影 photo shoot capture
+    volume-2 | 音量 | スピーカー 音 サウンド オーディオ speaker sound audio volume
+    volume-x | ミュート | 消音 音なし 無音 mute silent sound off
+    video | ビデオ | 動画 会議 録画 カメラ movie call meeting record`,
   file: `
     file | ファイル | 書類 文書 ページ document page paper
     file-text | テキストファイル | 書類 文書 記事 原稿 document article note
     folder | フォルダ | ディレクトリ 整理 フォルダー directory
     folder-open | 開いたフォルダ | ディレクトリ 開く フォルダー directory open
-    image | 画像 | 写真 ピクチャ 風景 picture photo gallery
-    camera | カメラ | 写真 撮影 photo shoot capture
-    play | 再生 | 動画 開始 実行 start run video media
-    music | 音楽 | 音符 曲 サウンド オーディオ note song audio sound
     code | コード | プログラム 開発 ソース タグ html programming develop
     braces | 波かっこ | JSON 変数 オブジェクト 中かっこ curly brackets object api
     terminal | ターミナル | 端末 コマンド コンソール CLI console shell prompt
@@ -96,7 +195,35 @@ const source: Record<CategoryId, string> = {
     cpu | CPU | チップ 処理 プロセッサ 半導体 chip processor hardware ai
     package | パッケージ | 箱 荷物 配送 ライブラリ box cube npm library delivery
     monitor | モニター | 画面 ディスプレイ パソコン display screen desktop computer
-    globe | 地球 | 世界 言語 ウェブ インターネット world language web internet`,
+    globe | 地球 | 世界 言語 ウェブ インターネット world language web internet
+    file-plus | ファイル追加 | 新規作成 書類 文書 new document add
+    file-minus | ファイル除外 | 削除 書類 文書 remove document
+    file-check | ファイル確認済み | 承認 提出済み 書類 approved document done
+    file-x | ファイル却下 | 削除 無効 書類 rejected document delete
+    file-code | ソースファイル | コード プログラム 開発 source script html
+    folder-plus | フォルダ追加 | 新規作成 ディレクトリ new directory add
+    folder-minus | フォルダ除外 | 削除 ディレクトリ remove directory
+    folder-check | フォルダ確認済み | 完了 ディレクトリ done directory
+    folder-x | フォルダ削除 | 消す 無効 ディレクトリ delete directory
+    cloud-upload | クラウドへアップロード | 送信 同期 バックアップ upload sync backup
+    cloud-download | クラウドからダウンロード | 取得 同期 復元 download sync restore
+    cloud-check | クラウド同期済み | 保存済み 完了 synced saved
+    cloud-off | クラウド（オフ） | オフライン 未接続 同期停止 offline disconnected
+    git-commit | Git コミット | 記録 履歴 バージョン管理 version control history
+    git-merge | Git マージ | 統合 結合 バージョン管理 version control combine
+    git-pull-request | プルリクエスト | レビュー 変更提案 バージョン管理 version control review pr
+    bot | ボット | ロボット AI 自動応答 チャットボット robot assistant ai
+    qr-code | QR コード | 二次元コード 読み取り スキャン scan barcode
+    laptop | ノートパソコン | PC 端末 コンピューター computer notebook device
+    smartphone | スマートフォン | スマホ 携帯電話 モバイル 端末 mobile phone device
+    tablet | タブレット | 端末 モバイル 画面 device mobile
+    keyboard | キーボード | 入力 タイピング ショートカット input typing shortcut
+    mouse | マウス | クリック 入力 周辺機器 click device pointer
+    hard-drive | ハードディスク | ストレージ 記憶装置 容量 保存 storage disk ssd
+    plug | プラグ | 電源 接続 拡張機能 コンセント plugin connect electric
+    wifi | Wi-Fi | 無線 接続 ネットワーク 電波 wireless network internet
+    wifi-off | Wi-Fi（オフ） | 圏外 未接続 オフライン wireless offline disconnected
+    bluetooth | Bluetooth | 無線 接続 ペアリング wireless pairing`,
   status: `
     check-circle | 成功 | 完了 正常 チェック success done complete valid
     alert-triangle | 警告 | 注意 危険 warning caution danger
@@ -117,7 +244,28 @@ const source: Record<CategoryId, string> = {
     star | 星 | お気に入り 評価 スター ほし favorite rating bookmark
     heart | ハート | いいね お気に入り 好き like love favorite
     clock | 時計 | 時間 時刻 履歴 予定 time history schedule
-    power | 電源 | オン オフ 終了 ログアウト on off shutdown logout`,
+    power | 電源 | オン オフ 終了 ログアウト on off shutdown logout
+    alert-circle | 注意 | 警告 重要 エラー warning important error
+    ban | 禁止 | 不可 ブロック 利用停止 forbidden block prohibited
+    circle | 丸 | 円形 未選択 図形 shape radio empty
+    square | 四角 | 正方形 未選択 図形 shape checkbox empty
+    bookmark | ブックマーク | しおり 保存 お気に入り 後で読む save favorite read later
+    flag | 旗 | フラグ 報告 目印 国 report mark milestone
+    hourglass | 砂時計 | 待ち時間 処理中 残り時間 waiting pending
+    timer | タイマー | ストップウォッチ 計測 制限時間 stopwatch countdown
+    activity | アクティビティ | 活動 動き 波形 監視 pulse monitoring
+    lightbulb | 電球 | ひらめき アイデア ヒント 照明 idea hint tip
+    sparkles | きらめき | キラキラ 新機能 AI おすすめ new magic ai
+    trophy | トロフィー | 優勝 達成 ランキング 賞 winner prize achievement
+    award | 表彰 | メダル 認定 受賞 資格 medal badge certificate
+    crown | 王冠 | 有料会員 一位 プレミアム 管理者 premium king vip
+    puzzle | パズル | 拡張機能 部品 連携 アドオン extension plugin addon
+    shield | 盾 | 保護 防御 セキュリティ security protection
+    shield-x | 盾とバツ | 危険 保護なし 遮断 insecure blocked
+    shield-alert | 盾と注意 | 警告 脆弱性 リスク warning vulnerability risk
+    battery | バッテリー | 電池 満充電 残量 power charge full
+    battery-low | バッテリー残量低下 | 電池切れ 要充電 残りわずか low power
+    battery-charging | 充電中 | 電池 バッテリー 給電 charge power`,
   business: `
     cart | カート | 買い物かご 購入 ショッピング shopping buy checkout
     bag | ショッピングバッグ | 買い物袋 購入 店 shopping store purchase
@@ -132,11 +280,58 @@ const source: Record<CategoryId, string> = {
     trending-up | 上昇傾向 | 成長 増加 トレンド growth increase rise
     trending-down | 下降傾向 | 減少 低下 トレンド decrease decline fall
     briefcase | ブリーフケース | 仕事 鞄 かばん 求人 work job portfolio
-    building | ビル | 会社 企業 建物 オフィス company office enterprise
     calendar | カレンダー | 日付 予定 日程 スケジュール date schedule event
     yen | 円 | お金 通貨 料金 価格 コイン money currency jpy price coin
     truck | トラック | 配送 運送 出荷 車 delivery shipping logistics
-    target | 目標 | 的 ターゲット 目的 ゴール goal aim focus`,
+    target | 目標 | 的 ターゲット 目的 ゴール goal aim focus
+    calendar-plus | 予定を追加 | カレンダー 新規予定 予約 add event schedule
+    calendar-minus | 予定を削除 | カレンダー 取り消し 日程 remove event schedule
+    calendar-check | 予定を確認済み | カレンダー 予約完了 出席 confirmed event booked
+    calendar-x | 予定を中止 | カレンダー キャンセル 休業日 cancel event closed
+    dollar | ドル | お金 通貨 料金 価格 money currency usd price
+    euro | ユーロ | お金 通貨 料金 価格 money currency eur price
+    pound | ポンド | お金 通貨 料金 価格 money currency gbp price
+    percent | パーセント | 割合 割引 率 税 rate discount ratio
+    coins | 硬貨 | コイン お金 小銭 ポイント money points change
+    calculator | 電卓 | 計算 会計 見積もり calculate math accounting
+    barcode | バーコード | 商品 読み取り 在庫 scan product sku
+    ticket | チケット | 券 入場券 クーポン 切符 pass coupon event
+    presentation | プレゼンテーション | 発表 スライド 会議 資料 slides pitch meeting
+    gauge | ゲージ | 速度 性能 計器 メーター speed performance dashboard
+    rocket | ロケット | 公開 起動 開始 スタートアップ launch deploy startup
+    scale | 天秤 | 法律 比較 公平 裁判 law justice balance compare
+    stamp | はんこ | 承認 印鑑 押印 決裁 approval seal`,
+  place: `
+    building | ビル | 会社 企業 建物 オフィス company office enterprise
+    store | 店舗 | お店 ショップ 商店 shop market retail
+    bank | 銀行 | 金融 振込 役所 finance institution government
+    factory | 工場 | 製造 生産 産業 manufacturing industry
+    graduation-cap | 学帽 | 学校 教育 卒業 学習 school education learning
+    book | 本 | 書籍 辞書 マニュアル 読書 manual dictionary reading
+    book-open | 開いた本 | 読書 教科書 ドキュメント 読む read docs guide
+    car | 車 | 自動車 くるま 運転 駐車場 vehicle drive parking
+    bus | バス | 乗り物 交通 路線 vehicle transit transport
+    train | 電車 | 列車 鉄道 駅 乗り物 railway station transit
+    plane | 飛行機 | 航空 旅行 空港 出張 flight travel airport
+    ship | 船 | 海 フェリー 航海 輸送 boat ferry sea
+    bicycle | 自転車 | サイクリング 駐輪場 乗り物 bike cycling
+    coffee | コーヒー | カフェ 休憩 喫茶店 飲み物 cafe break drink
+    utensils | 食器 | 食事 レストラン 飲食店 ランチ food restaurant meal
+    heart-pulse | 心拍 | 健康 心臓 医療 バイタル health medical heartbeat
+    pill | 薬 | くすり 錠剤 カプセル 医療 medicine drug capsule
+    stethoscope | 聴診器 | 医者 診察 病院 医療 doctor medical clinic`,
+  nature: `
+    flame | 炎 | 火 人気 話題 熱い fire hot popular
+    zap | 稲妻 | 電気 高速 雷 すばやい lightning fast electric
+    droplet | しずく | 水 液体 湿度 水滴 water liquid humidity
+    leaf | 葉 | 植物 エコ 自然 環境 plant eco green
+    thermometer | 温度計 | 気温 体温 暑い temperature heat
+    snowflake | 雪の結晶 | 冬 冷房 冷凍 寒い winter cold freeze
+    umbrella | 傘 | 雨具 保険 梅雨 insurance protection rain
+    wind | 風 | 強風 空気 送風 air breeze
+    cloud-rain | 雨雲 | 雨 天気 くもり rain weather
+    cloud-snow | 雪雲 | 雪 天気 冬 snow weather
+    cloud-lightning | 雷雲 | 雷 嵐 天気 thunder storm weather`,
 };
 
 export const iconCatalog: IconMeta[] = categories.flatMap(({ id }) =>

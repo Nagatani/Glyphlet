@@ -5,7 +5,7 @@
 import { flattenShape, type Point, type Shape } from './geometry.ts';
 import { cyberpunkArt } from '../src/assets/sets/cyberpunk.ts';
 import { modernArt } from '../src/assets/sets/modern.ts';
-import { retroArt } from '../src/assets/sets/retro.ts';
+import { retroArt, retroParts } from '../src/assets/sets/retro.ts';
 import { showaArt } from '../src/assets/sets/showa.ts';
 import { waArt } from '../src/assets/sets/wa.ts';
 import { move } from './shapes.ts';
@@ -140,10 +140,31 @@ const DOT = 24 / DOTS;
 const ART = DOTS - 2;
 type Bitmap = Set<number>;
 
+/** 部品を、指定した位置で原画に重ねる。`.` は下の絵を残し、`o` は消す。 */
+function overlay(name: string, art: string[][], at: string, part = ''): void {
+  const [left, top] = at.split(',').map(Number);
+  const rows = retroParts[part]?.trim().split('\n');
+  if (!rows || !Number.isInteger(left) || !Number.isInteger(top)) throw new Error(`${name}: 重ね方が正しくありません: ${at} ${part}`);
+  rows.forEach((row, y) =>
+    [...row].forEach((dot, x) => {
+      if (dot === '.') return;
+      if (art[top! + y]?.[left! + x] === undefined) throw new Error(`${name}: ${part} が 14×14 からはみ出します`);
+      art[top! + y]![left! + x] = dot === 'o' ? '.' : dot;
+    }),
+  );
+}
+
 /** 原画を 14×14 の文字の表にする。左半分だけの行、行数の不足、ほかの原画の参照を展開する。 */
 export function readArt(name: string): string[][] {
-  const source = retroArt[name];
+  const source = retroArt[name] ?? retroParts[name];
   if (!source) throw new Error(`Retro の原画がありません: ${name}`);
+  // `@on 下の絵 x,y 部品 …`：部品を重ねる
+  if (source.startsWith('@on ')) {
+    const [, base, ...marks] = source.split(' ');
+    const art = readArt(base!);
+    for (let i = 0; i < marks.length; i += 2) overlay(name, art, marks[i]!, marks[i + 1]);
+    return art;
+  }
   const reference = source.match(/^@([\w-]+) ([\w-]+)$/);
   if (reference) {
     const art = readArt(reference[2]!);

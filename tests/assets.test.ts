@@ -32,12 +32,16 @@ function checkCommonRules(kind: AssetKind, name: string) {
 
 describe('収録数', () => {
   it.each([
-    ['navigation', 12],
-    ['action', 15],
-    ['communication', 10],
-    ['file', 15],
-    ['status', 15],
-    ['business', 13],
+    ['navigation', 35],
+    ['action', 40],
+    ['editor', 15],
+    ['communication', 28],
+    ['media', 24],
+    ['file', 40],
+    ['status', 40],
+    ['business', 30],
+    ['place', 18],
+    ['nature', 11],
   ])('%s は %i 個以上', (category, minimum) => {
     expect(iconCatalog.filter((icon) => icon.category === category).length).toBeGreaterThanOrEqual(
       minimum,
