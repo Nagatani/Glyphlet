@@ -10,6 +10,8 @@ export interface AnimationProps extends SvgProps {
   speed?: number;
   /** 動きを止める */
   paused?: boolean;
+  /** 進み具合（0〜100）。`progress-ring` だけで使う */
+  value?: number;
   /** 読み上げ用の名前。省略すると装飾扱い（`aria-hidden`）になる */
   title?: string;
 }
@@ -22,12 +24,13 @@ interface Frame {
 
 export function createAnimation(displayName: string, frame: Frame, css: string, body: ReactNode) {
   const Animation = forwardRef<SVGSVGElement, AnimationProps>(
-    ({ size = frame.width, accent, speed, paused, title, style, ...props }, ref) => {
+    ({ size = frame.width, accent, speed, paused, value, title, style, ...props }, ref) => {
       // 省略したときは変数を付けず、親要素で指定した値を引き継ぐ
       const vars = {
         ...(accent && { '--accent': accent }),
         ...(speed !== undefined && { '--gl-speed': speed }),
         ...(paused && { '--gl-play': 'paused' }),
+        ...(value !== undefined && { '--gl-value': value }),
         ...style,
       } as CSSProperties;
       return (

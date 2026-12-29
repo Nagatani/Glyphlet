@@ -151,7 +151,7 @@ describe('アニメーション', () => {
     (reactLib as unknown as Record<string, typeof reactLib.LoaderRingAnimation>)[`${pascal(name)}Animation`]!;
 
   it.each(animationNames)('React 版と SVG 文字列版の一致: %s', (name) => {
-    for (const options of [{}, { speed: 2, paused: true }]) {
+    for (const options of [{}, { speed: 2, paused: true, value: 40 }]) {
       const fromReact = parse(renderToStaticMarkup(createElement(Component(name), options)));
       const fromString = parse(renderAnimation(name, options));
       expect(structureOf(fromReact)).toEqual(structureOf(fromString));
