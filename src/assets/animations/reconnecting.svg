@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <style>
+    .gl-reconnecting-wave-1 { animation: gl-reconnecting-signal calc(1.8s / var(--gl-speed, 1)) ease-in-out infinite var(--gl-play, running); }
+    .gl-reconnecting-wave-2 { animation: gl-reconnecting-signal calc(1.8s / var(--gl-speed, 1)) ease-in-out calc(-1.55s / var(--gl-speed, 1)) infinite var(--gl-play, running); }
+    .gl-reconnecting-wave-3 { animation: gl-reconnecting-signal calc(1.8s / var(--gl-speed, 1)) ease-in-out calc(-1.3s / var(--gl-speed, 1)) infinite var(--gl-play, running); }
+    @keyframes gl-reconnecting-signal { 0%, 70%, 100% { opacity: 0.2; } 35% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      .gl-reconnecting-wave-1, .gl-reconnecting-wave-2, .gl-reconnecting-wave-3 { animation: none; }
+    }
+  </style>
+  <g fill="var(--accent, #F2643D)" stroke="none" opacity="0.12">
+    <path d="M58 70c24-34 66-44 108-42s80 16 98 52 6 76-18 98-60 24-100 26-76 0-94-34-18-68 6-100z" />
+  </g>
+  <circle cx="160" cy="166" r="9" fill="var(--accent, #F2643D)" />
+  <g stroke="var(--accent, #F2643D)" stroke-width="12">
+    <path class="gl-reconnecting-wave-1" d="M134.54 140.54a36 36 0 0 1 50.92 0" />
+    <path class="gl-reconnecting-wave-2" d="M111.92 117.92a68 68 0 0 1 96.16 0" />
+    <path class="gl-reconnecting-wave-3" d="M89.29 95.29a100 100 0 0 1 141.42 0" />
+  </g>
+  <path d="M52 206h140" />
+  <path d="M208 206h48" />
+  <path d="M272 206h6" />
+  <path d="M60 140h.01" />
+  <path d="M262 132h.01" />
+  <g stroke="var(--accent, #F2643D)">
+    <path d="M266 58v10M261 63h10" />
+  </g>
+</svg>

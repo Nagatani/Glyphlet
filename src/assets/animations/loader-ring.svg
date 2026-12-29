@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <style>
+    .gl-loader-ring-arc { animation: gl-loader-ring-spin calc(0.9s / var(--gl-speed, 1)) linear infinite var(--gl-play, running); transform-origin: 24px 24px; }
+    @keyframes gl-loader-ring-spin { to { transform: rotate(360deg); } }
+    @keyframes gl-loader-ring-calm { 50% { opacity: 0.45; } }
+    @media (prefers-reduced-motion: reduce) {
+      .gl-loader-ring-arc { animation: none; }
+      .gl-loader-ring { animation: gl-loader-ring-calm calc(2.4s / var(--gl-speed, 1)) ease-in-out infinite var(--gl-play, running); }
+    }
+  </style>
+  <g class="gl-loader-ring">
+    <circle cx="24" cy="24" r="18" opacity="0.2" />
+    <path class="gl-loader-ring-arc" d="M24 6a18 18 0 0 1 18 18" />
+  </g>
+</svg>

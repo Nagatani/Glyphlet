@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <style>
+    .gl-loader-orbit-outer { animation: gl-loader-orbit-spin calc(1.6s / var(--gl-speed, 1)) linear infinite var(--gl-play, running); transform-origin: 24px 24px; }
+    .gl-loader-orbit-inner { animation: gl-loader-orbit-spin calc(1.1s / var(--gl-speed, 1)) linear infinite var(--gl-play, running); transform-origin: 24px 24px; animation-direction: reverse; }
+    @keyframes gl-loader-orbit-spin { to { transform: rotate(360deg); } }
+    @keyframes gl-loader-orbit-calm { 50% { opacity: 0.45; } }
+    @media (prefers-reduced-motion: reduce) {
+      .gl-loader-orbit-outer, .gl-loader-orbit-inner { animation: none; }
+      .gl-loader-orbit { animation: gl-loader-orbit-calm calc(2.4s / var(--gl-speed, 1)) ease-in-out infinite var(--gl-play, running); }
+    }
+  </style>
+  <g class="gl-loader-orbit">
+    <circle cx="24" cy="24" r="18" opacity="0.2" />
+    <circle cx="24" cy="24" r="9" opacity="0.2" />
+    <circle class="gl-loader-orbit-outer" cx="24" cy="6" r="4.5" fill="var(--accent, #F2643D)" stroke="none" />
+    <circle class="gl-loader-orbit-inner" cx="24" cy="33" r="3.5" fill="currentColor" stroke="none" />
+  </g>
+</svg>

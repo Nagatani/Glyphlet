@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <style>
+    .gl-loader-grid-cell-1 { animation: gl-loader-grid-blink calc(1.3s / var(--gl-speed, 1)) ease-in-out infinite var(--gl-play, running); transform-box: fill-box; transform-origin: center; }
+    .gl-loader-grid-cell-2 { animation: gl-loader-grid-blink calc(1.3s / var(--gl-speed, 1)) ease-in-out calc(-1.18s / var(--gl-speed, 1)) infinite var(--gl-play, running); transform-box: fill-box; transform-origin: center; }
+    .gl-loader-grid-cell-3 { animation: gl-loader-grid-blink calc(1.3s / var(--gl-speed, 1)) ease-in-out calc(-1.06s / var(--gl-speed, 1)) infinite var(--gl-play, running); transform-box: fill-box; transform-origin: center; }
+    .gl-loader-grid-cell-4 { animation: gl-loader-grid-blink calc(1.3s / var(--gl-speed, 1)) ease-in-out calc(-0.94s / var(--gl-speed, 1)) infinite var(--gl-play, running); transform-box: fill-box; transform-origin: center; }
+    .gl-loader-grid-cell-5 { animation: gl-loader-grid-blink calc(1.3s / var(--gl-speed, 1)) ease-in-out calc(-0.82s / var(--gl-speed, 1)) infinite var(--gl-play, running); transform-box: fill-box; transform-origin: center; }
+    @keyframes gl-loader-grid-blink { 0%, 70%, 100% { transform: scale(1); opacity: 1; } 35% { transform: scale(0.45); opacity: 0.4; } }
+    @keyframes gl-loader-grid-calm { 50% { opacity: 0.45; } }
+    @media (prefers-reduced-motion: reduce) {
+      .gl-loader-grid-cell-1, .gl-loader-grid-cell-2, .gl-loader-grid-cell-3, .gl-loader-grid-cell-4, .gl-loader-grid-cell-5 { animation: none; }
+      .gl-loader-grid { animation: gl-loader-grid-calm calc(2.4s / var(--gl-speed, 1)) ease-in-out infinite var(--gl-play, running); }
+    }
+  </style>
+  <g class="gl-loader-grid" fill="currentColor" stroke="none">
+    <rect class="gl-loader-grid-cell-1" x="6" y="6" width="10" height="10" rx="2.5" />
+    <rect class="gl-loader-grid-cell-2" x="19" y="6" width="10" height="10" rx="2.5" />
+    <rect class="gl-loader-grid-cell-3" x="32" y="6" width="10" height="10" rx="2.5" />
+    <rect class="gl-loader-grid-cell-2" x="6" y="19" width="10" height="10" rx="2.5" />
+    <rect class="gl-loader-grid-cell-3" x="19" y="19" width="10" height="10" rx="2.5" />
+    <rect class="gl-loader-grid-cell-4" x="32" y="19" width="10" height="10" rx="2.5" />
+    <rect class="gl-loader-grid-cell-3" x="6" y="32" width="10" height="10" rx="2.5" />
+    <rect class="gl-loader-grid-cell-4" x="19" y="32" width="10" height="10" rx="2.5" />
+    <rect class="gl-loader-grid-cell-5" x="32" y="32" width="10" height="10" rx="2.5" />
+  </g>
+</svg>

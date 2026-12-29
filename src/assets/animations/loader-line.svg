@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="8" viewBox="0 0 160 8" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <style>
+    .gl-loader-line-run { animation: gl-loader-line-run calc(1.4s / var(--gl-speed, 1)) ease-in-out infinite var(--gl-play, running); }
+    @keyframes gl-loader-line-run { from { stroke-dashoffset: 56; } to { stroke-dashoffset: -168; } }
+    @keyframes gl-loader-line-calm { 50% { opacity: 0.45; } }
+    @media (prefers-reduced-motion: reduce) {
+      .gl-loader-line-run { animation: none; }
+      .gl-loader-line { animation: gl-loader-line-calm calc(2.4s / var(--gl-speed, 1)) ease-in-out infinite var(--gl-play, running); }
+    }
+  </style>
+  <g class="gl-loader-line">
+    <path opacity="0.2" d="M4 4h152" />
+    <path class="gl-loader-line-run" stroke-dasharray="48 240" d="M4 4h152" />
+  </g>
+</svg>

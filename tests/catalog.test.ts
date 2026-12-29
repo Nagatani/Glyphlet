@@ -3,6 +3,7 @@ import { iconCatalog } from '../src/assets/catalog';
 import { formatSvg, resolveColors, svgToDataUrl, svgToJsx } from '../src/catalog/export';
 import { createSearch, normalize } from '../src/catalog/search';
 import { renderIcon, renderIllustration } from '../src/lib/svg';
+import { renderAnimation } from '../src/lib/svg/animations';
 import { parseSvg, structureOf } from './xml';
 
 const search = createSearch(iconCatalog, (icon) => [icon.name, icon.label, ...icon.tags]);
@@ -60,6 +61,17 @@ describe('書き出し', () => {
     expect(svg).not.toMatch(/currentColor|var\(/);
     expect(svg).toContain('fill="#F2643D"');
     parseSvg(svg);
+  });
+
+  it('アニメーションは、JSX でも単独画像でも動く形で書き出す', () => {
+    const svg = renderAnimation('loader-ring');
+    const jsx = svgToJsx(svg);
+    expect(jsx).toMatch(/<style>\{`[^`]+`\}<\/style>/);
+    expect(jsx).toContain('className="gl-loader-ring-arc"');
+    const image = resolveColors(renderAnimation('uploading'), '#16211C');
+    expect(image).not.toMatch(/currentColor|var\(--accent/);
+    expect(image).toContain('var(--gl-speed, 1)');
+    parseSvg(image);
   });
 
   it('Data URL から元の SVG に戻せる', () => {

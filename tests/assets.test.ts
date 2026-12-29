@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { boundsOf, strokeLength } from '../scripts/geometry';
-import { listNames, readSource, shapesIn, splitLayers, type AssetKind } from '../scripts/source';
-import { categories, iconCatalog, illustrationCatalog } from '../src/assets/catalog';
+import { listNames, readSource, shapesIn, splitAnimation, splitLayers, type AssetKind } from '../scripts/source';
+import { animationCatalog, categories, iconCatalog, illustrationCatalog } from '../src/assets/catalog';
 import { attributesOf, descendants, parseSvg as parse } from './xml';
 
 const ROOT_ATTRS = {
@@ -55,7 +55,8 @@ describe('収録数', () => {
   it('カタログとファイルが 1 対 1 で対応する', () => {
     expect(iconCatalog.map((icon) => icon.name).sort()).toEqual(listNames('icons'));
     expect(illustrationCatalog.map((item) => item.name).sort()).toEqual(listNames('illustrations'));
-    expect(illustrationCatalog).toHaveLength(10);
+    expect(illustrationCatalog.length).toBeGreaterThanOrEqual(34);
+    expect(animationCatalog.map((item) => item.name).sort()).toEqual(listNames('animations'));
   });
 
   it('日本語名とタグが揃っている', () => {
@@ -153,5 +154,63 @@ describe.each(listNames('illustrations'))('イラスト %s', (name) => {
     expect(maxX + half).toBeLessThanOrEqual(312);
     expect(maxY + half).toBeLessThanOrEqual(232);
     expect(Math.abs((minX + maxX) / 2 - 160)).toBeLessThanOrEqual(12);
+  });
+});
+
+describe.each(listNames('animations'))('アニメーション %s', (name) => {
+  const svg = readSource('animations', name);
+  const { css, body, width, height, strokeWidth } = splitAnimation(svg);
+  const prefix = `gl-${name}`;
+  const [motion = '', reduced = ''] = css.split('@media (prefers-reduced-motion: reduce)');
+
+  it('命名規則とルート属性が正しく、使える要素だけで構成されている', () => {
+    expect(name).toMatch(NAME);
+    const root = parse(svg);
+    expect(attributesOf(root)).toEqual({
+      ...ROOT_ATTRS,
+      width: String(width),
+      height: String(height),
+      viewBox: `0 0 ${width} ${height}`,
+      'stroke-width': String(strokeWidth),
+    });
+    for (const element of descendants(root).filter(({ localName }) => localName !== 'style')) {
+      expect(ALLOWED_TAGS).toContain(element.localName);
+      for (const attr of ['transform', 'style', 'id', 'href']) expect(element.hasAttribute(attr)).toBe(false);
+      for (const attr of ['fill', 'stroke']) {
+        expect(['none', 'currentColor', 'var(--accent, #F2643D)', 'var(--on-accent, #FFFFFF)', null]).toContain(element.getAttribute(attr));
+      }
+    }
+  });
+
+  it('クラスとキーフレームの名前が、ほかの絵やページの CSS とぶつからない', () => {
+    const classes = [...body.matchAll(/class="([^"]+)"/g)].map((match) => match[1]!);
+    const selectors = [...css.matchAll(/\.([a-z][\w-]*)/g)].map((match) => match[1]!);
+    const frames = [...css.matchAll(/@keyframes ([\w-]+)/g)].map((match) => match[1]!);
+    for (const id of [...classes, ...selectors, ...frames]) expect(id === prefix || id.startsWith(`${prefix}-`), id).toBe(true);
+    // 書き間違いで動かないものを見つける
+    for (const id of selectors) expect(classes, id).toContain(id);
+    for (const id of classes) expect(selectors, id).toContain(id);
+    for (const [, used] of css.matchAll(/animation: (gl-[\w-]+)/g)) expect(frames).toContain(used);
+  });
+
+  it('React と XML のどちらにも、そのまま埋め込める CSS だけを使う', () => {
+    expect(css).not.toMatch(/[<>&"'`\\]|url\(|@import/);
+  });
+
+  it('描き直しの軽い性質だけを動かし、速さと再生を変数で変えられる', () => {
+    for (const [, block] of css.matchAll(/@keyframes [\w-]+ \{((?:[^{}]*\{[^{}]*\})+)/g)) {
+      for (const [, property] of block!.matchAll(/([\w-]+):/g)) expect(['transform', 'opacity', 'stroke-dashoffset']).toContain(property);
+    }
+    for (const [rule] of css.matchAll(/animation: gl-[^;]+;/g)) {
+      expect(rule).toMatch(/calc\([\d.]+s \/ var\(--gl-speed, 1\)\)/);
+      expect(rule).toContain('var(--gl-play, running)');
+    }
+  });
+
+  it('「動きを減らす」設定では、動いているものをすべて止める', () => {
+    const moving = [...motion.matchAll(/\.([\w-]+) \{ animation:/g)].map((match) => match[1]!);
+    expect(moving.length).toBeGreaterThan(0);
+    const stopped = /^[^{]*\{([^{]*)\{ animation: none; \}/.exec(reduced)?.[1]!.match(/gl-[\w-]+/g);
+    expect(stopped?.sort()).toEqual([...new Set(moving)].sort());
   });
 });

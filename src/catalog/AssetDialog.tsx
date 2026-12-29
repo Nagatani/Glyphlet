@@ -5,6 +5,7 @@ import {
   type IconName,
   type IllustrationName,
 } from '../lib/svg';
+import { renderAnimation, type AnimationName } from '../lib/svg/animations';
 import { renderStyledIcon } from '../lib/svg/sets';
 import { download, formatSvg, resolveColors, svgToDataUrl, svgToJsx, svgToPng } from './export';
 import { DEFAULT_ACCENT, hasStroke, INK, isSet, type Settings } from './settings';
@@ -13,7 +14,8 @@ import { UsagePreview } from './UsagePreview';
 
 export type Selection =
   | { kind: 'icon'; name: IconName; label: string; tags: string[] }
-  | { kind: 'illustration'; name: IllustrationName; label: string; description: string };
+  | { kind: 'illustration'; name: IllustrationName; label: string; description: string }
+  | { kind: 'animation'; name: AnimationName; label: string; description: string };
 
 interface Props {
   selection: Selection;
@@ -44,6 +46,18 @@ function describe(selection: Selection, settings: Settings) {
     };
   }
   const customAccent = accent === DEFAULT_ACCENT ? undefined : accent;
+  const accentProp = customAccent ? ` accent="${customAccent}"` : '';
+  if (selection.kind === 'animation') {
+    const svg = renderAnimation(selection.name, { color, accent: customAccent });
+    return {
+      width: 0,
+      height: 0,
+      svg,
+      preview: svg,
+      usage: `<${pascal(selection.name)}Animation${accentProp}${colorProp} />`,
+      source: 'animations',
+    };
+  }
   const svg = renderIllustration(selection.name, { color, accent: customAccent });
   return {
     width: 320,
@@ -107,7 +121,7 @@ export function AssetDialog({ selection, settings, onClose }: Props) {
           </button>
         </header>
 
-        <div className={`dialog-main is-${selection.kind}`}>
+        <div className={`dialog-main ${selection.kind === 'icon' ? 'is-icon' : 'is-illustration'}${selection.kind === 'animation' ? ' is-animation' : ''}`}>
           <Svg className="blueprint" markup={preview} />
           <div className="actions">
             <button type="button" className="action is-primary" onClick={() => copy(formatSvg(svg), 'SVG コード')}>
@@ -136,7 +150,8 @@ export function AssetDialog({ selection, settings, onClose }: Props) {
             >
               <DownloadIcon size={18} /> SVG をダウンロード
             </button>
-            <div className="png-row">
+            {/* 動きは PNG に残せないため、書き出しは SVG だけにする */}
+            {selection.kind !== 'animation' && <div className="png-row">
               <button
                 type="button"
                 className="action"
@@ -165,7 +180,7 @@ export function AssetDialog({ selection, settings, onClose }: Props) {
                   </option>
                 ))}
               </select>
-            </div>
+            </div>}
             <p className={status.failed ? 'status is-failed' : 'status'} role="status">
               {status.message}
             </p>
@@ -186,7 +201,7 @@ export function AssetDialog({ selection, settings, onClose }: Props) {
             <p className="tags">タグ: {selection.tags.join('、')}</p>
           </>
         ) : (
-          <p className="tags">{selection.description}に使います。</p>
+          <p className="tags">用途: {selection.description}</p>
         )}
       </div>
     </dialog>

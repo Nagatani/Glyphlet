@@ -1,6 +1,6 @@
 import { forwardRef, type CSSProperties, type ReactNode, type SVGProps } from 'react';
 
-type SvgProps = Omit<SVGProps<SVGSVGElement>, 'ref' | 'children' | 'viewBox'>;
+export type SvgProps = Omit<SVGProps<SVGSVGElement>, 'ref' | 'children' | 'viewBox'>;
 
 export interface IconProps extends SvgProps {
   /** 表示サイズ。既定値 24 */
@@ -22,7 +22,7 @@ export interface IllustrationProps extends SvgProps {
   title?: string;
 }
 
-const base = {
+export const base = {
   xmlns: 'http://www.w3.org/2000/svg',
   fill: 'none',
   strokeLinecap: 'round',

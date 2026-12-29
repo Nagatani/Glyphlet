@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <style>
+    .gl-sending-plane { animation: gl-sending-float calc(3s / var(--gl-speed, 1)) ease-in-out infinite var(--gl-play, running); transform-origin: 170px 110px; }
+    .gl-sending-trail { animation: gl-sending-flow calc(1.2s / var(--gl-speed, 1)) linear infinite var(--gl-play, running); }
+    .gl-sending-wind-1 { animation: gl-sending-wind calc(1.8s / var(--gl-speed, 1)) ease-in infinite var(--gl-play, running); }
+    .gl-sending-wind-2 { animation: gl-sending-wind calc(1.8s / var(--gl-speed, 1)) ease-in calc(-1.3s / var(--gl-speed, 1)) infinite var(--gl-play, running); }
+    .gl-sending-wind-3 { animation: gl-sending-wind calc(1.8s / var(--gl-speed, 1)) ease-in calc(-0.8s / var(--gl-speed, 1)) infinite var(--gl-play, running); }
+    @keyframes gl-sending-float { 50% { transform: translateY(-10px) rotate(-3deg); } }
+    @keyframes gl-sending-flow { to { stroke-dashoffset: 36; } }
+    @keyframes gl-sending-wind { 0% { transform: translateX(28px); opacity: 0; } 40% { opacity: 1; } 100% { transform: translateX(-36px); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .gl-sending-plane, .gl-sending-trail, .gl-sending-wind-1, .gl-sending-wind-2, .gl-sending-wind-3 { animation: none; }
+    }
+  </style>
+  <g fill="var(--accent, #F2643D)" stroke="none" opacity="0.12">
+    <path d="M48 72c26-34 76-46 120-44s84 14 102 50 8 80-20 104-62 20-104 20-74 2-96-32-18-70-2-98z" />
+  </g>
+  <g class="gl-sending-plane">
+    <g fill="var(--accent, #F2643D)" stroke="none" opacity="0.28">
+      <path d="M244 56L104 106l46 24z" />
+    </g>
+    <path fill="var(--accent, #F2643D)" d="M244 56l-94 74 24 46z" />
+    <path d="M244 56L104 106l46 24 24 46z" />
+    <path d="M150 130l-4 42 16-18" />
+  </g>
+  <path class="gl-sending-trail" stroke="var(--accent, #F2643D)" stroke-dasharray="9 9" d="M42 176c42 16 76 4 88-26" />
+  <path class="gl-sending-wind-1" d="M60 84h28" />
+  <path class="gl-sending-wind-2" d="M214 184h40" />
+  <path class="gl-sending-wind-3" d="M66 112h22" />
+  <path d="M72 212h108" />
+  <path d="M196 212h44" />
+  <path d="M256 212h6" />
+  <g stroke="var(--accent, #F2643D)">
+    <path d="M264 100v10M259 105h10" />
+  </g>
+</svg>

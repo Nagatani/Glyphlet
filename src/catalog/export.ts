@@ -16,7 +16,11 @@ export function formatSvg(svg: string): string {
 }
 
 export function svgToJsx(svg: string): string {
-  return formatSvg(svg).replace(/ ([a-z]+(?:-[a-z]+)+)="/g, (whole, name: string) =>
+  return formatSvg(svg)
+    // CSS の波かっこが JSX の式と解釈されないよう、文字列で包む
+    .replace(/<style>([^<]*)<\/style>/g, (_, css: string) => `<style>{\`${css}\`}</style>`)
+    .replaceAll(' class="', ' className="')
+    .replace(/ ([a-z]+(?:-[a-z]+)+)="/g, (whole, name: string) =>
     /^(data|aria)-/.test(name)
       ? whole
       : ` ${name.replace(/-(\w)/g, (_, letter: string) => letter.toUpperCase())}="`,
@@ -29,7 +33,8 @@ export function svgToJsx(svg: string): string {
  */
 export function resolveColors(svg: string, color: string): string {
   return svg
-    .replace(/var\(--[\w-]+,\s*([^)]+)\)/g, '$1')
+    // `--gl-` は SVG の中だけで使う、速さと再生の変数。単独の画像でも働くので残す
+    .replace(/var\(--(?!gl-)[\w-]+,\s*([^)]+)\)/g, '$1')
     .replace(/currentColor/g, () => color);
 }
 

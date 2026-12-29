@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <style>
+    .gl-loader-pulse-ring { animation: gl-loader-pulse-ripple calc(1.8s / var(--gl-speed, 1)) ease-out infinite var(--gl-play, running); transform-origin: 24px 24px; }
+    .gl-loader-pulse-ring-2 { animation: gl-loader-pulse-ripple calc(1.8s / var(--gl-speed, 1)) ease-out calc(-0.9s / var(--gl-speed, 1)) infinite var(--gl-play, running); transform-origin: 24px 24px; transform: scale(0.6); }
+    @keyframes gl-loader-pulse-ripple { from { transform: scale(0.2); opacity: 1; } to { transform: scale(1); opacity: 0; } }
+    @keyframes gl-loader-pulse-calm { 50% { opacity: 0.45; } }
+    @media (prefers-reduced-motion: reduce) {
+      .gl-loader-pulse-ring, .gl-loader-pulse-ring-2 { animation: none; }
+      .gl-loader-pulse { animation: gl-loader-pulse-calm calc(2.4s / var(--gl-speed, 1)) ease-in-out infinite var(--gl-play, running); }
+    }
+  </style>
+  <g class="gl-loader-pulse">
+    <circle class="gl-loader-pulse-ring" cx="24" cy="24" r="20" />
+    <circle class="gl-loader-pulse-ring-2" cx="24" cy="24" r="20" />
+    <circle cx="24" cy="24" r="4" fill="currentColor" stroke="none" />
+  </g>
+</svg>

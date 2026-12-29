@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <g fill="var(--accent, #F2643D)" stroke="none" opacity="0.12">
+    <path d="M58 70c24-34 66-44 108-42s80 16 98 52 6 76-18 98-60 24-100 26-76 0-94-34-18-68 6-100z" />
+  </g>
+  <g fill="var(--accent, #F2643D)" stroke="none" opacity="0.28">
+    <path d="M68 112l60-22 64 22 60-22v94l-60 22-64-22-60 22z" />
+  </g>
+  <path d="M68 112l60-22 64 22 60-22v94l-60 22-64-22-60 22z" />
+  <path d="M128 90v94" />
+  <path d="M192 150v56" />
+  <g stroke="var(--accent, #F2643D)">
+    <path d="M88 176c10-16 22-20 32-12" stroke-dasharray="6 8" />
+    <path d="M204 172c12 4 22-4 32-22" stroke-dasharray="6 8" />
+  </g>
+  <g fill="var(--accent, #F2643D)">
+    <path d="M160 146c-24-28-34-44-34-62a34 34 0 0 1 68 0c0 18-10 34-34 62z" />
+  </g>
+  <g stroke="var(--on-accent, #FFFFFF)">
+    <circle cx="160" cy="84" r="12" />
+  </g>
+  <path d="M80 64h.01" />
+  <path d="M244 52h.01" />
+  <path d="M40 150h.01" />
+  <path d="M280 140h.01" />
+  <g stroke="var(--accent, #F2643D)">
+    <path d="M256 61v10M251 66h10" />
+    <circle cx="60" cy="84" r="5" />
+    <path d="M104 48l8 8M112 48l-8 8" />
+  </g>
+</svg>

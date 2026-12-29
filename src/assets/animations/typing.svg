@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="48" viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <style>
+    .gl-typing-dot-1 { animation: gl-typing-hop calc(1.2s / var(--gl-speed, 1)) ease-in-out infinite var(--gl-play, running); }
+    .gl-typing-dot-2 { animation: gl-typing-hop calc(1.2s / var(--gl-speed, 1)) ease-in-out calc(-1.05s / var(--gl-speed, 1)) infinite var(--gl-play, running); }
+    .gl-typing-dot-3 { animation: gl-typing-hop calc(1.2s / var(--gl-speed, 1)) ease-in-out calc(-0.9s / var(--gl-speed, 1)) infinite var(--gl-play, running); }
+    @keyframes gl-typing-hop { 0%, 60%, 100% { transform: translateY(1px); opacity: 0.35; } 30% { transform: translateY(-4px); opacity: 1; } }
+    @keyframes gl-typing-calm { 50% { opacity: 0.45; } }
+    @media (prefers-reduced-motion: reduce) {
+      .gl-typing-dot-1, .gl-typing-dot-2, .gl-typing-dot-3 { animation: none; }
+      .gl-typing { animation: gl-typing-calm calc(2.4s / var(--gl-speed, 1)) ease-in-out infinite var(--gl-play, running); }
+    }
+  </style>
+  <path d="M14 5h36a8 8 0 0 1 8 8v16a8 8 0 0 1-8 8H28l-9 7v-7h-5a8 8 0 0 1-8-8V13a8 8 0 0 1 8-8z" />
+  <g class="gl-typing" fill="currentColor" stroke="none">
+    <circle class="gl-typing-dot-1" cx="21" cy="21" r="3" />
+    <circle class="gl-typing-dot-2" cx="32" cy="21" r="3" />
+    <circle class="gl-typing-dot-3" cx="43" cy="21" r="3" />
+  </g>
+</svg>

@@ -10,11 +10,14 @@
     "./react": "./src/lib/react/index.ts",
     "./react/switchable": "./src/lib/react/switchable.tsx",
     "./react/sets/*": "./src/lib/react/sets/*.tsx",
+    "./react/animations": "./src/lib/react/animations.tsx",
     "./svg": "./src/lib/svg/index.ts",
     "./svg/sets": "./src/lib/svg/sets/index.ts",
+    "./svg/animations": "./src/lib/svg/animations/index.ts",
     "./catalog": "./src/assets/catalog.ts",
     "./icons/*.svg": "./src/assets/icons/*.svg",
     "./illustrations/*.svg": "./src/assets/illustrations/*.svg",
+    "./animations/*.svg": "./src/assets/animations/*.svg",
     "./package.json": "./package.json"
   },
   "engines": {
