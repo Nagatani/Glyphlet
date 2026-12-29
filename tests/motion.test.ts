@@ -123,6 +123,24 @@ describe('animate', () => {
     expect(await controls.finished).toBe(true);
   });
 
+  it('動き始めるときに 1 回だけ知らせ、始まる前に取り消せば知らせない', async () => {
+    vi.useFakeTimers();
+    const onStart = vi.fn();
+    animate([fakeElement().element, fakeElement().element], 'pop-in', { onStart, stagger: 40 });
+    expect(onStart).toHaveBeenCalledTimes(1);
+    animate(fakeElement().element, 'pop-in', { onStart, delay: 200 });
+    await vi.advanceTimersByTimeAsync(199);
+    expect(onStart).toHaveBeenCalledTimes(1);
+    await vi.advanceTimersByTimeAsync(1);
+    expect(onStart).toHaveBeenCalledTimes(2);
+
+    const canceled = { animate: () => ({ cancel() {}, playState: 'running', finished: Promise.reject(new Error('取り消し')) }) } as unknown as Element;
+    animate(canceled, 'pop-in', { onStart, delay: 200 });
+    await vi.advanceTimersByTimeAsync(500);
+    expect(onStart).toHaveBeenCalledTimes(2);
+    vi.useRealTimers();
+  });
+
   it('動きを減らす設定では、登場と退場を濃さだけにし、ほかは動かさない', () => {
     vi.stubGlobal('matchMedia', () => ({ matches: true }));
     const { element, calls } = fakeElement();

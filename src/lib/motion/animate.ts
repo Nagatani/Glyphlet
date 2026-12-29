@@ -16,6 +16,8 @@ export interface MotionTiming {
 export interface MotionOptions extends MotionTiming, MotionAmount {
   /** 要素が複数のとき、1 つごとにずらす時間（ミリ秒） */
   stagger?: number;
+  /** 動き始めるときに 1 回だけ呼ぶ。音を鳴らすときなどに使う。動きを減らす設定で動かないときも呼ぶ */
+  onStart?: () => void;
 }
 
 export type MotionTarget = Element | Iterable<Element>;
@@ -127,9 +129,22 @@ export function start(element: Element, source: MotionSource, options: MotionOpt
   return animation;
 }
 
+/** 遅らせた動きには、その分だけ遅らせて知らせる。始まる前に取り消されたら知らせない。 */
+function notifyStart(controls: MotionControls, { onStart, delay = 0 }: MotionOptions): MotionControls {
+  if (!onStart) return controls;
+  if (delay <= 0) {
+    onStart();
+    return controls;
+  }
+  const timer = setTimeout(onStart, delay);
+  void controls.finished.then((done) => done || clearTimeout(timer));
+  return controls;
+}
+
 /** プリセットで要素を動かす。同じ要素で前の動きが続いていれば、置き換える。 */
 export function animate(target: MotionTarget, preset: MotionSource, options: MotionOptions = {}): MotionControls {
-  return controlsOf(toElements(target).flatMap((element, index) => start(element, preset, options, index) ?? []));
+  const controls = controlsOf(toElements(target).flatMap((element, index) => start(element, preset, options, index) ?? []));
+  return notifyStart(controls, options);
 }
 
 export interface InViewOptions extends MotionOptions {
@@ -139,7 +154,7 @@ export interface InViewOptions extends MotionOptions {
 
 const setFrames = (animation: Animation, frames: readonly Frame[]) => (animation.effect as KeyframeEffect).setKeyframes(frames as Keyframe[]);
 
-/** スクロールして見えたときに、1 回だけ動かす。登場の動きでは、それまで隠しておく。 */
+/** スクロールして見えたときに、1 回だけ動かす。登場の動きでは、それまで隠しておく。`onStart` は、最初の要素が見えたときに呼ぶ。 */
 export function animateInView(target: MotionTarget, preset: MotionSource, options: InViewOptions = {}): MotionControls {
   const { margin = '0px', stagger = 0, ...rest } = options;
   const { group } = resolvePreset(preset);
@@ -154,6 +169,7 @@ export function animateInView(target: MotionTarget, preset: MotionSource, option
   }
   const controls = controlsOf([...waiting.values()].map(({ animation }) => animation));
   if (waiting.size === 0) return controls;
+  let started = false;
   const observer = new IntersectionObserver(
     (entries) => {
       // 同時に見えたものだけを、順にずらす
@@ -167,6 +183,10 @@ export function animateInView(target: MotionTarget, preset: MotionSource, option
           animation.effect?.updateTiming({ delay: (rest.delay ?? 0) + stagger * index });
           animation.play();
         });
+      if (!started && waiting.size < controls.animations.length) {
+        started = true;
+        notifyStart(controls, rest);
+      }
     },
     { rootMargin: margin },
   );
@@ -179,11 +199,11 @@ export function animateInView(target: MotionTarget, preset: MotionSource, option
 }
 
 /** SVG の線を、描くように現す。アイコンやイラストのルートの `<svg>` を渡す。 */
-export function draw(svg: Element, { duration = 800, delay = 0, easing = 'ease-in-out', stagger = 80 }: Omit<MotionOptions, keyof MotionAmount | 'iterations'> = {}): MotionControls {
-  if (reducesMotion() || typeof svg.animate !== 'function') return controlsOf([]);
+export function draw(svg: Element, { duration = 800, delay = 0, easing = 'ease-in-out', stagger = 80, onStart }: Omit<MotionOptions, keyof MotionAmount | 'iterations'> = {}): MotionControls {
+  if (reducesMotion() || typeof svg.animate !== 'function') return notifyStart(controlsOf([]), { onStart, delay });
   const css = isSpring(easing) && !supportsLinear() ? SPRING_FALLBACK : easingToCss(easing);
   const shapes = [...svg.querySelectorAll<SVGGeometryElement>('path, circle, rect, ellipse, line, polyline, polygon')];
-  return controlsOf(
+  const controls = controlsOf(
     shapes.map((shape, index) => {
       const timing = { duration, delay: delay + stagger * index, easing: css, fill: 'backwards' } as const;
       const style = getComputedStyle(shape);
@@ -200,4 +220,5 @@ export function draw(svg: Element, { duration = 800, delay = 0, easing = 'ease-i
       );
     }),
   );
+  return notifyStart(controls, { onStart, delay });
 }

@@ -195,6 +195,7 @@ draw(svg);
 | `distance` `scale` `angle` | 種類ごと | 移動の長さ（px か CSS の長さ）、倍率、角度。その動きを使うプリセットだけに効く |
 | `iterations` | `1`（くり返しは `Infinity`） | 回数 |
 | `stagger` | `0` | 要素が複数のとき、1 つごとにずらす時間（ミリ秒） |
+| `onStart` | | 動き始めるときに 1 回だけ呼ぶ関数。音を鳴らすときなどに使う。`delay` の分だけ遅れ、`animateInView()` では見えたときに呼ぶ |
 
 `animate()` は `play` `pause` `finish` `cancel` と `finished` を返します。`finished` は、終われば `true`、取り消せば `false` になります。
 
