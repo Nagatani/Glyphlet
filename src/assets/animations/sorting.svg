@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <style>
+    .gl-sorting-row-1 { animation: gl-sorting-settle-1 calc(3.2s / var(--gl-speed, 1)) ease-in-out infinite var(--gl-play, running); }
+    .gl-sorting-row-2 { animation: gl-sorting-settle-2 calc(3.2s / var(--gl-speed, 1)) ease-in-out infinite var(--gl-play, running); }
+    .gl-sorting-row-3 { animation: gl-sorting-settle-3 calc(3.2s / var(--gl-speed, 1)) ease-in-out infinite var(--gl-play, running); }
+    @keyframes gl-sorting-settle-1 { 0%, 12%, 100% { transform: translateY(44px); } 42%, 84% { transform: translateY(0); } }
+    @keyframes gl-sorting-settle-2 { 0%, 16%, 100% { transform: translateY(44px); } 46%, 84% { transform: translateY(0); } }
+    @keyframes gl-sorting-settle-3 { 0%, 12%, 100% { transform: translateY(-88px); } 46%, 84% { transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) {
+      .gl-sorting-row-1, .gl-sorting-row-2, .gl-sorting-row-3 { animation: none; }
+    }
+  </style>
+  <g fill="var(--accent, #F2643D)" stroke="none" opacity="0.12">
+    <path d="M54 72c24-36 66-46 106-46s84 10 106 46 12 80-12 106-56 26-94 26-70 0-94-26-34-70-12-106z" />
+  </g>
+  <g fill="var(--accent, #F2643D)" stroke="none" opacity="0.28">
+    <rect x="70" y="36" width="180" height="156" rx="14" />
+  </g>
+  <rect x="70" y="36" width="180" height="156" rx="14" />
+  <rect class="gl-sorting-row-1" x="88" y="56" width="126" height="28" rx="8" fill="var(--accent, #F2643D)" fill-opacity="0.28" />
+  <rect class="gl-sorting-row-2" x="88" y="100" width="92" height="28" rx="8" fill="var(--accent, #F2643D)" fill-opacity="0.6" />
+  <rect class="gl-sorting-row-3" x="88" y="144" width="56" height="28" rx="8" fill="var(--accent, #F2643D)" fill-opacity="1" />
+  <path d="M40 210h148" />
+  <path d="M204 210h48" />
+  <path d="M268 210h6" />
+  <g stroke="var(--accent, #F2643D)">
+    <path d="M276 64v10M271 69h10" />
+    <path d="M40 124l8 8M48 124l-8 8" />
+  </g>
+</svg>

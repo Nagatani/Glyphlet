@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <style>
+    .gl-like-heart-heart { animation: gl-like-heart-beat calc(0.6s / var(--gl-speed, 1)) ease-out both var(--gl-play, running); transform-origin: 48px 52px; }
+    .gl-like-heart-ring { animation: gl-like-heart-ripple calc(0.6s / var(--gl-speed, 1)) ease-out calc(0.1s / var(--gl-speed, 1)) both var(--gl-play, running); transform-origin: 48px 50px; opacity: 0; }
+    .gl-like-heart-rays { animation: gl-like-heart-burst calc(0.6s / var(--gl-speed, 1)) ease-out calc(0.2s / var(--gl-speed, 1)) both var(--gl-play, running); transform-origin: 48px 50px; opacity: 0; }
+    @keyframes gl-like-heart-beat { 0% { transform: scale(0.3); opacity: 0; } 45% { transform: scale(1.2); opacity: 1; } 70% { transform: scale(0.92); } 100% { transform: scale(1); } }
+    @keyframes gl-like-heart-ripple { 0% { transform: scale(0.3); opacity: 0.8; } 100% { transform: scale(1); opacity: 0; } }
+    @keyframes gl-like-heart-burst { 0% { transform: scale(0.5); opacity: 0; } 40% { opacity: 1; } 100% { transform: scale(1.02); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .gl-like-heart-heart, .gl-like-heart-ring, .gl-like-heart-rays { animation: none; }
+    }
+  </style>
+  <circle class="gl-like-heart-ring" cx="48" cy="50" r="34" stroke="var(--accent, #F2643D)" />
+  <path class="gl-like-heart-rays" stroke="var(--accent, #F2643D)" d="M16.8 32L11.6 29M48 14L48 8M79.2 32L84.4 29M79.2 68L84.4 71M48 86L48 92M16.8 68L11.6 71" />
+  <path class="gl-like-heart-heart" fill="var(--accent, #F2643D)" d="M48 74C27 59 21 50 21 39a13.6 13.6 0 0 1 27-4 13.6 13.6 0 0 1 27 4c0 11-6 20-27 35z" />
+</svg>

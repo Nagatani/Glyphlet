@@ -1,6 +1,6 @@
 # Glyphlet
 
-統一したデザインルールで描いた SVG アイコン 298 種と、Web アプリ向けイラスト 34 種、CSS で動くアニメーション 18 種。
+統一したデザインルールで描いた SVG アイコン 298 種と、Web アプリ向けイラスト 34 種、CSS で動くアニメーション 22 種。
 検索・カスタマイズ・コピーができるカタログアプリも付いています。
 
 ![カタログアプリの画面。左に見た目の設定、右にアイコンの一覧が並ぶ](docs/catalog.png)
@@ -104,8 +104,9 @@ SVG の中に CSS を含めた、動くイラストです。JavaScript もアニ
 | --- | --- | --- |
 | 待機 | `loader-ring` `loader-dots` `loader-bars` `loader-pulse` `loader-orbit` `loader-grid` | 48×48 |
 | | `loader-line`（帯） / `typing`（入力中） | 160×8 / 64×48 |
-| 結果・通知 | `success-check` `error-cross`（1 回だけ動く） `ringing-bell` | 96×96 |
-| 場面 | `uploading` `searching` `processing` `sending` `loading-page` `reconnecting` `confetti` | 320×240 |
+| 結果・通知 | `success-check` `error-cross` `like-heart`（1 回だけ動く） `ringing-bell` | 96×96 |
+| 進み具合 | `progress-ring` | 96×96 |
+| 場面 | `uploading` `downloading` `searching` `processing` `sorting` `sending` `loading-page` `reconnecting` `confetti` | 320×240 |
 
 ```tsx
 import { LoaderRingAnimation, UploadingAnimation } from './glyphlet/react/animations';
@@ -132,7 +133,16 @@ status.innerHTML = renderAnimation('success-check', { width: 72 });
 | `size` | 標準の幅 | 表示幅。高さは縦横比で決まる（`renderAnimation` では `width`） |
 | `speed` | `1` | 速さの倍率。CSS 変数 `--gl-speed` でも指定できる |
 | `paused` | `false` | 動きを止める。CSS 変数 `--gl-play: paused` でも指定できる |
+| `value` | `70` | `progress-ring` の進み具合（0〜100）。CSS 変数 `--gl-value` でも指定できる |
 | `accent` `color` `title` | — | イラストと同じ |
+
+`progress-ring` は、`value` を変えると輪が滑らかに伸びます。割合は、外側の要素で読み上げにも伝えてください。
+
+```tsx
+<div role="progressbar" aria-label="アップロード" aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100}>
+  <ProgressRingAnimation value={percent} />
+</div>
+```
 
 - OS で「視差効果を減らす」などを選んでいる人には、動きを止めた絵を見せます。待機の表示だけは、ゆっくりした明滅に変わります。
 - 動き続ける絵を長く表示する画面には、`paused` を切り替える「止める」ボタンを用意してください。
