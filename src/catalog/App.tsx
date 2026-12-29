@@ -4,7 +4,9 @@ import {
   categories,
   iconCatalog,
   illustrationCatalog,
+  motionCatalog,
   type CategoryId,
+  type MotionMeta,
 } from '../assets/catalog';
 import { NoResultsIllustration, PauseIcon, PlayIcon, SearchIcon, XIcon } from '../lib/react';
 import {
@@ -16,11 +18,12 @@ import { renderAnimation, type AnimationName } from '../lib/svg/animations';
 import { renderStyledIcon } from '../lib/svg/sets';
 import { AssetDialog, type Selection } from './AssetDialog';
 import { Controls } from './Controls';
+import { MotionDialog, MotionSection } from './Motions';
 import { createSearch } from './search';
 import { initialSettings, STYLES, type Settings } from './settings';
 import { Svg } from './Svg';
 
-type Filter = 'all' | CategoryId | 'illustration' | 'animation';
+type Filter = 'all' | CategoryId | 'illustration' | 'animation' | 'motion';
 
 const categoryLabel = new Map(categories.map(({ id, label }) => [id as string, label]));
 const searchIcons = createSearch(iconCatalog, (icon) => [
@@ -45,12 +48,21 @@ const searchAnimations = createSearch(animationCatalog, (item) => [
   ...item.tags,
   'アニメーション 動く animation loading',
 ]);
+const searchMotions = createSearch(motionCatalog, (item) => [
+  item.name,
+  item.name.replaceAll('-', ' '),
+  item.label,
+  item.description,
+  ...item.tags,
+  '動き モーション motion',
+]);
 
 export function App() {
   const [settings, setSettings] = useState<Settings>(initialSettings);
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<Filter>('all');
   const [selection, setSelection] = useState<Selection | null>(null);
+  const [motion, setMotion] = useState<MotionMeta | null>(null);
   const [paused, setPaused] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
   const view = useDeferredValue(settings);
@@ -71,7 +83,7 @@ export function App() {
   }, []);
 
   const matched = useMemo(
-    () => ({ icons: searchIcons(query), illustrations: searchIllustrations(query), animations: searchAnimations(query) }),
+    () => ({ icons: searchIcons(query), illustrations: searchIllustrations(query), animations: searchAnimations(query), motions: searchMotions(query) }),
     [query],
   );
   const groups = categories
@@ -83,8 +95,9 @@ export function App() {
     .filter((group) => group.icons.length > 0);
   const illustrations = filter === 'all' || filter === 'illustration' ? matched.illustrations : [];
   const animations = filter === 'all' || filter === 'animation' ? matched.animations : [];
-  const matchedCount = matched.icons.length + matched.illustrations.length + matched.animations.length;
-  const total = groups.reduce((sum, group) => sum + group.icons.length, 0) + illustrations.length + animations.length;
+  const motions = filter === 'all' || filter === 'motion' ? matched.motions : [];
+  const matchedCount = matched.icons.length + matched.illustrations.length + matched.animations.length + matched.motions.length;
+  const total = groups.reduce((sum, group) => sum + group.icons.length, 0) + illustrations.length + animations.length + motions.length;
 
   const filters: { id: Filter; label: string; count: number }[] = [
     { id: 'all', label: 'すべて', count: matchedCount },
@@ -95,6 +108,7 @@ export function App() {
     })),
     { id: 'illustration', label: 'イラスト', count: matched.illustrations.length },
     { id: 'animation', label: 'アニメーション', count: matched.animations.length },
+    { id: 'motion', label: '動き', count: matched.motions.length },
   ];
 
   return (
@@ -103,7 +117,7 @@ export function App() {
         <header className="brand">
           <h1>Glyphlet</h1>
           <p>
-            24px グリッドで描いた {iconCatalog.length} のアイコンを {STYLES.length} つのスタイルで。イラスト {illustrationCatalog.length} 点と、動くイラスト {animationCatalog.length} 点も。
+            24px グリッドで描いた {iconCatalog.length} のアイコンを {STYLES.length} つのスタイルで。イラスト {illustrationCatalog.length} 点と、動くイラスト {animationCatalog.length} 点、要素を動かすプリセット {motionCatalog.length} 種も。
           </p>
         </header>
         <Controls
@@ -245,6 +259,8 @@ export function App() {
           </section>
         )}
 
+        {motions.length > 0 && <MotionSection items={motions} accent={view.accent} onSelect={setMotion} />}
+
         {total === 0 && (
           <div className="no-results">
             <NoResultsIllustration width={280} height={210} accent={view.accent} />
@@ -260,6 +276,7 @@ export function App() {
         )}
       </main>
 
+      {motion && <MotionDialog key={motion.name} item={motion} accent={settings.accent} onClose={() => setMotion(null)} />}
       {selection && (
         <AssetDialog
           key={selection.name}

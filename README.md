@@ -1,6 +1,7 @@
 # Glyphlet
 
 統一したデザインルールで描いた SVG アイコン 298 種と、Web アプリ向けイラスト 34 種、CSS で動くアニメーション 22 種。
+画面の要素を動かすプリセット 45 種も使えます。
 検索・カスタマイズ・コピーができるカタログアプリも付いています。
 
 ![カタログアプリの画面。左に見た目の設定、右にアイコンの一覧が並ぶ](docs/catalog.png)
@@ -8,6 +9,7 @@
 - **2 つの基本スタイル** — Outline（線画）と Duotone（淡い塗り＋線画）を、同じデータから切り替え
 - **6 つのアイコンセット** — 効果音ライブラリ [Plucklet](https://github.com/Nagatani/Plucklet) の音色をかたどった Modern・Organic・Retro・Cyberpunk・Wa・Showa。どれも全 298 種
 - **動くイラスト** — 読み込み中・成功・送信中など。JavaScript を使わず、SVG と CSS だけで動く
+- **動きのプリセット** — 登場・退場・注目・くり返しの 45 種。緩急はベジエ曲線やバネで調整できる
 - **色はテーマに追従** — 線は `currentColor`、イラストの差し色は CSS 変数 `--accent`
 - **依存なし** — 素の SVG。React 版が必要とするのも React だけ
 - **アクセシビリティ** — 既定は装飾扱い（`aria-hidden`）。`title` を渡すと読み上げ対象になる
@@ -48,6 +50,7 @@ npm run dev
 | --- | --- | --- |
 | [React コンポーネント](#react-コンポーネント) | `src/lib/react/` | React 18 以上、TypeScript |
 | [SVG 文字列](#svg-文字列react-以外) | `src/lib/svg/` | TypeScript |
+| [動きのプリセット](#動きのプリセット) | `src/lib/motion/` | TypeScript（`react.tsx` は React 19 以上） |
 | [SVG ファイル](#svg-ファイル) | `src/assets/icons/` `src/assets/illustrations/` `src/assets/animations/` | なし |
 
 ### React コンポーネント
@@ -150,6 +153,91 @@ status.innerHTML = renderAnimation('success-check', { width: 72 });
 - `success-check` などをもう一度動かすには、React では `key` を変えて付け直します。
 - `style-src` を厳しく制限した CSP のページに直接埋め込むと、CSS が止められて動きません。その場合は `<img>` で読み込みます。
 
+### 動きのプリセット
+
+ボタン・カード・アイコンなど、好きな要素を動かせます。ブラウザ標準の Web Animations API を使い、外部ライブラリは要りません。
+[カタログ](https://nagatani.github.io/Glyphlet/)の「動き」で、曲線をドラッグしながら試し、コードをコピーできます。
+
+| 種類 | 名前 |
+| --- | --- |
+| 登場 | `fade-in` `fade-up` `fade-down` `fade-left` `fade-right` `slide-up` `slide-down` `slide-left` `slide-right` `zoom-in` `pop-in` `drop-in` `rotate-in` `flip-in` `blur-in` `wipe-in` |
+| 退場 | `fade-out` `fade-out-up` `fade-out-down` `fade-out-left` `fade-out-right` `slide-out-up` `slide-out-down` `slide-out-left` `slide-out-right` `zoom-out` `pop-out` `rotate-out` `flip-out` `blur-out` `wipe-out` |
+| 注目 | `pulse` `heartbeat` `bounce` `shake` `nod` `wiggle` `tada` `jelly` `flash` |
+| くり返し | `spin` `float` `sway` `breathe` `blink` |
+
+名前の `up` や `left` は、動いていく向きです（`fade-up` は下から上へ現れる）。
+
+```ts
+import { animate, animateInView, draw, spring } from './glyphlet/motion';
+
+animate(card, 'fade-up');
+animate(input, 'shake', { distance: 6 });
+
+// 緩急は、名前・ベジエ曲線・バネで指定する
+animate(card, 'fade-up', { duration: 600, easing: [0.2, 0.8, 0.2, 1] });
+animate(badge, 'zoom-in', { easing: spring({ bounce: 0.5 }) });
+
+// 一覧を順に出す。スクロールして見えたときに動かす
+animate(list.children, 'fade-up', { stagger: 60 });
+animateInView(document.querySelectorAll('.feature'), 'fade-up', { stagger: 80 });
+
+// 退場が終わってから取り除く
+if (await animate(toast, 'fade-out-right').finished) toast.remove();
+
+// アイコンやイラストの線を、描くように現す
+draw(svg);
+```
+
+| 指定 | 既定値 | 内容 |
+| --- | --- | --- |
+| `duration` `delay` | 種類ごと / `0` | 長さと、始まるまでの時間（ミリ秒） |
+| `easing` | 種類ごと | 名前（`easings` の一覧）、`[x1, y1, x2, y2]`、`spring({ bounce, duration })`、CSS の書式 |
+| `distance` `scale` `angle` | 種類ごと | 移動の長さ（px か CSS の長さ）、倍率、角度。その動きを使うプリセットだけに効く |
+| `iterations` | `1`（くり返しは `Infinity`） | 回数 |
+| `stagger` | `0` | 要素が複数のとき、1 つごとにずらす時間（ミリ秒） |
+
+`animate()` は `play` `pause` `finish` `cancel` と `finished` を返します。`finished` は、終われば `true`、取り消せば `false` になります。
+
+#### React
+
+```tsx
+import { Motion, Presence, useMotion } from './glyphlet/motion/react';
+
+<Motion preset="fade-up" when="view" options={{ duration: 600 }}>…</Motion>
+
+{/* 表示と非表示の両方に動きを付ける。退場が終わるまで要素を残す */}
+<Presence show={open} enter="pop-in" exit="zoom-out">…</Presence>
+
+const { ref, play } = useMotion<HTMLFormElement>();
+<form ref={ref} onSubmit={() => valid || play('shake')}>…</form>
+```
+
+`when` は `mount`（表示したとき、既定）、`view`（見えたとき）、`hover`（指したときとフォーカスしたとき）です。
+
+#### CSS だけで使う
+
+`motionToCss('fade-up', { easing: [0.2, 0.8, 0.2, 1] })` は、クラスと `@keyframes` を文字列で返します。カタログの「CSS だけ」からもコピーできます。
+
+#### 自分で作る
+
+```ts
+import { animate, definePreset } from './glyphlet/motion';
+
+const swoop = definePreset({
+  group: 'enter',
+  duration: 500,
+  easing: 'back-out',
+  distance: 40,
+  frames: ({ move }) => [{ opacity: '0', translate: `${move(-1)} ${move(1)}` }, { opacity: '1', translate: '0 0' }],
+});
+animate(card, swoop, { distance: 80 });
+```
+
+- OS の「動きを減らす」設定では、登場と退場を短いフェードに替え、注目とくり返しは動かしません。
+- 要素に付いている `transform` はそのまま残ります（`flip-in` `flip-out` は例外で、動いている間だけ置き換えます）。
+- 動いている途中で別の登場・退場に替えると、その時点の見た目から続けて動きます。
+- 退場のあとは、消えた状態を保ちます。残して使い回す場合は、もう一度登場させるか `cancel()` で戻します。
+
 ### アイコンセット
 
 [Plucklet](https://github.com/Nagatani/Plucklet) の音色に合わせたセットです。音と同じ名前で（`showa` だけは音色 `vintage` に合わせています）、部品名は基本のアイコンと変わりません。
@@ -226,6 +314,7 @@ TypeScript のまま公開しているので、Vite などのバンドラーが�
 | `glyphlet/svg` `glyphlet/svg/sets` | SVG 文字列 |
 | `glyphlet/catalog` | カテゴリ・日本語名・検索タグ |
 | `glyphlet/react/animations` `glyphlet/svg/animations` | アニメーション |
+| `glyphlet/motion` `glyphlet/motion/react` | 動きのプリセット |
 | `glyphlet/icons/<name>.svg` `glyphlet/illustrations/<name>.svg` `glyphlet/animations/<name>.svg` | SVG ファイル |
 
 ### 色をテーマに合わせる

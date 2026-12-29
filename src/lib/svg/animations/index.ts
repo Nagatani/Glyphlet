@@ -1,4 +1,4 @@
-import { escapeXml, wrap } from '../render';
+import { escapeXml, wrap } from '../wrap';
 import { animationParts, type AnimationName } from './data';
 
 export type { AnimationName } from './data';
