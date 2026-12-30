@@ -70,7 +70,7 @@ import { Icon, TrashIcon } from './letforge';
 - **`<TrashIcon />` と直接書くと、テーマが変わっても線画のままです。** 連動させるには `<Icon of={TrashIcon} />` にします。
 - **`<lf-icon>` は、入れていない名前を書いても何も表示せず、エラーにもなりません。** 出ないときは `letforge add --icons <名前>` で足してください。
 - 名前はカンマで区切り、空白を入れません。`--icons trash, bell` はエラーになります。
-- あとから `--icons` を実行すると、前に入れたアイコンに加わります。
+- あとから `--icons` を実行すると、前に入れたアイコンに加わります。外すのは `letforge remove --icons bell` です。
 - `--with-sound` も使うなら、動きに音を付けられます。`animate()` には音が付かないので、React では `Motion` `Presence` `useMotion`、Web Components では `animateWithSound()` を使います。
 - イラストが必要なら、`src/lib/react/`（または `svg/`）をコピーして、イラストだけをそこから読み込みます。
 

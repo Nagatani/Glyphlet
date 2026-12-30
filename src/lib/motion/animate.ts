@@ -17,7 +17,7 @@ export interface MotionOptions extends MotionTiming, MotionAmount {
   /** 要素が複数のとき、1 つごとにずらす時間（ミリ秒） */
   stagger?: number;
   /** 動き始めるときに 1 回だけ呼ぶ。音を鳴らすときなどに使う。動きを減らす設定で動かないときも呼ぶ */
-  onStart?: () => void;
+  onStart?: (() => void) | undefined;
 }
 
 export type MotionTarget = Element | Iterable<Element>;
