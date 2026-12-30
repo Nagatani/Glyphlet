@@ -14,7 +14,7 @@ export interface IconOptions {
   /** 既定値 `outline` */
   variant?: IconVariant;
   /** 読み上げ用の名前。省略すると装飾扱い（`aria-hidden="true"`）になる */
-  title?: string;
+  title?: string | undefined;
 }
 
 export interface IllustrationOptions {
@@ -24,7 +24,7 @@ export interface IllustrationOptions {
   color?: string;
   /** アクセント色。省略すると CSS 変数 `--accent` に従う */
   accent?: string;
-  title?: string;
+  title?: string | undefined;
 }
 
 /** アイコンを、指定した見た目の SVG 文字列にする。 */
