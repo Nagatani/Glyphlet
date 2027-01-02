@@ -8,6 +8,11 @@
   --hover: #e9ece3;
   --focus: #c8421c;
   --danger: #b3261e;
+  /* 角丸は、押すもの・囲むもの・重なる窓・丸の 4 種類だけを使う */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
   color-scheme: light;
   font-family: 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic UI', system-ui, sans-serif;
   font-size: 15px;
@@ -109,7 +114,7 @@ kbd {
   align-self: start;
   height: 100vh;
   overflow-y: auto;
-  padding: 28px 24px;
+  padding: 24px;
   border-right: 1px solid var(--line);
 }
 
@@ -133,8 +138,8 @@ main {
 
 .controls {
   display: grid;
-  gap: 22px;
-  margin-top: 28px;
+  gap: 24px;
+  margin-top: 24px;
 }
 
 .field {
@@ -169,8 +174,8 @@ input[type='range'] {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
-  padding: 3px;
-  border-radius: 10px;
+  padding: 4px;
+  border-radius: var(--radius-md);
   background: var(--hover);
 }
 
@@ -190,9 +195,9 @@ input[type='range'] {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 6px 4px;
-  border-radius: 7px;
+  gap: 4px;
+  padding: 8px 4px;
+  border-radius: var(--radius-sm);
   font-size: 13px;
   color: var(--muted);
   cursor: pointer;
@@ -221,7 +226,7 @@ input[type='range'] {
   display: block;
   width: 24px;
   height: 24px;
-  border-radius: 50%;
+  border-radius: var(--radius-full);
   cursor: pointer;
 }
 
@@ -265,7 +270,7 @@ input[type='range'] {
   top: 0;
   z-index: 1;
   margin: 0 -32px;
-  padding: 20px 32px 14px;
+  padding: 16px 32px;
   background: var(--paper);
   border-bottom: 1px solid var(--line);
 }
@@ -273,11 +278,11 @@ input[type='range'] {
 .search {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   height: 48px;
-  padding: 0 12px 0 14px;
+  padding: 0 12px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   background: var(--surface);
 }
 
@@ -312,7 +317,7 @@ input[type='range'] {
 .search kbd {
   padding: 1px 8px;
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   font-size: 12px;
   color: var(--muted);
 }
@@ -320,15 +325,15 @@ input[type='range'] {
 .filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
   margin-top: 12px;
 }
 
 .filters button {
   flex: none;
-  padding: 5px 12px;
+  padding: 4px 12px;
   border: 1px solid transparent;
-  border-radius: 999px;
+  border-radius: var(--radius-full);
   background: none;
   font-size: 13px;
   white-space: nowrap;
@@ -352,7 +357,7 @@ input[type='range'] {
 /* ---- 一覧 ---- */
 
 .section-title {
-  margin: 36px 0 12px;
+  margin: 32px 0 12px;
   font-size: 17px;
 }
 
@@ -361,7 +366,7 @@ input[type='range'] {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin: 36px 0 12px;
+  margin: 32px 0 12px;
 }
 
 .section-head .section-title {
@@ -370,7 +375,7 @@ input[type='range'] {
 
 .section-head .text-button {
   display: inline-flex;
-  gap: 6px;
+  gap: 8px;
   align-items: center;
 }
 
@@ -380,7 +385,7 @@ input[type='range'] {
   gap: 1px;
   padding: 1px;
   overflow: hidden;
-  border-radius: 14px;
+  border-radius: var(--radius-md);
 }
 
 .icon-grid {
@@ -404,9 +409,9 @@ input[type='range'] {
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
-  gap: 14px;
+  gap: 12px;
   min-width: 0;
-  padding: 24px 6px 12px;
+  padding: 24px 8px 12px;
   border: 0;
   background: var(--surface);
 }
@@ -432,8 +437,8 @@ input[type='range'] {
 }
 
 .tile.is-illustration {
-  gap: 2px;
-  padding: 12px 16px 18px;
+  gap: 4px;
+  padding: 12px 16px 16px;
 }
 
 .tile.is-illustration svg {
@@ -442,8 +447,8 @@ input[type='range'] {
 }
 
 .tile.is-animation {
-  gap: 2px;
-  padding: 12px 16px 18px;
+  gap: 4px;
+  padding: 12px 16px 16px;
 }
 
 /* 小さな絵は標準の大きさのまま、大きな絵はマスの幅に収める */
@@ -467,7 +472,7 @@ input[type='range'] {
 }
 
 .section-subtitle {
-  margin: 20px 0 8px;
+  margin: 16px 0 8px;
   font-size: 14px;
 }
 
@@ -476,8 +481,8 @@ input[type='range'] {
 }
 
 .tile.is-motion {
-  gap: 2px;
-  padding: 0 6px 14px;
+  gap: 4px;
+  padding: 0 8px 12px;
 }
 
 .motion-stage {
@@ -490,7 +495,7 @@ input[type='range'] {
 
 .motion-stage.is-large {
   height: 220px;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   background: var(--paper);
 }
 
@@ -499,7 +504,7 @@ input[type='range'] {
   place-items: center;
   width: 52px;
   height: 52px;
-  border-radius: 14px;
+  border-radius: var(--radius-md);
   color: #fff;
   background: var(--accent);
 }
@@ -507,16 +512,16 @@ input[type='range'] {
 .motion-sample.is-large {
   width: 88px;
   height: 88px;
-  border-radius: 22px;
+  border-radius: var(--radius-lg);
 }
 
 .motion-card {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 16px 22px;
+  gap: 12px;
+  padding: 16px 24px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--radius-md);
   background: var(--surface);
   font-size: 13px;
 }
@@ -534,8 +539,8 @@ input[type='range'] {
 .no-results {
   display: grid;
   justify-items: center;
-  gap: 14px;
-  padding: 56px 16px;
+  gap: 12px;
+  padding: 48px 16px;
   text-align: center;
 }
 
@@ -550,7 +555,7 @@ input[type='range'] {
   max-height: calc(100dvh - 32px);
   padding: 0;
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: var(--radius-lg);
   color: var(--ink);
   background: var(--surface);
 }
@@ -567,7 +572,7 @@ input[type='range'] {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .dialog-head h2 {
@@ -587,7 +592,7 @@ input[type='range'] {
   width: 36px;
   height: 36px;
   border: 0;
-  border-radius: 9px;
+  border-radius: var(--radius-sm);
   background: none;
 }
 
@@ -624,7 +629,7 @@ input[type='range'] {
 
 .is-illustration .blueprint {
   background: none;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
 }
 
 .is-animation .blueprint {
@@ -649,12 +654,12 @@ input[type='range'] {
 .action {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   width: 100%;
   min-height: 40px;
-  padding: 6px 14px;
+  padding: 4px 12px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   background: none;
   font-size: 14px;
   text-align: left;
@@ -688,7 +693,7 @@ input[type='range'] {
   min-width: 116px;
   padding: 0 8px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   background: var(--surface);
   font-size: 13px;
 }
@@ -707,8 +712,8 @@ input[type='range'] {
   align-items: center;
   gap: 12px;
   margin-top: 12px;
-  padding: 6px 6px 6px 14px;
-  border-radius: 10px;
+  padding: 4px 4px 4px 12px;
+  border-radius: var(--radius-sm);
   background: var(--paper);
   font-size: 13px;
 }
@@ -726,7 +731,7 @@ input[type='range'] {
 }
 
 .tags {
-  margin-top: 18px;
+  margin-top: 16px;
   font-size: 13px;
   color: var(--muted);
 }
@@ -743,7 +748,7 @@ input[type='range'] {
 .motion-controls {
   display: grid;
   align-content: start;
-  gap: 14px;
+  gap: 12px;
 }
 
 .motion-preview .tags {
@@ -757,7 +762,7 @@ input[type='range'] {
   height: 36px;
   padding: 0 8px;
   border: 1px solid var(--line);
-  border-radius: 9px;
+  border-radius: var(--radius-sm);
   background: var(--surface);
   font-size: 13px;
 }
@@ -773,7 +778,7 @@ input[type='range'] {
   display: block;
   width: 100%;
   max-width: 240px;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   background: var(--paper);
 }
 
@@ -808,7 +813,7 @@ input[type='range'] {
 
 .curve-values {
   display: grid;
-  gap: 6px;
+  gap: 8px;
 }
 
 .curve-values label {
@@ -822,16 +827,16 @@ input[type='range'] {
 
 .motion-code {
   display: grid;
-  gap: 10px;
-  margin-top: 20px;
+  gap: 8px;
+  margin-top: 24px;
 }
 
 .motion-code pre {
   max-height: 220px;
   margin: 0;
-  padding: 14px;
+  padding: 12px;
   overflow: auto;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   background: var(--paper);
   font-size: 13px;
   line-height: 1.6;
@@ -844,14 +849,14 @@ input[type='range'] {
 }
 
 .usage h3 {
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   font-size: 15px;
 }
 
 .usage-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  gap: 12px;
 }
 
 .usage figure:first-child {
@@ -867,7 +872,7 @@ input[type='range'] {
   height: calc(100% - 26px);
   min-height: 92px;
   padding: 16px;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   background: var(--paper);
 }
 
@@ -884,7 +889,7 @@ input[type='range'] {
   height: 40px;
   padding: 0 16px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   background: var(--surface);
   font-size: 14px;
   font-weight: 600;
@@ -909,7 +914,7 @@ input[type='range'] {
   max-width: 300px;
   padding: 8px 4px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   background: var(--surface);
   font-size: 11px;
   text-align: center;
@@ -919,7 +924,7 @@ input[type='range'] {
   display: grid;
   justify-items: center;
   align-content: start;
-  gap: 3px;
+  gap: 4px;
   line-height: 1.35;
   color: var(--muted);
 }
@@ -934,9 +939,9 @@ input[type='range'] {
   gap: 12px;
   width: 100%;
   max-width: 300px;
-  padding: 14px;
+  padding: 12px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   background: var(--surface);
   font-size: 13px;
 }
@@ -968,14 +973,14 @@ input[type='range'] {
   .sidebar {
     position: static;
     height: auto;
-    padding: 20px 16px 24px;
+    padding: 16px 16px 24px;
     border-right: 0;
   }
 
   .controls {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px 20px;
-    margin-top: 20px;
+    gap: 16px;
+    margin-top: 16px;
   }
 
   main {
@@ -984,14 +989,14 @@ input[type='range'] {
 
   .finder {
     margin: 0 -16px;
-    padding: 10px 16px;
+    padding: 8px 16px;
     border-top: 1px solid var(--line);
   }
 
   .filters {
     flex-wrap: nowrap;
-    margin: 10px -16px 0;
-    padding: 2px 16px;
+    margin: 8px -16px 0;
+    padding: 4px 16px;
     overflow-x: auto;
     scrollbar-width: none;
   }
